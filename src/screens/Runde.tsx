@@ -3,6 +3,7 @@
 
 import { useEffect, useReducer, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { Auswahl, Karte } from '../components/Aufgaben';
+import { Erklaerung } from '../components/Erklaerung';
 import { IconSchliessen } from '../components/Icons';
 import { Nachsprechen } from '../components/Nachsprechen';
 import { Rundenende } from '../components/Rundenende';
@@ -99,8 +100,8 @@ function schalte(v: Verlauf, a: Aktion): Verlauf {
   }
 }
 
-/** Eine Aufgabe zählt für den Lernstand – das Kennenlernen einer neuen Karte und das Nachsprechen nicht. */
-const zaehlt = (s: Schritt) => s.typ !== 'sprechen' && (s.typ !== 'karte' || !s.neu);
+/** Eine Aufgabe zählt für den Lernstand – das Kennenlernen einer neuen Karte, Erklärungen und das Nachsprechen nicht. */
+const zaehlt = (s: Schritt) => s.typ !== 'sprechen' && s.typ !== 'erklaerung' && (s.typ !== 'karte' || !s.neu);
 
 interface RundeProps {
   baue: () => Schritt[];
@@ -211,6 +212,8 @@ function Runde({ baue, art, schliessen, titel, knoepfe, leer }: RundeProps) {
           schonFalsch={v.fehler.includes(schritt.eintrag.id)}
           onFertig={(bewertung) => sende({ typ: 'karte', bewertung })}
         />
+      ) : schritt.typ === 'erklaerung' ? (
+        <Erklaerung key={v.index} schritt={schritt} onWeiter={antworten.onWeiter} />
       ) : schritt.typ === 'bauen' ? (
         <Bauen key={v.index} schritt={schritt} {...antworten} />
       ) : schritt.typ === 'luecke' ? (

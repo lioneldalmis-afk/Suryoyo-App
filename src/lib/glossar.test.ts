@@ -5,6 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import glossarJson from '../data/glossar-a.json';
 import grammatikJson from '../data/grammatik.json';
+import { ganzeGrammatik } from '../data/grammatik';
 import grossJson from '../data/glossar.json';
 import { alleLektionen } from '../data';
 import type { Glossar, Grammatik, GrossesGlossar } from '../types';
@@ -12,7 +13,7 @@ import { kandidaten, merkmale } from './baukasten';
 import { baueWoerterbuch, suche } from './woerterbuch';
 
 const gross = grossJson as unknown as GrossesGlossar;
-const wb = baueWoerterbuch(alleLektionen, glossarJson as Glossar, grammatikJson as unknown as Grammatik, gross);
+const wb = baueWoerterbuch(alleLektionen, glossarJson as Glossar, ganzeGrammatik(grammatikJson as unknown as Grammatik), gross);
 const SYR = /[\u{700}-\u{74F}]/u;
 
 describe('Großes Glossar: Daten', () => {

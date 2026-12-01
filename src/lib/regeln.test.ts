@@ -5,6 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import glossarJson from '../data/glossar-a.json';
 import grammatikJson from '../data/grammatik.json';
+import { ganzeGrammatik } from '../data/grammatik';
 import grossJson from '../data/glossar.json';
 import { alleLektionen } from '../data';
 import type { Glossar, Grammatik, GrammatikEintrag, GrossesGlossar } from '../types';
@@ -14,7 +15,7 @@ import { stehtSchonDa } from './baukasten';
 import { aufbereiten } from './nachschlagen';
 import { alleRegeln, datenWort, eingeschalteteRegeln, nachRegeln, regelGegenprobe, verbMusterProbe, type RegelId, type Regelsatz } from './regeln';
 
-const grammatik = grammatikJson as unknown as Grammatik;
+const grammatik = ganzeGrammatik(grammatikJson as unknown as Grammatik);
 const wb = baueWoerterbuch(alleLektionen, glossarJson as Glossar, grammatik, grossJson as unknown as GrossesGlossar);
 const probe = regelGegenprobe(wb);
 const an = eingeschalteteRegeln(wb);

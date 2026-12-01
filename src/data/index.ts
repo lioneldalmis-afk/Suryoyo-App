@@ -1,3 +1,4 @@
+import { grammatikVorrat } from '../lib/grammatikeinheiten';
 import { lernreihenfolge } from '../lib/session';
 import { lautSchluessel } from '../lib/text';
 import type { Eintrag, KursLektion, Laut, Lektion } from '../types';
@@ -23,10 +24,14 @@ const lektionen = Object.values(dateien)
 export const verfuegbar = new Map(lektionen.map((l) => [l.nr, l]));
 export const alleLektionen: readonly Lektion[] = lektionen;
 
-/** Antwortmöglichkeiten für einen Eintrag kommen aus seiner eigenen Lektion. */
+/**
+ * Antwortmöglichkeiten für einen Eintrag kommen aus seiner eigenen Lektion – bei
+ * Formen und Beispielen der Grammatik aus derselben Grammatik-Seite.
+ */
 export const vorratFuer = (e: Eintrag): readonly Eintrag[] => {
   const l = verfuegbar.get(e.lektion);
-  return l ? lernreihenfolge(l) : [];
+  if (!l) return [];
+  return grammatikVorrat(e) ?? lernreihenfolge(l);
 };
 
 /**

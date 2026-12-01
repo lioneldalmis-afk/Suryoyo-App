@@ -4,10 +4,10 @@ import glossar from '../data/glossar-a.json';
 import { istDialog, kurs, LAUTE, LOB, NUR_MIT_BILD, verfuegbar } from '../data';
 import type { Eintrag, Lektion } from '../types';
 import { aehnlichkeit, form } from './ablenker';
+import { aktuelleLektion, lernstoff } from './einheiten';
 import { nachRunde, MAX_STUFE, type Fortschritt } from './progress';
 import { href, parse, type Route } from './router';
 import {
-  aktuelleLektion,
   baueHoerrunde,
   baueRunde,
   lernreihenfolge,
@@ -388,11 +388,17 @@ describe('Startseite', () => {
   });
 
   it('springt nach einer fertigen Lektion zur ersten unfertigen', () => {
+    // Fertig heißt: auch die Grammatik-Einheiten sind geschafft.
     const f = geuebt(
-      vorrat.map((e) => e.id),
+      lernstoff(lektion).map((e) => e.id),
       5,
     );
     expect(aktuelleLektion(alleLektionen, f).nr).toBe(4);
+    const ohneGrammatik = geuebt(
+      vorrat.map((e) => e.id),
+      5,
+    );
+    expect(aktuelleLektion(alleLektionen, ohneGrammatik).nr).toBe(3);
   });
 });
 
