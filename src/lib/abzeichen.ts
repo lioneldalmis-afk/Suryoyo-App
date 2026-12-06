@@ -5,7 +5,7 @@
 import type { Lektion } from '../types';
 import type { Motivation } from './motivation';
 import { geuebt, type Fortschritt } from './progress';
-import { lektionsstand } from './session';
+import { lektionsstand } from './einheiten';
 import { laengsteSerie } from './zeit';
 
 export type AbzeichenArt =

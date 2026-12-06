@@ -188,6 +188,9 @@ export function Auswahl({ schritt, antwort, onAntwort, onWeiter }: AuswahlProps)
   const schreibweise = schritt.typ === 'hoeren' && !!schritt.schreibweise;
   // Gefragt wird auf Surayt (gelesen oder gehört), geantwortet auf Deutsch – oder umgekehrt.
   const frageAufSurayt = nurHoeren || schritt.richtung === 'sur-de';
+  // In Grammatik-Einheiten steht das Thema oben, und die Frage kann anders lauten („Welche Form passt?“).
+  const thema = paar ? undefined : schritt.thema;
+  const eigeneFrage = paar ? undefined : schritt.frage;
 
   useEffect(() => {
     if (frageAufSurayt && e.audio) void spiele(e.audio);
@@ -216,6 +219,8 @@ export function Auswahl({ schritt, antwort, onAntwort, onWeiter }: AuswahlProps)
             <>
               Hörpaar <Surayt>{schritt.laute}</Surayt>
             </>
+          ) : thema ? (
+            thema
           ) : schreibweise ? (
             'Genau hinhören'
           ) : nurHoeren ? (
@@ -225,7 +230,9 @@ export function Auswahl({ schritt, antwort, onAntwort, onWeiter }: AuswahlProps)
           )}
         </p>
         <h1 className="aufgabe__frage">
-          {paar || schreibweise
+          {eigeneFrage
+            ? eigeneFrage
+            : paar || schreibweise
             ? e.art === 'satz'
               ? 'Welchen Satz hörst du?'
               : 'Welches Wort hörst du?'

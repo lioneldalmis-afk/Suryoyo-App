@@ -55,8 +55,10 @@ export function Bauen({ schritt, antwort, onAntwort, onWeiter }: Props<BauenSchr
   return (
     <div className="aufgabe">
       <div className="aufgabe__inhalt">
-        <p className="aufgabe__art">Satz bauen</p>
-        <h1 className="aufgabe__frage">{nachGehoer ? 'Hör zu und bau den Satz' : 'Bau den Satz auf Surayt'}</h1>
+        <p className="aufgabe__art">{schritt.thema ?? 'Satz bauen'}</p>
+        <h1 className="aufgabe__frage">
+          {schritt.frage ?? (nachGehoer ? 'Hör zu und bau den Satz' : 'Bau den Satz auf Surayt')}
+        </h1>
 
         <div className="frage">
           {nachGehoer ? (
@@ -132,8 +134,8 @@ export function Luecke({ schritt, antwort, onAntwort, onWeiter }: Props<LueckeSc
   return (
     <div className="aufgabe">
       <div className="aufgabe__inhalt">
-        <p className="aufgabe__art">Lückentext</p>
-        <h1 className="aufgabe__frage">Welches Wort fehlt?</h1>
+        <p className="aufgabe__art">{schritt.thema ?? 'Lückentext'}</p>
+        <h1 className="aufgabe__frage">{schritt.frage ?? 'Welches Wort fehlt?'}</h1>
 
         <div className="frage frage--luecke">
           <p className="luecke__satz">

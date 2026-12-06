@@ -12,6 +12,7 @@
 
 import { useEffect, useState } from 'react';
 import { alleLektionen, NUR_MIT_BILD } from '../data';
+import { ganzeGrammatik } from '../data/grammatik';
 import type { Eintrag, Glossar, Grammatik, GrammatikEintrag, GrammatikSeite, GrossesGlossar, Lektion, Quelle } from '../types';
 import { grundformen, synonymeVon } from './deutsch';
 import { fold, kern, woerter, zerlege } from './text';
@@ -822,7 +823,12 @@ function ladeZusatz(): Promise<Woerterbuch> {
   laden ??= Promise.all([import('../data/glossar-a.json'), import('../data/grammatik.json'), import('../data/glossar.json')])
     .then(
       ([g, gr, gg]) =>
-        (mitZusatz = baueWoerterbuch(alleLektionen, g.default as Glossar, gr.default as unknown as Grammatik, gg.default as unknown as GrossesGlossar)),
+        (mitZusatz = baueWoerterbuch(
+          alleLektionen,
+          g.default as Glossar,
+          ganzeGrammatik(gr.default as unknown as Grammatik),
+          gg.default as unknown as GrossesGlossar,
+        )),
     )
     .catch(() => {
       laden = null; // beim nächsten Öffnen nochmal versuchen

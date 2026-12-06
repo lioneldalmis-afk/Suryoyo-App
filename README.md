@@ -35,7 +35,8 @@ Prototyp mit allen 16 Lektionen aus Level A des Lehrbuchs *Šlomo Surayt*:
 - Lektion 1 und 2 als Aussprache-Guide: Alphabet, besondere Laute mit Beispielwörtern und Hörpaare („talyo – ṭalyo“)
 - Zu Lektion 3–16 der Dialog oder Lesetext zum Anhören, Zeile für Zeile oder am Stück
 - Zusammen gut 1.300 Wörter, jedes mit Aufnahme
-- Lernpfad wie bei Sprach-Apps: Jede Lektion ist in kleine Einheiten aufgeteilt (318 insgesamt), die nacheinander freigeschaltet werden
+- Lernpfad wie bei Sprach-Apps: Jede Lektion ist in kleine Einheiten aufgeteilt (406 insgesamt), die nacheinander freigeschaltet werden
+- Grammatik in jeder Lektion (3–16): ein Reiter „Grammatik“ mit der Grammatik-Seite des Lehrbuchs (Beispiele zum Anhören) und 88 Grammatik-Einheiten im Lernpfad – erst eine Erklärung aus dem Lehrbuch, dann Übungen dazu („Welche Form passt?“, „Was für eine Form ist das?“, „Welche Form fehlt?“)
 - Übungstypen: Karteikarte, Multiple Choice, Hören & Auswählen und „Genau hinhören“ (in den Einheiten), Hörpaar, Satz bauen, Lückentext, Nachsprechen (eigene Aufnahme mit dem Original vergleichen) und Dialog-Rollenspiel
 - Karteikasten mit 6 Fächern (Active Recall + Spaced Repetition): Karte ansehen, selbst überlegen, aufdecken und bewerten. Was man nicht wusste, kommt gleich wieder, Gewusstes nach 1, 3, 7, 14 und 30 Tagen. Was sitzt, kommt umgedreht (Deutsch vorne), und auch die Aufgaben in den Einheiten werden kniffliger
 - Der Fortschritt wird nach jeder Antwort gespeichert; eine abgebrochene Einheit geht beim nächsten Mal an derselben Stelle weiter
@@ -77,9 +78,9 @@ npm run build
 
 | Ort | Inhalt |
 |---|---|
-| `src/data/` | Die Inhalte als JSON: `kurs.json` (Lernpfad), `lektion-01.json` bis `lektion-16.json` (Einleitung, Dialog oder Lesetext bzw. Aussprache, Wortschatz, Audio-Links), `glossar-a.json` (Glossar A) und `grammatik.json` (Grammatik, Verb- und Formentabellen), beide für den Übersetzer |
+| `src/data/` | Die Inhalte als JSON: `kurs.json` (Lernpfad), `lektion-01.json` bis `lektion-16.json` (Einleitung, Dialog oder Lesetext bzw. Aussprache, Wortschatz, Audio-Links), `glossar-a.json` (Glossar A), `grammatik-lektionen.json` (Grammatik der Lektionen, für Lernpfad und Übersetzer) und `grammatik.json` (Verb- und Formentabellen, Grammatik von Level B, für den Übersetzer) |
 | `inhalte/` | Listen zum Prüfen durch Menschen, z. B. die Familientisch-Sätze |
-| `src/lib/` | Logik ohne Oberfläche: Übungen erzeugen (`session.ts`), Einheiten und Karteikasten-Runden (`einheiten.ts`), falsche Antwortmöglichkeiten (`ablenker.ts`), Lernstand und Karteikasten (`progress.ts`), XP, Serie und Satz der Woche (`motivation.ts`), Abzeichen (`abzeichen.ts`), Suche im Übersetzer und Schilder (`woerterbuch.ts`), zuletzt Nachgeschlagenes und Wortanfragen (`nachschlagen.ts`), Rollenspiel (`rollenspiel.ts`), eigene Aufnahme (`aufnahme.ts`), Audio (`audio.ts`), Adressen (`router.ts`) |
+| `src/lib/` | Logik ohne Oberfläche: Übungen erzeugen (`session.ts`), Einheiten und Karteikasten-Runden (`einheiten.ts`), Grammatik-Einheiten (`grammatikeinheiten.ts`), falsche Antwortmöglichkeiten (`ablenker.ts`), Lernstand und Karteikasten (`progress.ts`), XP, Serie und Satz der Woche (`motivation.ts`), Abzeichen (`abzeichen.ts`), Suche im Übersetzer und Schilder (`woerterbuch.ts`), zuletzt Nachgeschlagenes und Wortanfragen (`nachschlagen.ts`), Rollenspiel (`rollenspiel.ts`), eigene Aufnahme (`aufnahme.ts`), Audio (`audio.ts`), Adressen (`router.ts`) |
 | `src/screens/` | Die Bildschirme: Start, Lektion, Übungsrunde, Karteikasten, Übersetzer (`Woerterbuch.tsx`), Rollenspiel, Erfolge, Über die App |
 | `src/components/` | Bausteine wie Lautsprecher-Knopf, Leiste am unteren Rand und die Übungsaufgaben |
 | `src/styles.css` | Die gesamte Gestaltung; Farben stehen oben als Variablen |
