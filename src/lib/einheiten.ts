@@ -4,6 +4,7 @@
 // Übungsrunde von wenigen Minuten.
 
 import type { Eintrag, Lektion } from '../types';
+import { baueGrammatikEinheit, grammatikStoffe, type GrammatikStoff } from './grammatikeinheiten';
 import { faelligAm, geuebt, istFaellig, MAX_STUFE, stufe, type Fortschritt } from './progress';
 import {
   ersteAbfrage,
@@ -24,6 +25,8 @@ export interface Einheit {
   /** 1, 2, 3 … innerhalb der Lektion */
   nr: number;
   eintraege: Eintrag[];
+  /** Grammatik-Einheit: Erklärung aus dem Lehrbuch und Übungen dazu (Fahrplan, Phase 3b). */
+  grammatik?: GrammatikStoff;
 }
 
 /** Ab so vielen Einträgen endet eine Einheit beim nächsten Satz. */
@@ -56,8 +59,54 @@ function teile(lektion: Lektion): Einheit[] {
   for (let i = stuecke.length - 1; i > 0; i--) {
     if (stuecke[i].length < MINDESTENS) stuecke[i - 1].push(...stuecke.splice(i, 1)[0]);
   }
-  return stuecke.map((eintraege, i) => ({ lektion: lektion.nr, nr: i + 1, eintraege }));
+  const liste = mitGrammatik(
+    stuecke.map((eintraege) => ({ eintraege })),
+    grammatikStoffe(lektion.nr),
+  );
+  return liste.map((x, i) => ({ lektion: lektion.nr, nr: i + 1, ...x }));
 }
+
+/**
+ * Grammatik-Einheiten werden gleichmäßig zwischen die Einheiten mit dem Text der
+ * Lektion gesetzt, in der Reihenfolge des Lehrbuchs – nie vor die erste. So
+ * wechseln sich Text und Grammatik ab, und wer den Text gelernt hat, hat auch
+ * die Grammatik der Lektion gesehen. Danach kommen die übrigen Wörter.
+ */
+function mitGrammatik(
+  basis: { eintraege: Eintrag[] }[],
+  grammatik: readonly GrammatikStoff[],
+): { eintraege: Eintrag[]; grammatik?: GrammatikStoff }[] {
+  const mitText = basis.map((b) => b.eintraege.some((e) => e.art === 'satz')).lastIndexOf(true) + 1 || basis.length;
+  const nach = (g: number) => Math.max(1, Math.round(((g + 1) * mitText) / (grammatik.length + 1)));
+  const liste: { eintraege: Eintrag[]; grammatik?: GrammatikStoff }[] = [];
+  let g = 0;
+  basis.forEach((b, i) => {
+    liste.push(b);
+    while (g < grammatik.length && i + 1 >= nach(g)) liste.push({ eintraege: grammatik[g].eintraege, grammatik: grammatik[g++] });
+  });
+  while (g < grammatik.length) liste.push({ eintraege: grammatik[g].eintraege, grammatik: grammatik[g++] });
+  return liste;
+}
+
+/**
+ * Alles, was in einer Lektion gelernt wird: Wörter und Sätze in Lernreihenfolge,
+ * danach die Formen und Beispiele der Grammatik-Einheiten.
+ */
+export function lernstoff(lektion: Lektion): Eintrag[] {
+  let alle = stoffGemerkt.get(lektion);
+  if (!alle) {
+    const gesehen = new Set<string>();
+    alle = einheiten(lektion)
+      .flatMap((e) => e.eintraege)
+      .filter((e) => !gesehen.has(e.id) && !!gesehen.add(e.id));
+    const reihe = new Map(lernreihenfolge(lektion).map((e, i) => [e.id, i]));
+    alle.sort((a, b) => (reihe.get(a.id) ?? Infinity) - (reihe.get(b.id) ?? Infinity));
+    stoffGemerkt.set(lektion, alle);
+  }
+  return alle;
+}
+
+const stoffGemerkt = new WeakMap<Lektion, Eintrag[]>();
 
 /** Text-Teil: Eine Einheit endet mit einem Satz, sobald sie groß genug ist. */
 function nachSaetzen(reihe: readonly Eintrag[]): Eintrag[][] {
@@ -108,7 +157,7 @@ export function naechsteEinheit(lektion: Lektion, f: Fortschritt): Einheit | und
 
 /** Alle Einträge, die heute zum Wiederholen dran sind: die schwächsten und am längsten fälligen zuerst. */
 export function faellige(lektionen: readonly Lektion[], f: Fortschritt, heute: number, zufall: Zufall = Math.random): Eintrag[] {
-  const alle = lektionen.flatMap((l) => lernreihenfolge(l)).filter((e) => istFaellig(f, e.id, heute));
+  const alle = lektionen.flatMap((l) => lernstoff(l)).filter((e) => istFaellig(f, e.id, heute));
   return mische(alle, zufall).sort((a, b) => stufe(f, a.id) - stufe(f, b.id) || faelligAm(f[a.id]) - faelligAm(f[b.id]));
 }
 
@@ -146,6 +195,14 @@ export interface EinheitOptionen {
  */
 export function baueEinheit(einheit: Einheit, f: Fortschritt, optionen: EinheitOptionen, zufall: Zufall = Math.random): Schritt[] {
   const { vorratFuer } = optionen;
+  if (einheit.grammatik) {
+    return baueGrammatikEinheit(
+      einheit.grammatik,
+      f,
+      { vorrat: einheit.eintraege.length ? vorratFuer(einheit.eintraege[0]) : [], sprechen: optionen.sprechen },
+      zufall,
+    );
+  }
   const alle = einheit.eintraege;
   const neue = alle.filter((e) => !geuebt(f, e.id));
   const bekannte = alle.filter((e) => geuebt(f, e.id));
@@ -217,7 +274,7 @@ export function karteikasten(lektionen: readonly Lektion[], f: Fortschritt, heut
   let heuteDran = 0;
   let morgenDran = 0;
   const gesehen = new Set<string>();
-  for (const e of lektionen.flatMap((l) => lernreihenfolge(l))) {
+  for (const e of lektionen.flatMap((l) => lernstoff(l))) {
     if (gesehen.has(e.id) || !geuebt(f, e.id)) continue;
     gesehen.add(e.id);
     faecher[stufe(f, e.id)]++;
@@ -225,4 +282,34 @@ export function karteikasten(lektionen: readonly Lektion[], f: Fortschritt, heut
     else if (istFaellig(f, e.id, heute + 1)) morgenDran++;
   }
   return { faecher, gesamt: gesehen.size, heuteDran, morgenDran };
+}
+
+// --- Stand einer Lektion -----------------------------------------------------
+
+/** Wie weit eine Lektion geübt ist: Einträge (auch Grammatik), die mindestens einmal in einer Übung dran waren. */
+export function lektionsstand(lektion: Lektion, f: Fortschritt) {
+  const alle = lernstoff(lektion);
+  const anzahl = alle.filter((e) => geuebt(f, e.id)).length;
+  return { gesamt: alle.length, geuebt: anzahl, anteil: alle.length ? anzahl / alle.length : 0 };
+}
+
+/**
+ * Wo es auf der Startseite weitergeht: in der zuletzt geübten Lektion, solange
+ * sie nicht fertig ist – sonst in der ersten Lektion mit Text, die noch nicht
+ * fertig geübt ist.
+ */
+export function aktuelleLektion(lektionen: readonly Lektion[], f: Fortschritt): Lektion {
+  let zuletzt: Lektion | undefined;
+  let zeit = 0;
+  for (const l of lektionen) {
+    for (const e of lernstoff(l)) {
+      const t = f[e.id]?.zuletzt ?? 0;
+      if (t > zeit) [zeit, zuletzt] = [t, l];
+    }
+  }
+  if (zuletzt && lektionsstand(zuletzt, f).anteil < 1) return zuletzt;
+  // Lektion 1 und 2 (Alphabet, Aussprache) sind zum Nachschlagen da – der
+  // Einstieg ist die erste Lektion mit Dialog oder Text.
+  const hauptlektionen = lektionen.filter((l) => !l.aussprache);
+  return hauptlektionen.find((l) => lektionsstand(l, f).anteil < 1) ?? hauptlektionen[0] ?? lektionen[0];
 }

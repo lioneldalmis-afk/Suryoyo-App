@@ -6,6 +6,7 @@
 //   node scripts/extract-lesson.mjs 1-16       mehrere Lektionen
 //   node scripts/extract-lesson.mjs glossar    Glossar A → glossar-a.json
 //   node scripts/extract-lesson.mjs grammatik  Grammatik 3–24, Verb- und Formentabellen → grammatik.json
+//                                             (Grammatik der Lektionen in der App → grammatik-lektionen.json)
 //   node scripts/extract-lesson.mjs glossar-gross  großes Glossar (Teil 5) → glossar.json
 //
 // Lektion 1 und 2 (Alphabet und Laute) sind anders aufgebaut als die übrigen

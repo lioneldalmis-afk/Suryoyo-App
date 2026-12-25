@@ -9,11 +9,10 @@ import { Surayt } from '../components/Surayt';
 import { APP_NAME, QUELLE } from '../config';
 import { alleLektionen, kurs, verfuegbar } from '../data';
 import { entsperren } from '../lib/audio';
-import { einheitGeuebt, einheiten, karteikasten, naechsteEinheit } from '../lib/einheiten';
+import { aktuelleLektion, einheitGeuebt, einheiten, karteikasten, lektionsstand, naechsteEinheit } from '../lib/einheiten';
 import { useMotivation } from '../lib/motivation';
 import { useFortschritt } from '../lib/progress';
 import { href, type Route } from '../lib/router';
-import { aktuelleLektion, lektionsstand } from '../lib/session';
 import { serie, tagNummer, tagSchluessel } from '../lib/zeit';
 
 // Maße des Lernpfads in Pixeln.

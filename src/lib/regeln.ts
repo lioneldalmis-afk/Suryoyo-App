@@ -58,6 +58,11 @@ import {
   zerlegeDeutsch,
   gleichePerson,
   befinden,
+  befehl,
+  type Befehl,
+  heissen,
+  hungerDurst,
+  jahreAlt,
   grundformen,
   istFunktionswort,
   praepositionFrei,
@@ -105,6 +110,7 @@ export type RegelId =
   | 'adverb'
   | 'frage'
   | 'janein'
+  | 'imperativ'
   | 'und';
 
 /** Wo eine Regel im Lehrbuch steht: Seite und Überschrift des Abschnitts; der Erklärsatz enthält `zitat`. */
@@ -340,6 +346,17 @@ const DEFS: RegelDef[] = [
     beleg: (f) => f.art === 'satz',
   },
   {
+    // „Komm!“, „Iss!“, „Schlaf nicht!“ – Formen aus den Verb- und Formentabellen (Surcofo, Teil 4)
+    id: 'imperativ',
+    name: 'Imperativ',
+    stellen: [
+      { seite: '1.16.3', abschnitt: '1. Der Imperativ regelmäßiger Verben' },
+      { seite: '1.16.3', abschnitt: '2. Verneinung des Imperativs' },
+    ],
+    zitat: { seite: '1.16.3', enthaelt: ['Der Imperativ kennt jeweils eine Form für Singular und Plural', 'Während die Singularform endungslos ist', 'Der Imperativ wird mit Hilfe von lo'] },
+    beleg: (f) => /!\s*$/.test(f.deutsch),
+  },
+  {
     id: 'janein',
     name: 'Frage ohne Fragewort',
     stellen: [
@@ -449,6 +466,10 @@ interface Tafeln {
   verben: Map<string, string[]>;
   /** Zitierform → Grundformen des Präsens mit Person */
   grundformen: Map<string, PForm[]>;
+  /** Zitierform → Imperativ: Einzahl, Mehrzahl, bei „kommen“ und „gehen“ männlich/weiblich (Grammatik 16d, 23a) */
+  imperativ: Map<string, { sg: Form[]; pl: Form[]; m: Form[]; f: Form[] }>;
+  /** Deutsches Verb (Infinitiv) → Verben mit Imperativ in den Tabellen */
+  imperativVerben: Map<string, string[]>;
   /** Zitierform → Präteritum mit Person (Tabellen; aus dem Glossar nach dem Muster der Tabellen) */
   praeteritum: Map<string, PForm[]>;
   /** Das Muster der Verbtabellen für das Präteritum */
@@ -488,6 +509,8 @@ interface Tafeln {
   weil?: Form;
   /** Fragewörter (Grammatik 24a): „wo“ → ayko … */
   fragewoerter: Map<string, Form>;
+  /** „wie viel“: kmo bei zählbaren Substantiven in der Mehrzahl, mëqqa bei nicht zählbaren (Anmerkung in Grammatik 24a) */
+  wieViel?: { zaehlbar: Form; unzaehlbar: Form };
   /** Fragepartikel ma „etwa“, im Deutschen oft „denn“ (Grammatik 24a) */
   fragepartikel?: Form;
   /** Adverbien (Grammatik 18b und „(adv.)“ im Glossar): „heute“ → adyawma, „heute abend“ → adcaṣriye */
@@ -1121,6 +1144,50 @@ function tafeln(wb: Woerterbuch): Tafeln {
     }
   }
 
+  // Imperativ (Grammatik 16d): „Der Imperativ kennt jeweils eine Form für Singular und Plural. Während die
+  // Singularform endungslos ist, ist die Pluralform durch ein –u am Ende gekennzeichnet.“ Die Tabellen
+  // beschriften ihn mit „Imperativ, Sg.“/„Pl.“, bei „kommen“ und „gehen“ mit „m.“, „f.“, „pl.“ – oder nur
+  // mit „Imperativ“: dann stehen beide Formen nacheinander (Sg. – Pl.), die zweite mit -u.
+  const imperativ = new Map<string, { sg: Form[]; pl: Form[]; m: Form[]; f: Form[] }>();
+  const imperativVerben = new Map<string, string[]>();
+  for (const [verb, formen] of wb.gruppen) {
+    const eintrag = { sg: [] as Form[], pl: [] as Form[], m: [] as Form[], f: [] as Form[] };
+    const nimm = (art: keyof typeof eintrag, f: Fund) => {
+      const fo = { form: genau(f.latein), fund: f };
+      if (surWoerter(f.latein).length === 1 && !eintrag[art].some((x) => x.form === fo.form)) eintrag[art].push(fo);
+    };
+    const paare = new Map<string, Fund[]>();
+    for (const f of formen) {
+      for (const st of f.stellen ?? []) {
+        if (st.verb !== verb || !/^Imperativ\b/.test(st.merkmal ?? '') || /verneint/.test(st.merkmal ?? '')) continue;
+        const m = st.merkmal!;
+        if (/\bSg\./.test(m)) nimm('sg', f);
+        else if (/\bPl\./i.test(m)) nimm('pl', f);
+        else if (/, m\.$/.test(m)) nimm('m', f);
+        else if (/, f\.$/.test(m)) nimm('f', f);
+        else if (m === 'Imperativ') {
+          const k = `${st.seite}|${st.block}`;
+          const liste = paare.get(k) ?? [];
+          if (!liste.includes(f)) liste.push(f);
+          paare.set(k, liste);
+        }
+      }
+    }
+    for (const liste of paare.values()) {
+      if (liste.length !== 2) continue;
+      const [sg, pl] = [...liste].sort((a, b) => a.latein.length - b.latein.length);
+      if (!/u$/.test(genau(pl.latein)) || genau(pl.latein).slice(0, -1).length < 1) continue;
+      nimm('sg', sg);
+      nimm('pl', pl);
+    }
+    if (!eintrag.sg.length && !eintrag.m.length) continue;
+    imperativ.set(verb, eintrag);
+    for (const b of new Set(formen.flatMap((f) => bedeutungen(f.deutsch)))) {
+      if (!/^[a-zäöüß]+$/.test(b)) continue;
+      imperativVerben.set(b, [...new Set([...(imperativVerben.get(b) ?? []), verb])]);
+    }
+  }
+
   // Deutsche Präsensformen der Verben, damit „er isst“ schnell zu „essen“ findet
   // „sein“, „haben“, „werden“ haben eigene Regeln (Kopula, „haben“, Futur) – nicht als gewöhnliches Verb.
   const finit = new Map<string, string[]>();
@@ -1259,6 +1326,17 @@ function tafeln(wb: Woerterbuch): Tafeln {
   }
 
   // „Die Fragepartikel ma „etwa“ … Im Deutschen bleibt ma unübersetzt oder kann mit „denn“ wiedergegeben werden“ (Grammatik 24a)
+  // „In Fragen mit zählbaren Substantiven im Plural wird „wie viel“ durch kmo und in Fragen mit nicht
+  // zählbaren Substantiven durch mëqqa ausgedrückt“ (Anmerkung in Grammatik 24a): die beiden Wörter in dieser Reihenfolge
+  let wieViel: { zaehlbar: Form; unzaehlbar: Form } | undefined;
+  for (const b of g24?.bloecke ?? []) {
+    if (b.art !== 'absatz' || !b.teile.map((x) => x.text).join('').includes('zählbaren Substantiven im Plural')) continue;
+    const [z, u] = b.teile.filter((x) => x.sur).map((x) => genau(x.text.trim()));
+    const fz = [...fragewoerter.values()].find((x) => x.form === z);
+    const fu = [...fragewoerter.values()].find((x) => x.form === u) ?? (g24?.eintraege.find((e) => genau(e.latein) === u) ? { form: u, fund: fundVon(g24!.eintraege.find((e) => genau(e.latein) === u)!.id)! } : undefined);
+    if (z && u && fz && fu?.fund) wieViel = { zaehlbar: fz, unzaehlbar: fu };
+    break;
+  }
   let fragepartikel: Form | undefined;
   for (let i = 0; g24 && i < g24.bloecke.length && !fragepartikel; i++) {
     const b = g24.bloecke[i];
@@ -1324,6 +1402,7 @@ function tafeln(wb: Woerterbuch): Tafeln {
     ...(konjunktionD ? { dass: konjunktionD } : {}),
     ...(weilWort ? { weil: weilWort } : {}),
     fragewoerter,
+    ...(wieViel ? { wieViel } : {}),
     ...(fragepartikel ? { fragepartikel } : {}),
     adverbien,
     keineZeitangabe: nichtZeit,
@@ -1352,6 +1431,8 @@ function tafeln(wb: Woerterbuch): Tafeln {
     futur: marker('Futurmarker'),
     verben,
     grundformen,
+    imperativ,
+    imperativVerben,
     praeteritum,
     musterVergangen,
     objekt: objektSuffixe(wb, grundformen, seiteMit('Verben mit Objektsuffixen')),
@@ -1700,8 +1781,9 @@ function gruppe(ctx: Ctx, t: readonly DeToken[], rolle: Rolle, opt: { zahl?: Zah
     return aus;
   }
 
-  // Zahl: „drei Häuser“ (Grammatik 8b) – ab zwei steht das Gezählte in der Mehrzahl
-  if (t.length === 2 && !UNBESTIMMT.has(erstes.w) && !BESTIMMT.has(erstes.w) && !KEIN.has(erstes.w) && rolle !== 'praedikat') {
+  // Zahl: „drei Häuser“ (Grammatik 8b) – ab zwei steht das Gezählte in der Mehrzahl; als Prädikat nur
+  // das Alter („arbci ëšne yo – er/sie ist vierzig Jahre alt“, Grammatik 4b)
+  if (t.length === 2 && !UNBESTIMMT.has(erstes.w) && !BESTIMMT.has(erstes.w) && !KEIN.has(erstes.w) && (rolle !== 'praedikat' || kopf === 'jahre')) {
     for (const w of nomen(ctx, kopf, { zahl: 'pl', sicher: true })) {
       const g = w.m.geschlecht === 'mf' ? undefined : (w.m.geschlecht as 'm' | 'f');
       for (const z of zahlwort(ctx, erstes.w, g)) {
@@ -1793,7 +1875,8 @@ function name(ctx: Ctx, w: string): Bau | undefined {
  * In der Gegenprobe nicht: Dort kommen nur Wörter aus den Daten vor.
  */
 function eingabeName(ctx: Ctx, t: DeToken): Bau | undefined {
-  if (ctx.ohne || !t.roh || !/^\p{L}{2,}$/u.test(t.roh) || istFunktionswort(t.w) || ctx.ix.namen.has(t.w)) return undefined;
+  // Namen schreibt man groß – ein kleingeschriebenes unbekanntes Wort („weh“, „zwanzig“) ist kein Name.
+  if (ctx.ohne || !t.roh || !/^\p{Lu}\p{L}+$/u.test(t.roh) || istFunktionswort(t.w) || ctx.ix.namen.has(t.w)) return undefined;
   if (bekannt(ctx, t.w)) return undefined;
   const text = t.roh.charAt(0).toUpperCase() + t.roh.slice(1);
   return {
@@ -2054,9 +2137,11 @@ function praedikat(ctx: Ctx, t: readonly DeToken[], x: Person, negiert: boolean)
   aus.push(...wendung(ctx, t));
   // „im Haus“
   aus.push(...mitPraeposition(ctx, t));
-  // Substantiv, auch mit „ein“ oder „kein“ – in der Zahl des Subjekts
+  // Substantiv, auch mit „ein“ oder „kein“ – in der Zahl des Subjekts, mit „ein“ immer Einzahl („wir sind eine Familie“)
   // Mit bestimmtem Artikel („er ist der Lehrer“) zeigt das Lehrbuch keine Beispiele; mit Possessiv steht er immer.
-  for (const g of gruppe(ctx, t, 'praedikat', { zahl: x.zahl, negiert })) {
+  const einzahl = /^(ein|eine|einen)$/.test(t[0]?.w ?? '');
+  for (const g of gruppe(ctx, t, 'praedikat', { zahl: einzahl ? 'sg' : x.zahl, negiert })) {
+    if (einzahl && g.zahl === 'pl') continue;
     if (g.regeln.some((r) => r.regel === 'artikel') && !g.regeln.some((r) => r.regel === 'possessiv')) continue;
     aus.push(g);
   }
@@ -2109,6 +2194,21 @@ function baue(ctx: Ctx, t: readonly DeToken[], opt: { frage?: boolean; zeit?: 'v
       if (!s.regeln.some((r) => r.regel === 'artikel' || r.regel === 'possessiv' || r.regel === 'possessiv2') && !istName) continue;
       const pt = t.slice(i + 1);
       if (pt.length !== 1) continue;
+      // Ein Name als Prädikat: „mein Name ist Afrem“ = ëšmi Afrem yo (Lektion 3: „ono ëšmi Afrem yo – ich heiße Afrem“)
+      if (!istName && zahl === 'sg') {
+        const n = ctx.ix.namen.has(pt[0].w) ? name(ctx, pt[0].w) : eingabeName(ctx, pt[0]);
+        const x: Person = { p: 3, zahl, ...(s.g ? { g: s.g } : {}) };
+        const kop = formFuerPerson(ix.kopula, x);
+        if (n && kop) {
+          const nameStuecke = n.stuecke.filter((y) => y.rolle === 'Name');
+          aus.push(
+            mitRegel(
+              { ...s, stuecke: [...s.stuecke, ...nameStuecke, formStueck(kop, 'Kopula', x, 'Gegenwart')], ...(n.hinweise ? { hinweise: n.hinweise } : {}), ...(n.eingabeName ? { eingabeName: n.eingabeName } : {}) },
+              'kopula',
+            ),
+          );
+        }
+      }
       // Ein Name ohne bekanntes Geschlecht: beide Formen des Adjektivs
       const geschlechter = s.g || zahl === 'pl' ? [s.g] : istName ? (['m', 'f'] as const) : [undefined];
       for (const ge of geschlechter) {
@@ -2132,7 +2232,23 @@ function baue(ctx: Ctx, t: readonly DeToken[], opt: { frage?: boolean; zeit?: 'v
   // „Das ist ein Haus“ = Demonstrativ + Substantiv + Kopula (Grammatik 5b, Beispiele „haṯe i aṯtayḏi yo“, „hani … ne“)
   if (/^(das|dies|diese|dieser|dieses)$/.test(a.w) && (b.w === 'ist' || b.w === 'sind') && rest.length) {
     const zahl: Zahl = b.w === 'ist' ? 'sg' : 'pl';
-    for (const g of gruppe(ctx, rest, 'praedikat', { zahl })) {
+    // Auch eine Wendung aus den Daten („i aṯtayḏi – meine Frau“) oder ein Name aus dem Lehrbuch („Haṯe i Saro yo“);
+    // das Geschlecht zeigt dann der Artikel (Grammatik 3a), sonst wird nichts gebaut.
+    const artikelG = (s: readonly Stueck[]): 'm' | 'f' | undefined =>
+      s[0]?.text === ix.artikel.m?.form ? 'm' : s[0]?.text === ix.artikel.f?.form ? 'f' : undefined;
+    const ausDaten: Bau[] = [];
+    if (zahl === 'sg') {
+      for (const w of wendung(ctx, rest)) {
+        const ersteWoerter = w.stuecke.flatMap((s) => s.text.split(' ')).map((text) => ({ text }) as Stueck);
+        const g = artikelG(ersteWoerter);
+        if (g) ausDaten.push({ ...w, zahl: 'sg', g });
+      }
+      if (rest.length === 1 && ix.namen.has(rest[0].w)) {
+        const n = name(ctx, rest[0].w);
+        if (n?.g) ausDaten.push(n);
+      }
+    }
+    for (const g of [...ausDaten, ...gruppe(ctx, rest, 'praedikat', { zahl })]) {
       if (g.regeln.some((r) => r.regel === 'artikel' && !g.regeln.some((q) => q.regel === 'possessiv'))) continue;
       const dem = zahl === 'pl' ? ix.demonstrativ.pl : g.g === 'm' ? ix.demonstrativ.m : g.g === 'f' ? ix.demonstrativ.f : undefined;
       const x: Person = { p: 3, zahl, ...(g.g && zahl === 'sg' ? { g: g.g } : {}) };
@@ -2707,12 +2823,19 @@ function teilsatz(
   const ix = ctx.ix;
   // Nebensatz („dass du müde bist“): Verb vom Ende hinter das Subjekt
   if (opt.nebensatz) return hauptsatzStellung(t0).flatMap((v) => teilsatz(ctx, v, { ...opt, nebensatz: false }));
-  // „Mir geht es gut“ wie „ich bin gut“ – so übersetzt es das Lehrbuch (deutsch.ts)
-  const umgestellt = befinden(t0);
+  // „Mir geht es gut“ wie „ich bin gut“, „ich heiße Afrem“ wie „mein Name ist Afrem“, „Jahre alt“ ohne „alt“,
+  // „Hunger haben“ wie „hungrig sein“ – so übersetzt es das Lehrbuch (deutsch.ts)
+  const umgestellt = [...befinden(t0), ...heissen(t0), ...jahreAlt(t0), ...hungerDurst(t0)];
   if (umgestellt.length) {
     return umgestellt.flatMap((u) =>
       teilsatz(ctx, u.tokens, opt).map((r) => ({ ...r, bau: { ...r.bau, hinweise: [...new Set([...(r.bau.hinweise ?? []), u.hinweis])] } })),
     );
+  }
+  // Befehl: „Komm!“, „Iss!“, „Trink Wasser!“, „Schlaf nicht!“ (Grammatik 16d)
+  if (!opt.frage && !opt.subjektDavor?.length && !opt.zeit) {
+    const befehle = befehl(t0, (inf) => imperativVerbenFuer(ctx, inf, befehlVerneint(t0)).length > 0);
+    const aus = befehle.flatMap((b) => befehlSaetze(ctx, b));
+    if (aus.length) return aus.map((bau) => ({ bau, subjekt: [] }));
   }
   // Trennbare Verben: „Kommst du mit?“ → „mitkommst du“, „Ich kam mit“ → „ich mitkam“ (deutsch.ts)
   const getrennt = trennbar(t0, (f) => istVerbform(ctx, f) || ix.praeteritumDe.has(f));
@@ -2727,6 +2850,11 @@ function teilsatz(
     const davor = opt.subjektDavor?.length && t0[0] && !istPronomen(t0[1]?.w ?? '') && (HABEN.includes(t0[0].w) || SEIN.includes(t0[0].w)) ? opt.subjektDavor : [];
     const vg = vergangenheit([...davor, ...t0], (w) => ix.partizip.get(w) ?? [], (w) => ix.praeteritumDe.get(w) ?? []);
     if (vg.length) return vg.flatMap((v) => teilsatz(ctx, v.tokens, { ...opt, subjektDavor: undefined, zeit: v.kopula ? 'kopula' : 'vergangen' }));
+  }
+  // „Wie viele Kinder hast du?“ = kmo nacime këtlux? (Grammatik 24a: „kmo yolufe këtxu bu sëdro?“, „Mëqqa zabno këtlux?“)
+  if (opt.frage && t0[0]?.w === 'wie' && (t0[1]?.w === 'viele' || t0[1]?.w === 'viel')) {
+    const aus = wieVielHaben(ctx, t0);
+    if (aus.length) return aus.map((bau) => ({ bau, subjekt: [] }));
   }
   let t = [...t0];
   const vorne: Bau[] = [];
@@ -2753,19 +2881,34 @@ function teilsatz(
       }
     }
   }
+  // „Wer kommt heute?“: „wer“ ist das Subjekt – gebaut wie „er kommt heute“ (das Pronomen fällt im Surayt weg), davor man „wer“
+  if (fragewort && t0[0]?.w === 'wer' && t[0] && istVerbform(ctx, t[0].w) && !SEIN.includes(t[0].w) && !WAR.includes(t[0].w) && !(t[1] && istPronomen(t[1].w))) {
+    const aus = teilsatz(ctx, [{ w: 'er' }, ...t], { ...opt, innen: true });
+    return aus.filter((r) => !r.bau.ich).map((r) => ({ bau: wickle(ctx, r.bau, fragewort, vorne, opt), subjekt: [] }));
+  }
   // Verb am Anfang: „Kommst du morgen?“ → „du kommst morgen“; „Kommt der Lehrer?“ → „der Lehrer kommt“
   // („Meine Mutter …“: „meine“ ist hier Begleiter, nicht „ich meine“)
   if (t[0] && istVerbform(ctx, t[0].w) && t[1] && !possessiv(t[0].w) && !BESTIMMT.has(t[0].w)) {
     // „Gehen wir jetzt zur Kasse.“ ist keine Frage, sondern ein Vorschlag – das Lehrbuch nimmt dafür den Subjunktiv („Zan ucdo li qaṣa.“)
     if (!opt.frage && t[1].w === 'wir' && !opt.subjektDavor?.length) return [];
     if (istPronomen(t[1].w)) t = [t[1], t[0], ...t.slice(2)];
-    // „Wie ist das Wetter?“ mit Substantiv baut der Übersetzer nicht: Das Lehrbuch stellt das Subjekt mal
-    // vorn („I hawa aydarbo yo?“), mal hinter die Kopula („Ayna yo aḥunax? – Welcher ist dein (f.) Bruder?“).
-    else if (fragewort && SEIN.includes(t[0].w)) return [];
-    else if (BESTIMMT.has(t[1].w) || possessiv(t[1].w)) {
-      // Mit Fragewort steht das Verb im Lehrbuch vor dem Substantiv („M ayna mḏito koṯe u Aday? – Aus welcher
-      // Stadt kommt Aday?“) – dafür gibt es keine Regel, also nicht bauen.
-      if (fragewort) return [];
+    // „Wo ist das Kreuz?“, „Wer ist Jakob?“: Fragewort, Kopula, Subjekt – „Bei Fragesätzen mit Kopula …
+    // folgt diese direkt auf das Fragewort“ (Grammatik 24a: „Man yo u Yacqub?“, „Ema yo u muroyo?“,
+    // „Ayna yo aḥunax?“). Das Subjekt darf auch vorn stehen („I hawa aydarbo yo?“, siehe Gegenprobe).
+    else if (fragewort && (SEIN.includes(t[0].w) || WAR.includes(t[0].w))) {
+      return frageMitKopula(ctx, [...t.slice(1), t[0]], fragewort).map((bau) => ({ bau, subjekt: [] }));
+    }
+    else if (fragewort && (BESTIMMT.has(t[1].w) || possessiv(t[1].w) || ix.namen.has(t[1].w) || FAMILIE_ARTIKEL.has(t[1].w))) {
+      // „Wann kommt der Lehrer?“: Mit Fragewort steht das Verb vor dem Subjekt – so in allen Beispielen
+      // von Grammatik 24a („Ayko koquryo i Maryam? – Wo studiert Maryam?“, „M ayna mḏito koṯe u Aday?“,
+      // „Me man aṯi u ṭebano?“). Gebaut wird der Satz wie „der Lehrer kommt“, dann das Verb nach vorn.
+      const varianten = [2, 3, 4].filter((k) => k <= t.length).map((k) => [...t.slice(1, k), t[0], ...t.slice(k)]);
+      const aus = varianten.flatMap((v) => teilsatz(ctx, v, { ...opt, subjektDavor: undefined, innen: true }));
+      return aus.flatMap((r) => {
+        const umgestellt = verbVorSubjekt(r.bau);
+        return umgestellt ? [{ bau: wickle(ctx, umgestellt, fragewort, vorne, opt), subjekt: r.subjekt }] : [];
+      });
+    } else if (BESTIMMT.has(t[1].w) || possessiv(t[1].w)) {
       const varianten = [3, 4].filter((k) => k <= t.length).map((k) => [...t.slice(1, k), t[0], ...t.slice(k)]);
       // Innen ohne Fragezeichen und Regel „Frage“ – das macht `wickle` hier einmal
       const aus = varianten.flatMap((v) => teilsatz(ctx, v, { ...opt, subjektDavor: undefined, innen: true }));
@@ -2784,6 +2927,140 @@ function teilsatz(
   }
   const kern = baue(ctx, t, { frage: opt.frage, ...(opt.zeit === 'vergangen' || opt.zeit === 'subjunktiv' ? { zeit: opt.zeit } : {}), ...(opt.vorDass ? { vorDass: true } : {}) });
   return kern.map((bau) => ({ bau: opt.innen ? bau : wickle(ctx, bau, fragewort, vorne, opt), subjekt: subjekt.length ? subjekt : [] }));
+}
+
+/**
+ * Verben mit Imperativ in den Tabellen für ein deutsches Verb – sonst über ein gleichbedeutendes Wort
+ * („setzen“ wie „sitzen“). Verneint genügt die Grundform des Präsens (`negiert`: „lo + Grundform“, Grammatik 16d).
+ */
+function imperativVerbenFuer(ctx: Ctx, inf: string, negiert = false): { verb: string; statt?: string }[] {
+  const quelle = (x: string) => ctx.ix.imperativVerben.get(x) ?? (negiert ? ctx.ix.verben.get(x) : undefined);
+  const da = quelle(inf);
+  if (da) return da.map((verb) => ({ verb }));
+  for (const s of DEUTSCHE_SYNONYME[inf] ?? []) {
+    const v = quelle(s);
+    if (v) return v.map((verb) => ({ verb, statt: `„${inf}“ wie „${s}“` }));
+  }
+  return [];
+}
+
+/** Endet der Befehl mit „nicht“? („Schlaf nicht!“) */
+const befehlVerneint = (t: readonly DeToken[]) => t.length > 1 && t[t.length - 1].w === 'nicht';
+
+/**
+ * Befehlssätze (Grammatik 16d): der Imperativ aus den Tabellen – „Der Imperativ kennt jeweils eine Form für
+ * Singular und Plural“; verneint „mit Hilfe von lo + Grundform des Präsens in der 2. Person“ („lo dëmxat!“).
+ * Was folgt (Objekt, Adverb), steht dahinter („Hawla qanyo – Gib ihr einen Stift“).
+ */
+function befehlSaetze(ctx: Ctx, b: Befehl): Bau[] {
+  const ix = ctx.ix;
+  const aus: Bau[] = [];
+  // „Schlaf gut!“: ein Adjektiv als Adverb baut der Übersetzer nicht – dafür fehlen Beispiele
+  const rest = (b.rest.length ? ergaenzungen(ctx, b.rest, { negiert: false }) : [LEER]).filter(
+    (r) => !(r.stuecke.some((x) => x.rolle === 'Adjektiv') && !r.stuecke.some((x) => /Substantiv|Name/.test(x.rolle))),
+  );
+  if (!rest.length) return aus;
+  const imp = (f: Form, merkmal: string): Stueck => ({ text: f.form, rolle: 'Verb im Imperativ', fund: f.fund, merkmal });
+  for (const inf of b.inf) {
+    for (const { verb, statt } of imperativVerbenFuer(ctx, inf, b.negiert)) {
+      const formen = ix.imperativ.get(verb) ?? { sg: [], pl: [], m: [], f: [] };
+      const kerne: { stuecke: Stueck[]; variante?: string; du?: 'm' | 'f' }[] = [];
+      if (b.negiert) {
+        const lo = kleinwortStueck(ix.nicht, 'Negationspartikel');
+        if (!lo.length) continue;
+        const personen: Person[] = b.zahl === 'sg' ? [{ p: 2, zahl: 'sg', g: 'm' }, { p: 2, zahl: 'sg', g: 'f' }] : [{ p: 2, zahl: 'pl' }];
+        const gefunden = personen.map((x) => ({ x, f: formFuerPerson(ix.grundformen.get(verb) ?? [], x) })).filter((y) => y.f);
+        const gleich = gefunden.length === 2 && gefunden[0].f!.form === gefunden[1].f!.form;
+        for (const { x, f } of gleich ? gefunden.slice(0, 1) : gefunden) {
+          const v = { ...formStueck(f!, 'Verb, Grundform des Präsens (verneinter Imperativ)', gleich ? { p: 2, zahl: 'sg' } : x) };
+          kerne.push({ stuecke: [...lo, v], ...(b.zahl === 'sg' && !gleich ? { variante: x.g === 'm' ? 'zu einem Jungen' : 'zu einem Mädchen', du: x.g } : {}) });
+        }
+      } else if (b.zahl === 'pl') {
+        for (const f of formen.pl.slice(0, 1)) kerne.push({ stuecke: [imp(f, 'Mehrzahl')] });
+      } else if (formen.m.length && formen.f.length) {
+        kerne.push({ stuecke: [imp(formen.m[0], 'Einzahl, zu einem Jungen')], variante: 'zu einem Jungen', du: 'm' });
+        kerne.push({ stuecke: [imp(formen.f[0], 'Einzahl, zu einem Mädchen')], variante: 'zu einem Mädchen', du: 'f' });
+      } else {
+        for (const f of formen.sg.slice(0, 1)) kerne.push({ stuecke: [imp(f, 'Einzahl')] });
+      }
+      for (const k of kerne) {
+        const letzte = k.stuecke.length - 1;
+        const stuecke = statt ? k.stuecke.map((s, i) => (i === letzte ? { ...s, statt } : s)) : k.stuecke;
+        for (const r of rest.slice(0, 2)) {
+          const hinweise = [...b.hinweise, ...(r.hinweise ?? [])];
+          aus.push(
+            mitRegel(
+              {
+                stuecke: [...stuecke, ...r.stuecke],
+                regeln: r.regeln,
+                variante: varianteZusammen(k.variante, r.variante),
+                ...(k.du ? { du: k.du } : {}),
+                ...(hinweise.length ? { hinweise: [...new Set(hinweise)] } : {}),
+              },
+              'imperativ',
+            ),
+          );
+        }
+      }
+    }
+  }
+  return aus;
+}
+
+/** Rollen der Stücke, die zum Verb gehören (Verbform, Futurmarker, „können“ …). */
+const VERBAL = /Verb|marker|Modal|„können“|„wollen“|„müssen“/;
+/** Begleiter, die im Deutschen auch ohne Artikel ein bestimmtes Substantiv einleiten („Opa“ → „der Opa“, siehe deutsch.ts). */
+const FAMILIE_ARTIKEL = new Set(['der', 'die']);
+
+/**
+ * „u malfono koṯe“ → „koṯe u malfono“: das Subjekt hinter das Verb (mit Futurmarker oder „können“).
+ * Nur wenn vorn genau ein Subjekt steht und das Verb nicht verneint ist (dafür fehlen Beispiele:
+ * „Qay i Marta lo qadiro huyo taxtore?“ hat das Subjekt vorn).
+ */
+function verbVorSubjekt(bau: Bau): Bau | undefined {
+  const s = bau.stuecke;
+  const v = s.findIndex((x) => VERBAL.test(x.rolle) || x.rolle === 'Negationspartikel');
+  if (v < 1 || !s.slice(0, v).some((x) => /Substantiv|Name/.test(x.rolle))) return undefined;
+  if (s.slice(0, v).some((x) => !/Artikel|Substantiv|Name|Adjektiv|Zahl/.test(x.rolle))) return undefined;
+  let ende = v;
+  while (ende < s.length && VERBAL.test(s[ende].rolle)) ende++;
+  if (ende === v) return undefined;
+  return { ...bau, stuecke: [...s.slice(v, ende), ...s.slice(0, v), ...s.slice(ende)] };
+}
+
+/**
+ * „Wie viele Kinder hast du?“: kmo + Substantiv in der Mehrzahl + „haben“, „Wie viel Zeit hast du?“: mëqqa +
+ * Substantiv in der Einzahl (Grammatik 24a, Anmerkung zu kmo und mëqqa). Danach darf eine Ergänzung folgen („in der Klasse“).
+ */
+function wieVielHaben(ctx: Ctx, t: readonly DeToken[]): Bau[] {
+  const ix = ctx.ix;
+  const aus: Bau[] = [];
+  if (!ix.wieViel || t.length < 5 || !HABEN.includes(t[3].w) || !istPronomen(t[4].w)) return aus;
+  const viele = t[1].w === 'viele';
+  const frage = viele ? ix.wieViel.zaehlbar : ix.wieViel.unzaehlbar;
+  const zahl: Zahl = viele ? 'pl' : 'sg';
+  const rest = t.slice(5);
+  const ergaenzt = rest.length ? ergaenzungen(ctx, rest, {}) : [LEER];
+  for (const x0 of subjekt(t[4].w, t[3].w, HABEN)) {
+    for (const { x, variante, ich, du } of personMitGeschlecht(ctx, x0)) {
+      const h = formFuerPerson(ix.haben, x);
+      if (!h) continue;
+      for (const w of nomen(ctx, t[2].w, { zahl, sicher: true }).filter((n) => n.m.zahl === zahl).slice(0, 2)) {
+        for (const r of ergaenzt.slice(0, 2)) {
+          const bau: Bau = {
+            stuecke: [stueck(frage, 'Fragewort'), nomenStueck(w), formStueck(h, '„haben“', x), ...r.stuecke],
+            regeln: r.regeln,
+            variante: varianteZusammen(variante, r.variante),
+            ...(ich ? { ich } : {}),
+            ...(du ? { du } : {}),
+            ...(r.hinweise ? { hinweise: r.hinweise } : {}),
+          };
+          aus.push(mitRegel(mitRegel(bau, 'haben'), 'frage'));
+        }
+      }
+    }
+  }
+  return aus;
 }
 
 /** Fragewort und Zeitangabe vor den Satz, Fragezeichen dahinter; „denn“ in einer Ja-/Nein-Frage ist ma (Grammatik 24a). */
@@ -2817,15 +3094,19 @@ function frageMitKopula(ctx: Ctx, t: readonly DeToken[], fragewort: Bau): Bau[] 
     }
     return aus;
   }
-  const i = t.findIndex((x) => SEIN.includes(x.w));
+  const i = t.findIndex((x) => SEIN.includes(x.w) || WAR.includes(x.w));
   if (i < 1 || i !== t.length - 1) return aus;
-  const zahl: Zahl = t[i].w === 'ist' ? 'sg' : 'pl';
+  const vergangen = WAR.includes(t[i].w);
+  const zahl: Zahl = t[i].w === 'ist' || t[i].w === 'war' ? 'sg' : 'pl';
   for (const s of gruppe(ctx, t.slice(0, i), 'subjekt', { zahl })) {
-    if (!s.regeln.some((r) => r.regel === 'artikel' || r.regel === 'possessiv' || r.regel === 'possessiv2')) continue;
+    // Ein bestimmtes Subjekt: mit Artikel, „mein …“ oder ein Name („Man yo u Yacqub? – Wer ist Jakob?“)
+    const bestimmt = s.regeln.some((r) => r.regel === 'artikel' || r.regel === 'possessiv' || r.regel === 'possessiv2') || s.stuecke.some((x) => x.rolle === 'Name');
+    if (!bestimmt) continue;
     const x: Person = { p: 3, zahl, ...(s.g && zahl === 'sg' ? { g: s.g } : {}) };
-    const kop = formFuerPerson(ix.kopula, x);
+    const kop = formFuerPerson(vergangen ? ix.kopulaVergangen : ix.kopula, x);
     if (!kop) continue;
-    aus.push(mitRegel(mitRegel(verbinde(verbinde(fragewort, { stuecke: [formStueck(kop, 'Kopula', x, 'Gegenwart')], regeln: [] }), s), 'kopula'), 'frage'));
+    const kopula = { stuecke: [formStueck(kop, 'Kopula', x, vergangen ? 'Vergangenheit' : 'Gegenwart')], regeln: [] };
+    aus.push(mitRegel(mitRegel({ ...verbinde(verbinde(fragewort, kopula), s), ...(s.hinweise ? { hinweise: s.hinweise } : {}), ...(s.eingabeName ? { eingabeName: s.eingabeName } : {}) }, 'kopula'), 'frage'));
   }
   return aus;
 }
@@ -2858,7 +3139,10 @@ function baueSatz(ctx: Ctx, anfrage: string): Bau[] {
   const satz = zerlegeSatz(anfrage);
   if (!satz.teile.length) return [];
   const woerterZahl = satz.teile.reduce((n, x) => n + x.tokens.length, 0);
-  if (woerterZahl < 2 || woerterZahl > 18) return [];
+  // Ein einzelnes Wort nur, wenn es ein Befehl mit Ausrufezeichen ist („Komm!“, „Iss!“) – sonst zeigt der
+  // Übersetzer das Wort selbst („Spiel“ ist meist das Substantiv, nicht „spiel!“)
+  const einBefehl = woerterZahl === 1 && !satz.frage && /!\s*$/.test(anfrage) && befehl(satz.teile[0].tokens, (inf) => imperativVerbenFuer(ctx, inf).length > 0).length > 0;
+  if ((woerterZahl < 2 && !einBefehl) || woerterZahl > 18) return [];
   // „denn“ in einer Frage wird zur Fragepartikel ma (Grammatik 24a), sonst fallen Füllwörter weg
   const denn = satz.frage && satz.ausgelassen.includes('denn') && !!ctx.ix.fragepartikel;
   const hinweise = [
@@ -2948,7 +3232,8 @@ function regelsaetze(ctx: Ctx, anfrage: string, erlaubt?: ReadonlySet<RegelId>):
   for (const b of baueSatz(ctx, anfrage)) {
     if (erlaubt && b.regeln.some((r) => !erlaubt.has(r.regel))) continue;
     const frage = b.regeln.some((r) => r.regel === 'frage' || r.regel === 'janein');
-    const latein = text(b.stuecke) + (frage ? '?' : '');
+    const ausruf = !frage && b.regeln.some((r) => r.regel === 'imperativ');
+    const latein = text(b.stuecke) + (frage ? '?' : ausruf ? '!' : '');
     const da = gesehen.get(latein);
     // Gleiche Sätze für Junge und Mädchen nur einmal
     if (da) {
@@ -3020,7 +3305,8 @@ export function regelGegenprobe(wb: Woerterbuch): Regelgegenprobe {
     t.some((x) => SEIN.includes(x.w) || WAR.includes(x.w) || HABEN.includes(x.w) || WERDEN.includes(x.w) || x.w === 'gibt' || BESTIMMT.has(x.w) || !!possessiv(x.w) || ix.finit.has(x.w) || ix.partizip.has(x.w) || ix.praeteritumDe.has(x.w) || /^(im|ins|vom|beim|zum|zur|in|aus|bei|zu|mit|auf|hinter|unter)$/.test(x.w));
   for (const f of wb.funde) {
     const dt = zerlegeDeutsch(f.deutsch);
-    if (dt.length < 2 || dt.length > 12 || !hinweis(dt)) continue;
+    // Einzelne Wörter nur als Befehl („schlaf!“ – dmax!, Grammatik 16d)
+    if ((dt.length < 2 && !/!\s*$/.test(f.deutsch)) || dt.length > 12 || !hinweis(dt)) continue;
     // „der Laden, das Geschäft“: bei kurzen Wörterbuch-Einträgen jede Bedeutung einzeln (nicht bei Sätzen)
     // („kurz“: höchstens drei Wörter, ohne Zusätze wie „f.“, „pl.“ und Klammern gezählt)
     const kurz =
@@ -3143,6 +3429,25 @@ export function regelGegenprobe(wb: Woerterbuch): Regelgegenprobe {
         const w = surWoerter(e);
         return w.length === gebaut.length && adverbien.every((a) => w.includes(a)) && ohne(w) === ohne(gebaut);
       })) return true;
+    }
+    // Frage mit Fragewort und Verb: Steht im Lehrbuch das Subjekt vor dem Verb („Qay i Marta lo qadiro …?“),
+    // zählt das als getroffen – Grammatik 24a regelt die Stellung des Subjekts nicht ausdrücklich.
+    if (r.stuecke[0]?.rolle === 'Fragewort' && VERBAL.test(r.stuecke[1]?.rolle ?? '')) {
+      const s = r.stuecke;
+      let v = 1;
+      while (v < s.length && VERBAL.test(s[v].rolle)) v++;
+      let e = v;
+      while (e < s.length && /Artikel|Substantiv|Name|Adjektiv|Zahl/.test(s[e].rolle)) e++;
+      if (e > v) {
+        const davor = text([s[0], ...s.slice(v, e), ...s.slice(1, v), ...s.slice(e)]);
+        if (echt.some((x) => frei(surWoerter(x)) === frei(surWoerter(davor)))) return true;
+      }
+    }
+    // Frage mit Kopula: Das Subjekt darf auch vor dem Fragewort stehen („I hawa aydarbo yo? – Wie ist das
+    // Wetter?“ in Lektion 9 neben „Man yo u Yacqub?“) – die Kopula folgt in beiden Fällen direkt auf das Fragewort (Grammatik 24a).
+    if (r.stuecke[0]?.rolle === 'Fragewort' && r.stuecke[1]?.rolle === 'Kopula' && r.stuecke.length > 2) {
+      const vorn = text([...r.stuecke.slice(2), r.stuecke[0], r.stuecke[1]]);
+      if (echt.some((e) => frei(surWoerter(e)) === frei(surWoerter(vorn)))) return true;
     }
     const ohneArtikel = r.stuecke[0]?.rolle === 'Artikel' ? text(r.stuecke.slice(1)) : undefined;
     return !!ohneArtikel && surWoerter(ohneArtikel).length === 1 && echt.some((e) => gleicherText(e, ohneArtikel));

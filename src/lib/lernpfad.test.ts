@@ -9,6 +9,8 @@ import {
   faellige,
   karteikasten,
   KARTEN_PRO_RUNDE,
+  lektionsstand,
+  lernstoff,
   naechsteEinheit,
 } from './einheiten';
 import {
@@ -29,7 +31,6 @@ import {
   baueRunde,
   bauen,
   irgendeine,
-  lektionsstand,
   lernreihenfolge,
   luecke,
   MAX_BAUSTEINE,
@@ -55,10 +56,14 @@ describe('Einheiten', () => {
   it('teilen jede Lektion lückenlos und in Lernreihenfolge auf', () => {
     for (const l of alleLektionen) {
       const liste = einheiten(l);
-      expect(liste.flatMap((e) => e.eintraege), `Lektion ${l.nr}`).toEqual(lernreihenfolge(l));
+      // Grammatik-Einheiten (eigene Tests in grammatikeinheiten.test.ts) stehen dazwischen.
+      const ohneGrammatik = liste.filter((e) => !e.grammatik);
+      expect(ohneGrammatik.flatMap((e) => e.eintraege), `Lektion ${l.nr}`).toEqual(lernreihenfolge(l));
       liste.forEach((e, i) => {
         expect(e.nr).toBe(i + 1);
         expect(e.lektion).toBe(l.nr);
+      });
+      ohneGrammatik.forEach((e) => {
         expect(e.eintraege.length, `Lektion ${l.nr}, Einheit ${e.nr}`).toBeGreaterThanOrEqual(3);
         expect(e.eintraege.length, `Lektion ${l.nr}, Einheit ${e.nr}`).toBeLessThanOrEqual(9);
       });
@@ -94,7 +99,7 @@ describe('Einheiten', () => {
 
   it('sind alle geschafft, wenn die Lektion fertig ist', () => {
     const f = geuebtAm(
-      vorrat3.map((e) => e.id),
+      lernstoff(l3).map((e) => e.id),
       MITTAG,
     );
     expect(einheitenZustand(l3, f).every((z) => z === 'fertig')).toBe(true);

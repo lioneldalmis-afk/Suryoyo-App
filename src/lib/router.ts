@@ -4,7 +4,7 @@
 import { useSyncExternalStore } from 'react';
 import type { Uebungsart } from './session';
 
-export type LektionTab = 'text' | 'woerter' | 'ueben';
+export type LektionTab = 'text' | 'woerter' | 'grammatik' | 'ueben';
 
 export type Route =
   | { name: 'start' }
@@ -24,7 +24,7 @@ export type Route =
   | { name: 'einheit'; nr: number; einheit: number }
   | { name: 'rollenspiel'; nr: number };
 
-const TABS: readonly string[] = ['text', 'woerter', 'ueben'];
+const TABS: readonly string[] = ['text', 'woerter', 'grammatik', 'ueben'];
 // „hoeren“ gab es bis November 2026 als eigene Übungsart; alte Links führen jetzt zum Reiter „Üben“.
 const ARTEN: readonly string[] = ['gemischt', 'karten', 'wahl', 'paare', 'saetze', 'sprechen'];
 const zahl = (teil: string | undefined) => (/^\d+$/.test(teil ?? '') ? Number(teil) : null);

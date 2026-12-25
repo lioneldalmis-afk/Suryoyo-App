@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 're
 import { AudioButton } from '../components/AudioButton';
 import {
   IconBausteine,
+  IconBuch,
   IconHaken,
   IconKarten,
   IconMikro,
@@ -15,16 +16,18 @@ import {
   IconWahl,
   IconZurueck,
 } from '../components/Icons';
+import { GrammatikBloecke } from '../components/Grammatik';
 import { Pfad } from '../components/Pfad';
 import { ProgressRing } from '../components/ProgressRing';
 import { Surayt } from '../components/Surayt';
 import { istDialog, verfuegbar } from '../data';
 import { entsperren, spiele, stopp, useAudioStatus } from '../lib/audio';
-import { einheitGeuebt, einheiten, einheitenZustand, naechsteEinheit, type Einheit } from '../lib/einheiten';
+import { einheitGeuebt, einheiten, einheitenZustand, lektionsstand, naechsteEinheit, type Einheit } from '../lib/einheiten';
+import { abschnitteDerSeite, grammatikStoffe, stoffGeschafft } from '../lib/grammatikeinheiten';
 import { lage, useFortschritt, type Lage } from '../lib/progress';
 import { rollen } from '../lib/rollenspiel';
 import { ersetze, href, type LektionTab, type Route } from '../lib/router';
-import { lektionsstand, lernreihenfolge, satzUebbar, type Uebungsart } from '../lib/session';
+import { lernreihenfolge, satzUebbar, type Uebungsart } from '../lib/session';
 import { AusspracheAnsicht } from './Aussprache';
 import { bausteineAus, vorHinweis } from '../lib/text';
 import type { Eintrag, Lektion } from '../types';
@@ -48,9 +51,11 @@ export function LektionScreen({ nr, tab, anker }: { nr: number; tab: LektionTab;
     );
   }
 
+  const mitGrammatik = grammatikStoffe(nr).length > 0;
   const reiter: { tab: LektionTab; name: string }[] = [
     { tab: 'text', name: ersterReiter(lektion) },
     { tab: 'woerter', name: 'Wörter' },
+    ...(mitGrammatik ? [{ tab: 'grammatik' as const, name: 'Grammatik' }] : []),
     { tab: 'ueben', name: 'Üben' },
   ];
 
@@ -77,7 +82,7 @@ export function LektionScreen({ nr, tab, anker }: { nr: number; tab: LektionTab;
         <AudioButton url={lektion.titel.audio} label={lektion.titel.latein} />
       </header>
 
-      <nav className="reiter" aria-label="Bereiche der Lektion">
+      <nav className={`reiter${reiter.length > 3 ? ' reiter--vier' : ''}`} aria-label="Bereiche der Lektion">
         {reiter.map((r) => (
           <a
             key={r.tab}
@@ -95,6 +100,7 @@ export function LektionScreen({ nr, tab, anker }: { nr: number; tab: LektionTab;
         {tab === 'text' &&
           (lektion.aussprache ? <AusspracheAnsicht lektion={lektion} anker={anker} /> : <Text lektion={lektion} />)}
         {tab === 'woerter' && <Woerter lektion={lektion} />}
+        {tab === 'grammatik' && <GrammatikReiter lektion={lektion} />}
         {tab === 'ueben' && <Ueben lektion={lektion} />}
       </main>
     </div>
@@ -308,6 +314,71 @@ function Woerter({ lektion }: { lektion: Lektion }) {
   );
 }
 
+// --- Grammatik ---------------------------------------------------------------
+
+/**
+ * Die Grammatik-Seite der Lektion wörtlich aus dem Lehrbuch, Abschnitt für
+ * Abschnitt. Zu jedem Abschnitt führen Knöpfe in seine Grammatik-Einheiten –
+ * auch wenn sie im Lernpfad noch nicht dran sind (zum Nachschlagen und Üben).
+ */
+function GrammatikReiter({ lektion }: { lektion: Lektion }) {
+  const f = useFortschritt();
+  const stoffe = grammatikStoffe(lektion.nr);
+  if (stoffe.length === 0) return null;
+  const seite = stoffe[0].seite;
+  const liste = einheiten(lektion).filter((e) => e.grammatik);
+  const imAbschnitt = (von: number, bis: number) =>
+    liste.filter((e) => e.grammatik!.stuecke.some((s) => s.von >= von && s.von < bis));
+
+  return (
+    <>
+      <p className="legende">
+        Die Grammatik dieser Lektion aus dem Lehrbuch. Tippe auf den Lautsprecher, um die Beispiele zu hören. Geübt wird sie in
+        den Grammatik-Einheiten im Lernpfad.
+      </p>
+      {abschnitteDerSeite(seite).map((a) => {
+        const einheitenHier = imAbschnitt(a.von, a.bis);
+        return (
+          <section key={a.von} className="grammatik-reiter__abschnitt" aria-label={a.titel}>
+            <div className="grammatik-reiter__kopf">
+              <h2>{a.titel}</h2>
+            </div>
+            <GrammatikBloecke
+              bloecke={seite.bloecke.slice(a.von, a.bis)}
+              ohneErsteUeberschrift={a.von === a.block}
+            />
+            {einheitenHier.length > 0 && (
+              <div className="grammatik-reiter__ueben">
+                {einheitenHier.map((e, i) => {
+                  const fertig = stoffGeschafft(e.grammatik!, f);
+                  return (
+                    <a
+                      key={e.nr}
+                      className={`grammatik-reiter__einheit${fertig ? ' grammatik-reiter__einheit--fertig' : ''}`}
+                      href={href({ name: 'einheit', nr: lektion.nr, einheit: e.nr })}
+                      onClick={entsperren}
+                    >
+                      {fertig ? <IconHaken size={18} /> : <IconBuch size={18} />}
+                      {einheitenHier.length > 1 ? `Üben, Teil ${i + 1}` : 'Üben'}
+                    </a>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        );
+      })}
+      <p className="grammatik-reiter__quelle">
+        Aus{' '}
+        <a href={seite.url} target="_blank" rel="noreferrer">
+          Šlomo Surayt, {seite.titel}
+        </a>
+        .
+      </p>
+    </>
+  );
+}
+
 // --- Üben --------------------------------------------------------------------
 
 function Ueben({ lektion }: { lektion: Lektion }) {
@@ -334,7 +405,9 @@ function Ueben({ lektion }: { lektion: Lektion }) {
               ? 'Alle Einheiten geschafft. Wiederhole sie oder übe frei.'
               : angefangen > 0
                 ? `Einheit ${naechste.nr} von ${liste.length}: Hier hast du aufgehört – ${angefangen} von ${naechste.eintraege.length} sind schon geübt.`
-                : `Einheit ${naechste.nr} von ${liste.length}: neue Wörter kennenlernen und üben. Dauert etwa 3 Minuten.`}
+                : naechste.grammatik
+                  ? `Einheit ${naechste.nr} von ${liste.length}: Grammatik – ${naechste.grammatik.titel}. Erst lesen, dann üben.`
+                  : `Einheit ${naechste.nr} von ${liste.length}: neue Wörter kennenlernen und üben. Dauert etwa 3 Minuten.`}
           </span>
           <span className="lernkarte__stand">
             {stand.geuebt} von {stand.gesamt} geübt
@@ -379,8 +452,10 @@ function Ueben({ lektion }: { lektion: Lektion }) {
 
 const EPFAD = { breite: 300, stufe: 136, knoten: 66, ausschlag: 56 };
 
-/** Ein paar Wörter, damit man sieht, worum es in einer Einheit geht. */
+/** Ein paar Wörter, damit man sieht, worum es in einer Einheit geht – bei Grammatik das Thema. */
 function vorschau(einheit: Einheit) {
+  const g = einheit.grammatik;
+  if (g) return `${g.untertitel ?? g.titel}${g.teil ? ` (${g.teil[0]}/${g.teil[1]})` : ''}`;
   const woerter = einheit.eintraege.filter((e) => e.art === 'wort' && bausteineAus(e.latein).length <= 2);
   const teile = woerter.slice(0, 2).map((e) => e.latein);
   return teile.length ? teile.join(' · ') + (woerter.length > 2 ? ' …' : '') : `${einheit.eintraege.length} Sätze`;
@@ -397,20 +472,41 @@ function EinheitenPfad({ lektion, einheiten: liste }: { lektion: Lektion; einhei
       stufeFuer={(i, stil) => {
         const e = liste[i];
         const z = zustand[i];
+        const grammatik = !!e.grammatik;
         const text = (
           <span className="pfad__text">
-            <span className="pfad__titel">Einheit {e.nr}</span>
-            <Surayt className="pfad__deutsch">{vorschau(e)}</Surayt>
+            <span className="pfad__titel">
+              Einheit {e.nr}
+              {grammatik && <span className="pfad__art"> · Grammatik</span>}
+            </span>
+            {grammatik ? (
+              <span className="pfad__deutsch">{vorschau(e)}</span>
+            ) : (
+              <Surayt className="pfad__deutsch">{vorschau(e)}</Surayt>
+            )}
           </span>
         );
         const knoten = (
-          <span className={`knoten knoten--einheit knoten--${z}`} style={{ width: EPFAD.knoten, height: EPFAD.knoten }}>
-            {z === 'fertig' ? <IconHaken size={30} /> : z === 'aktuell' ? <IconStern size={30} /> : <IconSchloss size={24} />}
+          <span
+            className={`knoten knoten--einheit${grammatik ? ' knoten--grammatik' : ''} knoten--${z}`}
+            style={{ width: EPFAD.knoten, height: EPFAD.knoten }}
+          >
+            {z === 'fertig' ? (
+              <IconHaken size={30} />
+            ) : z === 'aktuell' ? (
+              grammatik ? (
+                <IconBuch size={30} />
+              ) : (
+                <IconStern size={30} />
+              )
+            ) : (
+              <IconSchloss size={24} />
+            )}
           </span>
         );
         if (z === 'zu') {
           return (
-            <li key={e.nr} className="pfad__stufe pfad__stufe--zu" style={stil}>
+            <li key={e.nr} className={`pfad__stufe pfad__stufe--zu${grammatik ? ' pfad__stufe--grammatik' : ''}`} style={stil}>
               {knoten}
               <span className="nur-vorlesen">gesperrt:</span>
               {text}
@@ -418,12 +514,12 @@ function EinheitenPfad({ lektion, einheiten: liste }: { lektion: Lektion; einhei
           );
         }
         return (
-          <li key={e.nr} className="pfad__stufe" style={stil}>
+          <li key={e.nr} className={`pfad__stufe${grammatik ? ' pfad__stufe--grammatik' : ''}`} style={stil}>
             <a
               className="pfad__link"
               href={href({ name: 'einheit', nr: lektion.nr, einheit: e.nr })}
               onClick={entsperren}
-              aria-label={`Einheit ${e.nr}${z === 'fertig' ? ', geschafft – nochmal üben' : ', jetzt dran'}`}
+              aria-label={`Einheit ${e.nr}${grammatik ? `, Grammatik: ${vorschau(e)}` : ''}${z === 'fertig' ? ', geschafft – nochmal üben' : ', jetzt dran'}`}
             >
               {z === 'aktuell' && <span className="pfad__start">Start</span>}
               {knoten}

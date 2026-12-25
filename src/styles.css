@@ -529,7 +529,8 @@ button {
   top: 0;
   z-index: 2;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: 4px;
   margin: 0 16px;
   padding: 4px;
@@ -545,6 +546,12 @@ button {
   color: var(--tinte-leise);
   text-align: center;
   text-decoration: none;
+}
+
+/* Vier Reiter (mit Grammatik) passen auch auf schmale Handys. */
+.reiter--vier a {
+  padding: 9px 2px;
+  font-size: 0.86rem;
 }
 
 .reiter .reiter__aktiv {
@@ -3907,4 +3914,85 @@ button.art {
   padding: 0;
   color: var(--marke-dunkel);
   text-decoration: underline;
+}
+
+/* --- Grammatik im Lernpfad (Phase 3b) ---------------------------------------- */
+
+.erklaerkarte {
+  padding: 4px 2px;
+}
+
+.erklaerkarte .gr-absatz {
+  font-size: 0.98rem;
+}
+
+.erklaerkarte__hinweis {
+  margin: 14px 4px 0;
+  font-size: 0.85rem;
+  color: var(--tinte-leise);
+}
+
+/* Grammatik-Einheit im Pfad: grünblau statt violett, damit man sie erkennt. */
+.knoten--grammatik.knoten--aktuell {
+  background: var(--see);
+  box-shadow:
+    0 0 0 6px var(--see-hell),
+    0 5px 0 #0a6b63;
+}
+
+.pfad__art {
+  color: var(--see);
+}
+
+.pfad--einheiten .pfad__stufe--grammatik .pfad__deutsch {
+  font-style: normal;
+}
+
+/* Reiter „Grammatik“ einer Lektion */
+.grammatik-reiter__abschnitt {
+  margin: 0 0 26px;
+}
+
+.grammatik-reiter__kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 4px 4px;
+}
+
+.grammatik-reiter__kopf h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.grammatik-reiter__ueben {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 4px 4px;
+}
+
+.grammatik-reiter__einheit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--see-hell);
+  color: #0a6b63;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.grammatik-reiter__einheit--fertig {
+  background: var(--sonne-hell);
+  color: #8a5a00;
+}
+
+.grammatik-reiter__quelle {
+  margin: 6px 4px 22px;
+  font-size: 0.85rem;
+  color: var(--tinte-leise);
 }

@@ -1,6 +1,11 @@
 // Grammatik der Lektionen 3–16, Verbtabellen „Surcofo“ (Kapitel 1.17) und
 // Formentabellen aus Teil 4 (Fahrplan, Phase 4b, Schritt 2) → grammatik.json.
 //
+// Die Grammatik der Lektionen, die in der App sind (es gibt `lektion-NN.json`),
+// steht in grammatik-lektionen.json: Sie steckt im App-Code, weil der Lernpfad
+// sie braucht (Fahrplan, Phase 3b). Der große Rest – Surcofo, Formentabellen
+// und die Grammatik von Level B – wird erst im Übersetzer geladen.
+//
 // Jede Seite wird als Folge von Blöcken gespeichert – Überschriften, Absätze
 // und Tabellen –, so wie sie auf der Website stehen, damit die App sie
 // wörtlich zeigen kann. Aus den Tabellen werden außerdem Einträge gewonnen:
@@ -21,11 +26,12 @@
 // enthalten – das sind Vergleiche mit dem älteren Aramäischen. Beispielsätze
 // in den Tabellen bleiben wörtlich, wie die Sätze der Lektionen.
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { access, readFile, writeFile } from 'node:fs/promises';
 import { slug } from './slug.mjs';
 import { audioUrl, BASE, clean, datei, glatt, LATEIN, load, SYRISCH } from './lehrbuch.mjs';
 
 const DATEI = 'grammatik.json';
+const DATEI_LEKTIONEN = 'grammatik-lektionen.json';
 const NICHT_UEBERNEHMEN = /aramä|assyr/i;
 
 // --- Welche Seiten ----------------------------------------------------------------
@@ -727,11 +733,13 @@ export async function extrahiereGrammatik(kapitel) {
 
   // Alte Markierungen (`tags`) nach Kennung übernehmen.
   let alteTags = {};
-  try {
-    const alt = JSON.parse(await readFile(datei(DATEI), 'utf8'));
-    alteTags = Object.fromEntries(alt.seiten.flatMap((s) => s.eintraege).map((e) => [e.id, e.tags]));
-  } catch {
-    // noch keine Datei
+  for (const name of [DATEI, DATEI_LEKTIONEN]) {
+    try {
+      const alt = JSON.parse(await readFile(datei(name), 'utf8'));
+      Object.assign(alteTags, Object.fromEntries(alt.seiten.flatMap((s) => s.eintraege).map((e) => [e.id, e.tags])));
+    } catch {
+      // noch keine Datei
+    }
   }
 
   const vergeben = new Set();
@@ -922,10 +930,7 @@ export async function extrahiereGrammatik(kapitel) {
   }
   for (const seite of ergebnis) delete seite.roh;
 
-  await writeFile(
-    datei(DATEI),
-    kompakt({ quelle: { name: 'Šlomo Surayt', url: BASE, abgerufen: new Date().toISOString().slice(0, 10) }, seiten: ergebnis }),
-  );
+  await schreibeGrammatik({ quelle: { name: 'Šlomo Surayt', url: BASE, abgerufen: new Date().toISOString().slice(0, 10) }, seiten: ergebnis });
 
   for (const s of ergebnis) {
     const tabellen = s.bloecke.filter((b) => b.art === 'tabelle').length;
@@ -936,6 +941,34 @@ export async function extrahiereGrammatik(kapitel) {
   console.log(`Zusammen: ${alle.length} Einträge, ${alle.filter((e) => e.audio).length} mit Aufnahme, ${ohneBedeutung} Formen ohne Bedeutung nur in den Tabellen`);
   console.log(`Davon ${kleinwoerter} Kleinwörter und Beispiele aus Erklärtexten (Präpositionen, Artikel, Marker, Partikeln)`);
   if (gestrichen.length) console.log(`Nicht übernommen (${gestrichen.length} Sätze):\n  ${gestrichen.join('\n  ')}`);
+}
+
+/** Gibt es die Lektion in der App (`src/data/lektion-NN.json`)? */
+async function lektionInDerApp(nr) {
+  try {
+    await access(datei(`lektion-${String(nr).padStart(2, '0')}.json`));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Schreibt die Grammatik in zwei Dateien: die Seiten der Lektionen, die in der
+ * App sind, nach grammatik-lektionen.json, alles andere nach grammatik.json.
+ * Beide zusammen ergeben wieder alle Seiten in Lehrbuch-Reihenfolge.
+ */
+export async function schreibeGrammatik(daten) {
+  const inDerApp = new Set();
+  for (const s of daten.seiten) if (s.art === 'grammatik' && (await lektionInDerApp(s.lektion))) inDerApp.add(s);
+  const lektionen = daten.seiten.filter((s) => inDerApp.has(s));
+  const rest = daten.seiten.filter((s) => !inDerApp.has(s));
+  // Die Lektionsseiten stehen vorne – so bleibt die Reihenfolge beim Zusammensetzen erhalten.
+  if (daten.seiten.slice(0, lektionen.length).some((s) => !inDerApp.has(s))) {
+    throw new Error('Die Grammatik der Lektionen muss vor den übrigen Seiten stehen.');
+  }
+  await writeFile(datei(DATEI_LEKTIONEN), kompakt({ quelle: daten.quelle, seiten: lektionen }));
+  await writeFile(datei(DATEI), kompakt({ quelle: daten.quelle, seiten: rest }));
 }
 
 /**

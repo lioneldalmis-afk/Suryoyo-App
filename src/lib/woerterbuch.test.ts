@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import glossarJson from '../data/glossar-a.json';
 import grammatikJson from '../data/grammatik.json';
+import { ganzeGrammatik } from '../data/grammatik';
 import grossJson from '../data/glossar.json';
 import { alleLektionen, NUR_MIT_BILD } from '../data';
 import type { Eintrag, Glossar, Grammatik, GrossesGlossar } from '../types';
@@ -22,7 +23,7 @@ import {
 } from './woerterbuch';
 
 const glossar = glossarJson as Glossar;
-const grammatik = grammatikJson as unknown as Grammatik;
+const grammatik = ganzeGrammatik(grammatikJson as unknown as Grammatik);
 const wb = baueWoerterbuch(alleLektionen, glossar, grammatik, grossJson as unknown as GrossesGlossar);
 const ohneGlossar = baueWoerterbuch(alleLektionen);
 

@@ -1,9 +1,9 @@
 // Übungen werden automatisch aus Wortschatz und Dialog erzeugt – eine neue
 // Lektion braucht nur Daten, keine eigens programmierten Aufgaben.
 
-import type { Eintrag, Hoerpaar, Lektion } from '../types';
+import type { Eintrag, GrammatikBlock, Hoerpaar, Lektion } from '../types';
 import { ablenker, type Ablenkerwahl } from './ablenker';
-import { geuebt, stufe, type Fortschritt } from './progress';
+import { stufe, type Fortschritt } from './progress';
 import { bausteineAus, fold, tokens, woerter, zerlege } from './text';
 
 /** Freie Übungsarten einer Lektion. „gemischt“ führt zur nächsten Einheit. */
@@ -23,23 +23,38 @@ export type Schritt =
    */
   | { typ: 'karte'; eintrag: Eintrag; neu: boolean; umgekehrt?: boolean }
   /** Multiple Choice, Surayt → Deutsch oder umgekehrt. */
-  | { typ: 'wahl'; eintrag: Eintrag; richtung: Richtung; optionen: Eintrag[] }
+  | ({ typ: 'wahl'; eintrag: Eintrag; richtung: Richtung; optionen: Eintrag[] } & Thema)
   /**
    * Hören & Auswählen: nur Audio, Bedeutung wählen. `schreibweise`: Statt der
    * Bedeutung die richtige Schreibweise wählen – zwischen ähnlichen Wörtern.
    */
-  | { typ: 'hoeren'; eintrag: Eintrag; optionen: Eintrag[]; schreibweise?: boolean }
+  | ({ typ: 'hoeren'; eintrag: Eintrag; optionen: Eintrag[]; schreibweise?: boolean } & Thema)
   /** Hörpaar: eins von zwei fast gleich klingenden Wörtern hören und erkennen. */
   | { typ: 'paar'; eintrag: Eintrag; optionen: Eintrag[]; laute: string }
   /**
    * Satz bauen: die Wörter des Satzes (und ein paar zu viel) in die richtige
    * Reihenfolge tippen. `nachGehoer`: Der Satz wird vorgespielt statt auf Deutsch gezeigt.
    */
-  | { typ: 'bauen'; eintrag: Eintrag; bausteine: Baustein[]; loesung: string[]; nachGehoer: boolean }
+  | ({ typ: 'bauen'; eintrag: Eintrag; bausteine: Baustein[]; loesung: string[]; nachGehoer: boolean } & Thema)
   /** Lückentext: In `teile` (die Wörter des Satzes) fehlt das Wort an Stelle `luecke`. */
-  | { typ: 'luecke'; eintrag: Eintrag; teile: string[]; luecke: number; loesung: string; optionen: string[] }
+  | ({ typ: 'luecke'; eintrag: Eintrag; teile: string[]; luecke: number; loesung: string; optionen: string[] } & Thema)
   /** Nachsprechen: Original hören, sich selbst aufnehmen, vergleichen und selbst bewerten. */
-  | { typ: 'sprechen'; eintrag: Eintrag };
+  | { typ: 'sprechen'; eintrag: Eintrag }
+  /**
+   * Erklärung aus der Grammatik des Lehrbuchs (Überschriften, Absätze, Tabellen
+   * wörtlich), vor den Übungen dazu. `eintrag` steht nur für den Ablauf der Runde
+   * da (Kennung der Erklärung), gelernt wird daran nichts.
+   */
+  | { typ: 'erklaerung'; eintrag: Eintrag; titel: string; bloecke: GrammatikBlock[]; nr: number; anzahl: number };
+
+/**
+ * Worum es in einer Aufgabe geht, wenn es nicht das Übliche ist: `thema` ersetzt
+ * die kleine Überschrift („Grammatik · Die Kopula“), `frage` die Frage („Welche Form passt?“).
+ */
+export interface Thema {
+  thema?: string;
+  frage?: string;
+}
 
 export type Zufall = () => number;
 
@@ -136,9 +151,15 @@ export function hoeren(eintrag: Eintrag, vorrat: readonly Eintrag[], zufall: Zuf
 }
 
 /** Einzelne Wörter (ohne Leerzeichen) aus dem Wortschatz – Material für Bausteine und Lücken. */
+/**
+ * Endungen und Wortstämme aus der Grammatik („-ayḏi“, „goraš-, gurš-“) sind keine
+ * Wörter, die man in einen Satz einsetzen kann – sie taugen nicht als Bausteine.
+ */
+const teilwort = (e: Eintrag) => /(^|[\s,/])-|-($|[\s,/])/u.test(e.latein);
+
 function einzelwoerter(vorrat: readonly Eintrag[]): string[] {
   return vorrat
-    .filter((e) => e.art === 'wort')
+    .filter((e) => e.art === 'wort' && !teilwort(e))
     .map((e) => bausteineAus(e.latein))
     .filter((b) => b.length === 1)
     .map((b) => b[0]);
@@ -156,7 +177,9 @@ function fuellwoerter(
   passt: (wort: string) => boolean = () => true,
 ): string[] {
   const vergeben = new Set(bausteineAus(satz.latein).map(fold));
-  const andereSaetze = vorrat.filter((e) => e.art === 'satz' && e.id !== satz.id).flatMap((e) => bausteineAus(e.latein));
+  const andereSaetze = vorrat
+    .filter((e) => e.art === 'satz' && e.id !== satz.id && !teilwort(e))
+    .flatMap((e) => bausteineAus(e.latein));
   const gewaehlt: string[] = [];
   for (const wort of [...mische(einzelwoerter(vorrat), zufall), ...mische(andereSaetze, zufall)]) {
     if (gewaehlt.length === anzahl) break;
@@ -374,34 +397,4 @@ export function nochmal(schritt: Schritt, zufall: Zufall = Math.random): Schritt
 /** Ist die Antwort beim Satzbauen richtig? Gleiche Wörter dürfen die Plätze tauschen. */
 export function richtigGebaut(loesung: readonly string[], gebaut: readonly string[]): boolean {
   return loesung.length === gebaut.length && loesung.every((w, i) => w.toLowerCase() === gebaut[i].toLowerCase());
-}
-
-// --- Stand einer Lektion -----------------------------------------------------
-
-/** Wie weit eine Lektion geübt ist: Einträge, die mindestens einmal in einer Übung dran waren. */
-export function lektionsstand(lektion: Lektion, f: Fortschritt) {
-  const alle = lernreihenfolge(lektion);
-  const anzahl = alle.filter((e) => geuebt(f, e.id)).length;
-  return { gesamt: alle.length, geuebt: anzahl, anteil: alle.length ? anzahl / alle.length : 0 };
-}
-
-/**
- * Wo es auf der Startseite weitergeht: in der zuletzt geübten Lektion, solange
- * sie nicht fertig ist – sonst in der ersten Lektion mit Text, die noch nicht
- * fertig geübt ist.
- */
-export function aktuelleLektion(lektionen: readonly Lektion[], f: Fortschritt): Lektion {
-  let zuletzt: Lektion | undefined;
-  let zeit = 0;
-  for (const l of lektionen) {
-    for (const e of lernreihenfolge(l)) {
-      const t = f[e.id]?.zuletzt ?? 0;
-      if (t > zeit) [zeit, zuletzt] = [t, l];
-    }
-  }
-  if (zuletzt && lektionsstand(zuletzt, f).anteil < 1) return zuletzt;
-  // Lektion 1 und 2 (Alphabet, Aussprache) sind zum Nachschlagen da – der
-  // Einstieg ist die erste Lektion mit Dialog oder Text.
-  const hauptlektionen = lektionen.filter((l) => !l.aussprache);
-  return hauptlektionen.find((l) => lektionsstand(l, f).anteil < 1) ?? hauptlektionen[0] ?? lektionen[0];
 }

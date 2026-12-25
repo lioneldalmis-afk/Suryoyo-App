@@ -3,9 +3,10 @@
 
 import { describe, expect, it } from 'vitest';
 import grammatikJson from '../data/grammatik.json';
+import { ganzeGrammatik } from '../data/grammatik';
 import type { Grammatik, GrammatikBlock, GrammatikEintrag, GrammatikSeite } from '../types';
 
-const grammatik = grammatikJson as unknown as Grammatik;
+const grammatik = ganzeGrammatik(grammatikJson as unknown as Grammatik);
 const alle = grammatik.seiten.flatMap((s) => s.eintraege.map((e) => ({ seite: s, e })));
 const seite = (id: string) => grammatik.seiten.find((s) => s.id === id)!;
 const finde = (id: string, latein: string) => seite(id).eintraege.find((e) => e.latein === latein);

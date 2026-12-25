@@ -188,3 +188,11 @@ export const IconFrage = ({ size }: P) => (
     <circle cx="12" cy="14" r="0.6" fill="currentColor" />
   </Icon>
 );
+
+/** Aufgeschlagenes Buch – für die Grammatik. */
+export const IconBuch = ({ size }: P) => (
+  <Icon size={size}>
+    <path d="M12 6.5C10.2 5.2 7.6 4.5 4 4.5v13c3.6 0 6.2.7 8 2 1.8-1.3 4.4-2 8-2v-13c-3.6 0-6.2.7-8 2z" />
+    <path d="M12 6.5v13" />
+  </Icon>
+);
