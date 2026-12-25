@@ -1,0 +1,29 @@
+{
+  "id": "KT01",
+  "reihe": "Kano Talk",
+  "titel": "Gespräch mit Patriarch Mor Aphrem II.",
+  "abgerufen": "2026-12-25",
+  "hinweis": "Welche Abschnitte der Folge in die App kommen. Zeiten wie im Transkript (Minute:Sekunde des ersten und letzten Untertitels). Nicht dabei: der Vorspann, die Abschnitte über Namen, Kirchennamen und Politik (Kapitel 5–8, Regel „keine Bezeichnungen für die Volksgruppe“), die Diskussion über die lateinische Schrift (Kapitel 3, Anfang) und das Gebet am Ende (Kapitel 12 – erst klären, ob es gesprochenes Surayt oder klassisches Syrisch ist).",
+  "stuecke": [
+    { "id": "danke", "stufe": 1, "titel": "Danke sagen – früher und heute", "worum": "Mit welchen Wörtern man sich vor 30 Jahren begrüßt und bedankt hat – und mit welchen heute.", "von": "2:30", "bis": "2:57", "moderation": [] },
+    { "id": "kind", "stufe": 1, "titel": "Wo lernt ein Kind sprechen?", "worum": "Lernt ein Kind seine ersten Wörter aus einem Buch? Und wann verliert man eine Sprache?", "von": "7:20", "bis": "7:48", "moderation": [] },
+    { "id": "zoom", "stufe": 1, "titel": "Ein Treffen mit Zoom", "worum": "Der Gast hat zu einem Treffen eingeladen. Alle kamen – bis auf einen.", "von": "14:30", "bis": "14:56", "moderation": ["14:40"] },
+    { "id": "fragen", "stufe": 1, "titel": "Hundert Fragen, wenig Zeit", "worum": "Die Moderatoren hatten viel mehr Fragen, als in die Sendung passen.", "von": "9:59", "bis": "10:18", "moderation": ["9:59", "10:02", "10:11", "10:14", "10:18"] },
+    { "id": "platz", "stufe": 1, "titel": "Hand, Fuß, Auge, Ohr", "worum": "Warum jeder gebraucht wird – mit einem alten Bild: dem Körper.", "von": "29:58", "bis": "30:32", "moderation": [] },
+    { "id": "traum", "stufe": 2, "titel": "Traum oder Vision?", "worum": "Reicht es, zu träumen? Und was ist der Unterschied zu einer Vision?", "von": "27:35", "bis": "28:15", "moderation": [] },
+    { "id": "warten", "stufe": 2, "titel": "Nicht aufeinander warten", "worum": "Wie man gemeinsam arbeitet – auch wenn die eigene Idee nicht gewinnt.", "von": "28:49", "bis": "29:15", "moderation": [] },
+    { "id": "dank", "stufe": 2, "titel": "Danke für das Gespräch", "worum": "Die Moderatoren bedanken sich und haben noch eine Bitte.", "von": "35:33", "bis": "36:08", "moderation": ["35:43", "35:56", "36:00", "36:08"] },
+    { "id": "grundniveau", "stufe": 2, "titel": "Wenn die Sprache stehen bleibt", "worum": "Warum viele nur so gut sprechen wie als Kind.", "von": "7:52", "bis": "8:22", "moderation": ["7:52", "8:01", "8:05", "8:12"] },
+    { "id": "jugend", "stufe": 2, "titel": "Ich sitze da und verstehe nichts", "worum": "Was Jugendliche brauchen, die die Sprache nicht verstehen.", "von": "3:24", "bis": "4:17", "moderation": [] },
+    { "id": "anpacken", "stufe": 3, "titel": "Alle packen mit an", "worum": "Zuschauen oder mitmachen?", "von": "31:38", "bis": "32:19", "moderation": [] },
+    { "id": "mut", "stufe": 3, "titel": "Den Menschen Mut machen", "worum": "Wie man über Gutes und über Schlechtes reden sollte.", "von": "36:32", "bis": "36:52", "moderation": [] },
+    { "id": "bleibt", "stufe": 3, "titel": "Woran sollen sich Menschen erinnern?", "worum": "Eine persönliche Frage – und eine überraschende Antwort.", "von": "32:40", "bis": "33:19", "moderation": ["32:40", "32:48", "32:53"] },
+    { "id": "getan", "stufe": 3, "titel": "Alles getan, was ich konnte", "worum": "Was dem Gast wichtig ist, wenn er auf seine Arbeit schaut.", "von": "33:48", "bis": "34:18", "moderation": [] },
+    { "id": "freiheit", "stufe": 3, "titel": "Wofür ist Freiheit da?", "worum": "Darf man alles sagen, nur weil man frei ist?", "von": "37:22", "bis": "38:02", "moderation": [] },
+    { "id": "andere", "stufe": 3, "titel": "Mit anderen zusammen lernen", "worum": "Was passiert, wenn man mit Menschen studiert, die anders glauben?", "von": "11:06", "bis": "11:33", "moderation": [] }
+  ],
+  "zusammen": [["31:56", "31:57"]],
+  "ohne_wortspuren_hinweis": "Untertitel, die auch als einzelne Fundstelle nicht in die App kommen: Streitfrage, wie gesprochene und geschriebene Sprache heißen und zusammengehören.",
+  "ohne_wortspuren": ["1:41", "2:03", "4:26", "15:47"],
+  "auslassungen": [["2:49", "die meisten Suryoye", "die meisten […]"]]
+}

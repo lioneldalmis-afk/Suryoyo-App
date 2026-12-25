@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { IconZurueck } from '../components/Icons';
 import { APP_NAME, QUELLE } from '../config';
 import { verfuegbar } from '../data';
+import { folgen } from '../data/podcast';
+import { hoerenZuruecksetzen } from '../lib/hoeren';
 import { motivationZuruecksetzen, setzeSprechen as setSprechen, useMotivation } from '../lib/motivation';
 import { useFortschritt, zuruecksetzen } from '../lib/progress';
 import { href } from '../lib/router';
@@ -33,20 +35,30 @@ export function InfoScreen() {
 
         <h2>Woher die Inhalte kommen</h2>
         <p>
-          Alle Wörter, Sätze, Übersetzungen und Aufnahmen stammen aus dem Online-Lehrbuch{' '}
+          Alle Wörter, Sätze, Übersetzungen und Aufnahmen in den Lektionen stammen aus dem Online-Lehrbuch{' '}
           <a href={QUELLE.url}>{QUELLE.name}</a> ({QUELLE.herausgeber}){stand && <>, abgerufen am {datum(stand)}</>}.
           Es wird nichts frei übersetzt oder dazuerfunden.
         </p>
+        {folgen.map((folge) => (
+          <p key={folge.id}>
+            Die Hörstücke unter „Hören“ sind Ausschnitte aus dem Podcast „{folge.reihe}“ ({folge.titel.replace(/\.$/, '')}), mit den deutschen
+            Untertiteln des Podcasts. Lehrbuch-Wörter darin hat ein Computerprogramm am Klang gefunden; diese Stellen sind
+            noch nicht von Muttersprachlern geprüft und deshalb gekennzeichnet.
+          </p>
+        ))}
 
         <h2>Deine Daten</h2>
         <p>
           Dein Lernstand, deine XP und Abzeichen werden nur auf diesem Gerät gespeichert. Es gibt kein Konto und
-          keine Anmeldung. Die Aufnahmen werden beim Abspielen direkt von der Lehrbuch-Website geladen; dafür
-          brauchst du Internet.
+          keine Anmeldung. Die Aufnahmen aus dem Lehrbuch werden beim Abspielen direkt von dessen Website geladen; dafür
+          brauchst du Internet. Die Hörstücke gehören zur App und lassen sich unter „Hören“ für unterwegs speichern.
         </p>
         <p>
           Beim Nachsprechen nimmt die App deine Stimme nur auf, damit du sie mit dem Original vergleichen kannst.
           Die Aufnahme bleibt auf dem Handy, wird nirgends hochgeladen und ist weg, sobald die Aufgabe vorbei ist.
+        </p>
+        <p>
+          Was du unter „Hilf beim Prüfen“ antwortest, bleibt auf dem Handy, bis du es selbst teilst.
         </p>
         <p>
           Was du im Übersetzer nachschlägst und welche Wörter du anfragst, bleibt ebenfalls auf dem Handy. Anfragen
@@ -77,6 +89,7 @@ export function InfoScreen() {
                   onClick={() => {
                     zuruecksetzen();
                     motivationZuruecksetzen();
+                    hoerenZuruecksetzen();
                     setSicher(false);
                   }}
                 >

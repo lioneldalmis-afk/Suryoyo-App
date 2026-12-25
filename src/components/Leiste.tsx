@@ -4,16 +4,17 @@ import { karteikasten } from '../lib/einheiten';
 import { useFortschritt } from '../lib/progress';
 import { href } from '../lib/router';
 import { tagNummer } from '../lib/zeit';
-import { IconHaus, IconKarten, IconLupe } from './Icons';
+import { IconHaus, IconKarten, IconLupe, IconOhr } from './Icons';
 
-export type Bereich = 'lernen' | 'uebersetzer' | 'karteikasten';
+export type Bereich = 'lernen' | 'hoeren' | 'uebersetzer' | 'karteikasten';
 
-/** Leiste am unteren Rand mit den drei Hauptbereichen der App. */
+/** Leiste am unteren Rand mit den vier Hauptbereichen der App. */
 export function Leiste({ aktiv }: { aktiv: Bereich }) {
   const f = useFortschritt();
   const dran = karteikasten(alleLektionen, f, tagNummer(Date.now())).heuteDran;
   const punkte: { bereich: Bereich; ziel: string; name: string; icon: ReactNode }[] = [
     { bereich: 'lernen', ziel: href({ name: 'start' }), name: 'Lernen', icon: <IconHaus size={26} /> },
+    { bereich: 'hoeren', ziel: href({ name: 'hoeren' }), name: 'Hören', icon: <IconOhr size={26} /> },
     { bereich: 'uebersetzer', ziel: href({ name: 'uebersetzer' }), name: 'Übersetzer', icon: <IconLupe size={26} /> },
     { bereich: 'karteikasten', ziel: href({ name: 'karteikasten' }), name: 'Karteikasten', icon: <IconKarten size={26} /> },
   ];

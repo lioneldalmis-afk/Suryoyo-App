@@ -8,7 +8,7 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type MouseEvent } from 'react';
 import { AudioButton } from '../components/AudioButton';
 import { abschnittUm, GrammatikAbsatz, GrammatikBloecke, GrammatikTabelle } from '../components/Grammatik';
-import { IconFrage, IconHaken, IconLupe, IconPfeil, IconSchliessen, IconZurueck } from '../components/Icons';
+import { IconFrage, IconHaken, IconLupe, IconOhr, IconPfeil, IconSchliessen, IconZurueck } from '../components/Icons';
 import { Leiste } from '../components/Leiste';
 import { SCHILDER, Schild } from '../components/Schild';
 import { Surayt } from '../components/Surayt';
@@ -16,6 +16,7 @@ import { WortFuerWort } from '../components/WortFuerWort';
 import { RegelKarte, ZusammengesetztKarte } from '../components/Zusammengesetzt';
 import { QUELLE } from '../config';
 import { istDialog, kurs, verfuegbar } from '../data';
+import { spurZu } from '../data/podcast';
 import {
   ANFRAGE_LAENGE,
   frageAn,
@@ -599,6 +600,7 @@ export function EintragScreen({ id }: { id: string }) {
     fund.art === 'satz' || (ausTabelle(fund) && anzahlWoerter(fund.latein) >= 2) ? erklaere(wb, fund.latein, { ohne: fund }) : null;
   const glossar = wb.imGlossar.get(fund) ?? [];
   const wortschatz = wb.zwilling.get(fund);
+  const spur = spurZu(fund.id);
 
   return (
     <div className={`seite eintrag${fund.art === 'satz' ? ' eintrag--satz' : ''}`}>
@@ -630,6 +632,24 @@ export function EintragScreen({ id }: { id: string }) {
         <Herkunft fund={fund} wb={wb} />
 
         {fund.stellen && <ImLehrbuch fund={fund} wb={wb} />}
+
+        {spur && (
+          <section>
+            <h2 className="zwischentitel">Im echten Gespräch</h2>
+            <a className="karteikasten" href={href({ name: 'wortspur', id: spur.id })}>
+              <span className="karteikasten__icon">
+                <IconOhr size={26} />
+              </span>
+              <span className="karteikasten__text">
+                <strong>So klingt es im Podcast</strong>
+                <span>
+                  {spur.stellen.length} {spur.stellen.length === 1 ? 'Stelle' : 'Stellen'}, vom Computer gefunden
+                </span>
+              </span>
+              <IconPfeil size={20} />
+            </a>
+          </section>
+        )}
 
         {beispiel && (
           <section>

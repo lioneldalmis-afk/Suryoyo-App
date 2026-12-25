@@ -49,6 +49,15 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,png,svg,webmanifest}'],
         // Die Grammatik ist unkomprimiert knapp 2 MB – sonst fiele sie ab 2 MiB still aus dem Offline-Speicher.
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        // Die Hörstücke (etwa 8 MB) lädt nicht jeder vorab: Was einmal gehört oder unter „Hören“ für
+        // unterwegs gespeichert wurde, bleibt. Der Name „podcast“ steht auch in src/screens/Hoeren.tsx.
+        runtimeCaching: [
+          {
+            urlPattern: /\/podcast\/[^/]+\.mp3$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'podcast', cacheableResponse: { statuses: [200] } },
+          },
+        ],
       },
     }),
   ],

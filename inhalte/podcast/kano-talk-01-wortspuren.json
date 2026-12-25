@@ -1,0 +1,157 @@
+{
+ "hinweis": "Vom Computer gefundene Stellen (scripts/podcast-wortspuren.py): Hier klingt der Podcast wie das Lehrbuch-Wort, und die Übersetzung passt. Nicht von einem Menschen geprüft. Ein Muttersprachler kann an jeder Stelle „geprueft“: true (stimmt) oder false (stimmt nicht, fällt aus der App) ergänzen; „von“ und „bis“ sind Sekunden in der Folge, „untertitel“ ist die Zeit im Transkript.",
+ "spuren": [
+  {"id": "cito", "wort": "cito", "bedeutung": "Kirche", "eintraege": ["L16-W-cito", "GL-cito"], "stellen": [
+   {"untertitel": "1:00", "von": 62.06, "bis": 62.66, "sicherheit": 0.45, "aussprache": 3.4, "im_deutschen": "Kirche"},
+   {"untertitel": "1:41", "von": 103.7, "bis": 104.3, "sicherheit": 0.92, "aussprache": 3.4, "im_deutschen": "Kirche"},
+   {"untertitel": "3:43", "von": 231.5, "bis": 232.22, "sicherheit": 1.54, "aussprache": 4.8, "im_deutschen": "Kirche"},
+   {"untertitel": "29:28", "von": 1771.3, "bis": 1772.02, "sicherheit": 1.18, "aussprache": 3.8, "im_deutschen": "Kirche"},
+   {"untertitel": "31:23", "von": 1885.18, "bis": 1885.9, "sicherheit": 0.58, "aussprache": 4.6, "im_deutschen": "Kirche"},
+   {"untertitel": "32:14", "von": 1935.9, "bis": 1936.62, "sicherheit": 0.5, "aussprache": 4, "im_deutschen": "Kirche"},
+   {"untertitel": "34:14", "von": 2053.98, "bis": 2054.7, "sicherheit": 1.2, "aussprache": 4.4, "im_deutschen": "Kirche"},
+   {"untertitel": "34:18", "von": 2064.02, "bis": 2064.74, "sicherheit": 0.89, "aussprache": 4.8, "im_deutschen": "Kirche"}
+  ]},
+  {"id": "galabe", "wort": "ġalabe", "bedeutung": "sehr · viel, viele", "eintraege": ["L03-W-galabe", "L04-W-galabe", "L05-W-galabe", "GL-galabe"], "stellen": [
+   {"untertitel": "3:18", "von": 200.9, "bis": 201.74, "sicherheit": 0.67, "aussprache": 4.4, "im_deutschen": "sehr"},
+   {"untertitel": "11:33", "von": 694.14, "bis": 694.98, "sicherheit": 1.06, "aussprache": 4.1, "im_deutschen": "sehr"},
+   {"untertitel": "12:34", "von": 756.02, "bis": 756.86, "sicherheit": 0.99, "aussprache": 3.3, "im_deutschen": "sehr"},
+   {"untertitel": "13:55", "von": 838.54, "bis": 839.38, "sicherheit": 0.56, "aussprache": 3.9, "im_deutschen": "sehr"},
+   {"untertitel": "14:45", "von": 894.82, "bis": 895.66, "sicherheit": 1.6, "aussprache": 3.7, "im_deutschen": "sehr"},
+   {"untertitel": "19:07", "von": 1150.5, "bis": 1151.34, "sicherheit": 2.89, "aussprache": 5.8, "im_deutschen": "sehr"},
+   {"untertitel": "32:19", "von": 1942.14, "bis": 1942.98, "sicherheit": 1.96, "aussprache": 6.1, "im_deutschen": "sehr"},
+   {"untertitel": "39:04", "von": 2347.7, "bis": 2348.54, "sicherheit": 1.25, "aussprache": 4.7, "im_deutschen": "viele"}
+  ]},
+  {"id": "ono", "wort": "ono", "bedeutung": "ich", "eintraege": ["L03-W-ono", "GL-ono"], "stellen": [
+   {"untertitel": "12:16", "von": 738.58, "bis": 739.26, "sicherheit": 0.57, "aussprache": 5.1, "im_deutschen": "Ich"},
+   {"untertitel": "17:14", "von": 1038.9, "bis": 1039.58, "sicherheit": 0.94, "aussprache": 4.2, "im_deutschen": "Ich"},
+   {"untertitel": "24:15", "von": 1455.54, "bis": 1456.1, "sicherheit": 0.59, "aussprache": 5.1, "im_deutschen": "ich"},
+   {"untertitel": "33:35", "von": 2018.9, "bis": 2019.58, "sicherheit": 0.7, "aussprache": 4.7, "im_deutschen": "ich"},
+   {"untertitel": "33:58", "von": 2038.54, "bis": 2039.1, "sicherheit": 1.24, "aussprache": 4, "im_deutschen": "Ich"},
+   {"untertitel": "36:11", "von": 2172.78, "bis": 2173.46, "sicherheit": 3.51, "aussprache": 5.4, "im_deutschen": "ich"},
+   {"untertitel": "37:56", "von": 2277.46, "bis": 2278.14, "sicherheit": 0.79, "aussprache": 3.3, "im_deutschen": "ich"}
+  ]},
+  {"id": "tawdi", "wort": "tawdi", "bedeutung": "Danke!", "eintraege": ["L03-W-tawdi", "GL-tawdi"], "stellen": [
+   {"untertitel": "2:35", "von": 155.62, "bis": 156.14, "sicherheit": 1.46, "aussprache": 4.3, "im_deutschen": "Dank"},
+   {"untertitel": "2:49", "von": 170.7, "bis": 171.3, "sicherheit": 2.23, "aussprache": 6.6, "im_deutschen": "Tawdi"},
+   {"untertitel": "3:29", "von": 213.9, "bis": 214.42, "sicherheit": 0.79, "aussprache": 3.6, "im_deutschen": "Dank"},
+   {"untertitel": "10:18", "von": 622.94, "bis": 623.46, "sicherheit": 1.06, "aussprache": 5.1, "im_deutschen": "Dank"},
+   {"untertitel": "35:33", "von": 2140.66, "bis": 2141.18, "sicherheit": 1.11, "aussprache": 4.7, "im_deutschen": "Dank"},
+   {"untertitel": "35:43", "von": 2145.1, "bis": 2145.62, "sicherheit": 0.87, "aussprache": 4.9, "im_deutschen": "Tawdi"},
+   {"untertitel": "36:11", "von": 2174.14, "bis": 2174.66, "sicherheit": 1.98, "aussprache": 4.4, "im_deutschen": "bedanken"}
+  ]},
+  {"id": "hrene", "wort": "ḥrene", "bedeutung": "andere, weitere (pl.)", "eintraege": ["L10-W-hrene"], "stellen": [
+   {"untertitel": "4:26", "von": 265.78, "bis": 266.5, "sicherheit": 2.1, "aussprache": 4.4, "im_deutschen": "anderen"},
+   {"untertitel": "11:06", "von": 668.62, "bis": 669.34, "sicherheit": 2.82, "aussprache": 5.8, "im_deutschen": "anderer"},
+   {"untertitel": "11:21", "von": 687.98, "bis": 688.58, "sicherheit": 1.46, "aussprache": 4.4, "im_deutschen": "anderen"},
+   {"untertitel": "12:37", "von": 759.06, "bis": 759.66, "sicherheit": 4.51, "aussprache": 5.7, "im_deutschen": "anderen"},
+   {"untertitel": "29:08", "von": 1751.06, "bis": 1751.66, "sicherheit": 2.35, "aussprache": 3.9, "im_deutschen": "anderen"},
+   {"untertitel": "37:32", "von": 2256.74, "bis": 2257.46, "sicherheit": 4.26, "aussprache": 6.6, "im_deutschen": "andere"}
+  ]},
+  {"id": "adyawma", "wort": "adyawma", "bedeutung": "heute", "eintraege": ["L08-W-adyawma", "L10-W-adyawma", "GL-adyawma"], "stellen": [
+   {"untertitel": "1:05", "von": 67.62, "bis": 68.3, "sicherheit": 3.87, "aussprache": 7.8, "im_deutschen": "Heute"},
+   {"untertitel": "6:08", "von": 370.62, "bis": 371.18, "sicherheit": 3.35, "aussprache": 5.9, "im_deutschen": "heute"},
+   {"untertitel": "12:44", "von": 770.46, "bis": 771.02, "sicherheit": 2.07, "aussprache": 4, "im_deutschen": "heute"},
+   {"untertitel": "12:52", "von": 781.98, "bis": 782.54, "sicherheit": 0.59, "aussprache": 5.2, "im_deutschen": "heute"},
+   {"untertitel": "38:56", "von": 2341.3, "bis": 2341.86, "sicherheit": 2.62, "aussprache": 4.9, "im_deutschen": "heute"}
+  ]},
+  {"id": "brito", "wort": "briṯo", "bedeutung": "Welt", "eintraege": ["L02-W-brito", "GL-brito"], "stellen": [
+   {"untertitel": "12:23", "von": 752.1, "bis": 752.66, "sicherheit": 2.47, "aussprache": 6, "im_deutschen": "Welt"},
+   {"untertitel": "36:40", "von": 2202.1, "bis": 2202.66, "sicherheit": 3.01, "aussprache": 5.2, "im_deutschen": "Welt"},
+   {"untertitel": "38:45", "von": 2329.02, "bis": 2329.5, "sicherheit": 2.56, "aussprache": 4.1, "im_deutschen": "Welt"},
+   {"untertitel": "38:50", "von": 2335.34, "bis": 2335.9, "sicherheit": 2.78, "aussprache": 5, "im_deutschen": "Welt"},
+   {"untertitel": "39:27", "von": 2367.78, "bis": 2368.34, "sicherheit": 2.74, "aussprache": 5.2, "im_deutschen": "Welt"}
+  ]},
+  {"id": "nose", "wort": "noše", "bedeutung": "Leute, Menschen", "eintraege": ["L05-W-nose"], "stellen": [
+   {"untertitel": "7:52", "von": 479.02, "bis": 479.62, "sicherheit": 1.74, "aussprache": 7, "im_deutschen": "Menschen"},
+   {"untertitel": "8:52", "von": 532.5, "bis": 533.22, "sicherheit": 3.34, "aussprache": 5.9, "im_deutschen": "Menschen"},
+   {"untertitel": "32:53", "von": 1978.78, "bis": 1979.38, "sicherheit": 1.75, "aussprache": 6.7, "im_deutschen": "Menschen"},
+   {"untertitel": "33:19", "von": 2006.26, "bis": 2006.86, "sicherheit": 3.18, "aussprache": 7, "im_deutschen": "Menschen"},
+   {"untertitel": "37:15", "von": 2236.7, "bis": 2237.42, "sicherheit": 1.81, "aussprache": 5.9, "im_deutschen": "Menschen"}
+  ]},
+  {"id": "msiho", "wort": "Mšiḥo", "bedeutung": "Christus, Messias", "eintraege": ["GL-msiho"], "stellen": [
+   {"untertitel": "11:39", "von": 700.86, "bis": 701.42, "sicherheit": 0.69, "aussprache": 4.1, "im_deutschen": "Jesus"},
+   {"untertitel": "11:45", "von": 712.66, "bis": 713.46, "sicherheit": 0.77, "aussprache": 5.7, "im_deutschen": "Jesus"},
+   {"untertitel": "25:08", "von": 1516.62, "bis": 1517.18, "sicherheit": 2.24, "aussprache": 5.1, "im_deutschen": "Jesus"},
+   {"untertitel": "30:08", "von": 1815.38, "bis": 1816.06, "sicherheit": 1.62, "aussprache": 5.1, "im_deutschen": "Jesus"}
+  ]},
+  {"id": "slomo", "wort": "šlomo", "bedeutung": "Frieden, Friede · Gruß", "eintraege": ["L03-W-slomo", "GL-slomo"], "stellen": [
+   {"untertitel": "2:57", "von": 180.5, "bis": 181.38, "sicherheit": 3.44, "aussprache": 7.8, "im_deutschen": "Shlomo"},
+   {"untertitel": "38:50", "von": 2333.9, "bis": 2334.62, "sicherheit": 2.77, "aussprache": 5.2, "im_deutschen": "Frieden"},
+   {"untertitel": "39:27", "von": 2373.82, "bis": 2374.54, "sicherheit": 2.97, "aussprache": 6.6, "im_deutschen": "Frieden"},
+   {"untertitel": "39:38", "von": 2381.34, "bis": 2381.94, "sicherheit": 3.78, "aussprache": 5.6, "im_deutschen": "Frieden"}
+  ]},
+  {"id": "lisono", "wort": "lišono", "bedeutung": "Sprache · Zunge, Sprache", "eintraege": ["L04-W-lisono", "L05-W-lisono", "L07-W-lisono", "GL-lisono"], "stellen": [
+   {"untertitel": "2:03", "von": 129.82, "bis": 130.74, "sicherheit": 1.11, "aussprache": 3.2, "im_deutschen": "Sprache"},
+   {"untertitel": "15:47", "von": 948.62, "bis": 949.38, "sicherheit": 1.07, "aussprache": 3.7, "im_deutschen": "Sprache"},
+   {"untertitel": "19:50", "von": 1194.1, "bis": 1195.02, "sicherheit": 1.51, "aussprache": 3.5, "im_deutschen": "Sprache"}
+  ]},
+  {"id": "kit", "wort": "kit", "bedeutung": "es gibt", "eintraege": ["L08-W-kit", "L11-W-kit", "GL-kit"], "stellen": [
+   {"untertitel": "2:57", "von": 182.26, "bis": 182.78, "sicherheit": 1.48, "aussprache": 5.3, "im_deutschen": "Es gibt"},
+   {"untertitel": "8:52", "von": 532.34, "bis": 532.78, "sicherheit": 1.28, "aussprache": 4.2, "im_deutschen": "Es gibt"},
+   {"untertitel": "28:26", "von": 1712.9, "bis": 1713.34, "sicherheit": 1.03, "aussprache": 3.4, "im_deutschen": "gibt"}
+  ]},
+  {"id": "hasyo", "wort": "ḥasyo", "bedeutung": "Bischof, Erzbischof", "eintraege": ["GL-hasyo"], "stellen": [
+   {"untertitel": "10:37", "von": 640.14, "bis": 640.78, "sicherheit": 1.27, "aussprache": 4, "im_deutschen": "Erzbischof"},
+   {"untertitel": "30:49", "von": 1850.1, "bis": 1850.74, "sicherheit": 2.49, "aussprache": 4.6, "im_deutschen": "Bischof"},
+   {"untertitel": "37:15", "von": 2241.22, "bis": 2241.86, "sicherheit": 3.36, "aussprache": 5.3, "im_deutschen": "Bischöfe"}
+  ]},
+  {"id": "hiruto", "wort": "ḥiruṯo", "bedeutung": "Freiheit", "eintraege": ["GL-hiruto"], "stellen": [
+   {"untertitel": "37:22", "von": 2250.1, "bis": 2251.22, "sicherheit": 3.07, "aussprache": 6, "im_deutschen": "Freiheit"},
+   {"untertitel": "37:43", "von": 2263.98, "bis": 2264.9, "sicherheit": 0.92, "aussprache": 3.1, "im_deutschen": "Freiheit"},
+   {"untertitel": "38:02", "von": 2286.18, "bis": 2287.1, "sicherheit": 6.23, "aussprache": 3.7, "im_deutschen": "Freiheit"}
+  ]},
+  {"id": "susoto", "wort": "šušoṭo", "bedeutung": "Fortschritt, Entwicklung", "eintraege": ["GL-susoto"], "stellen": [
+   {"untertitel": "2:57", "von": 183.74, "bis": 184.66, "sicherheit": 4.91, "aussprache": 5.2, "im_deutschen": "Fortschritte"},
+   {"untertitel": "28:26", "von": 1714.1, "bis": 1715.22, "sicherheit": 5.32, "aussprache": 5.5, "im_deutschen": "Entwicklung"},
+   {"untertitel": "32:19", "von": 1946.94, "bis": 1948.06, "sicherheit": 5.88, "aussprache": 7.1, "im_deutschen": "Entwicklung"}
+  ]},
+  {"id": "clayme", "wort": "clayme", "bedeutung": "Jugendliche; junge Männer", "eintraege": ["L11-W-clayme"], "stellen": [
+   {"untertitel": "3:24", "von": 206.18, "bis": 206.9, "sicherheit": 4.78, "aussprache": 4.3, "im_deutschen": "Jugendlichen"},
+   {"untertitel": "4:10", "von": 254.74, "bis": 255.78, "sicherheit": 2.22, "aussprache": 2.5, "im_deutschen": "Jugendlichen"},
+   {"untertitel": "27:52", "von": 1675.34, "bis": 1676.06, "sicherheit": 2.08, "aussprache": 3.6, "im_deutschen": "Jugendliche"}
+  ]},
+  {"id": "hozina", "wort": "ḥozina", "bedeutung": "(dass) wir sehen", "eintraege": ["L10-W-hozina"], "stellen": [
+   {"untertitel": "6:15", "von": 376.62, "bis": 377.18, "sicherheit": 0.68, "aussprache": 3.9, "im_deutschen": "sehen"},
+   {"untertitel": "13:35", "von": 817.62, "bis": 818.26, "sicherheit": 0.64, "aussprache": 4.5, "im_deutschen": "sehen"},
+   {"untertitel": "28:05", "von": 1688.42, "bis": 1689.06, "sicherheit": 1.95, "aussprache": 7, "im_deutschen": "sehen"}
+  ]},
+  {"id": "almanoyo", "wort": "Almanoyo", "bedeutung": "Deutscher · deutsch · (sg. m.) Deutsch (Sprache)", "eintraege": ["GL-almanoyo"], "stellen": [
+   {"untertitel": "1:12", "von": 74.98, "bis": 75.78, "sicherheit": 3.49, "aussprache": 4.8, "im_deutschen": "Deutsch"},
+   {"untertitel": "1:25", "von": 89.58, "bis": 90.38, "sicherheit": 1.91, "aussprache": 4, "im_deutschen": "Deutsche"},
+   {"untertitel": "8:05", "von": 487.62, "bis": 488.3, "sicherheit": 3.33, "aussprache": 5.4, "im_deutschen": "deutsche"}
+  ]},
+  {"id": "sayno", "wort": "šayno", "bedeutung": "Frieden, Friede", "eintraege": ["GL-sayno"], "stellen": [
+   {"untertitel": "2:49", "von": 176.86, "bis": 177.54, "sicherheit": 2.91, "aussprache": 6.1, "im_deutschen": "shayno"},
+   {"untertitel": "2:57", "von": 179.86, "bis": 180.54, "sicherheit": 4.22, "aussprache": 7.1, "im_deutschen": "shayno"},
+   {"untertitel": "38:50", "von": 2330.9, "bis": 2331.46, "sicherheit": 1.8, "aussprache": 5.3, "im_deutschen": "Frieden"}
+  ]},
+  {"id": "noso", "wort": "nošo", "bedeutung": "Mensch", "eintraege": ["L07-W-noso", "GL-noso"], "stellen": [
+   {"untertitel": "32:30", "von": 1956.66, "bis": 1957.38, "sicherheit": 0.32, "aussprache": 5.4, "im_deutschen": "Mensch"},
+   {"untertitel": "32:53", "von": 1974.06, "bis": 1974.78, "sicherheit": 0.7, "aussprache": 5.8, "im_deutschen": "Mensch"}
+  ]},
+  {"id": "msakar", "wort": "msakar", "bedeutung": "verlieren", "eintraege": ["GL-msakar"], "stellen": [
+   {"untertitel": "7:38", "von": 464.54, "bis": 465.1, "sicherheit": 2.83, "aussprache": 5, "im_deutschen": "verlieren"},
+   {"untertitel": "7:48", "von": 469.62, "bis": 470.1, "sicherheit": 4.65, "aussprache": 5, "im_deutschen": "verlieren"}
+  ]},
+  {"id": "sabro", "wort": "sabro", "bedeutung": "Hoffnung", "eintraege": ["GL-sabro"], "stellen": [
+   {"untertitel": "39:27", "von": 2377.62, "bis": 2378.42, "sicherheit": 0.36, "aussprache": 5.8, "im_deutschen": "Hoffnung"},
+   {"untertitel": "39:38", "von": 2379.18, "bis": 2379.74, "sicherheit": 0.67, "aussprache": 5.5, "im_deutschen": "Hoffnung"}
+  ]},
+  {"id": "srolo", "wort": "šrolo", "bedeutung": "richtig, wahr · wirklich, wahrheitsgemäß · Wahrheit", "eintraege": ["L06-W-srolo", "GL-srolo"], "stellen": [
+   {"untertitel": "37:43", "von": 2266.3, "bis": 2266.9, "sicherheit": 6.68, "aussprache": 4, "im_deutschen": "Wahrheit"},
+   {"untertitel": "37:48", "von": 2275.06, "bis": 2275.78, "sicherheit": 1.76, "aussprache": 5.2, "im_deutschen": "Wahrheit"}
+  ]},
+  {"id": "balki", "wort": "balki", "bedeutung": "vielleicht", "eintraege": ["GL-balki"], "stellen": [
+   {"untertitel": "10:02", "von": 606.86, "bis": 607.42, "sicherheit": 1.15, "aussprache": 5.4, "im_deutschen": "vielleicht"},
+   {"untertitel": "13:55", "von": 835.54, "bis": 836.18, "sicherheit": 2.93, "aussprache": 7.5, "im_deutschen": "Vielleicht"}
+  ]},
+  {"id": "maxtabzabno", "wort": "maxtabzabno", "bedeutung": "Geschichte", "eintraege": ["GL-maxtabzabno"], "stellen": [
+   {"untertitel": "24:08", "von": 1450.18, "bis": 1451.14, "sicherheit": 5.99, "aussprache": 6.6, "im_deutschen": "Geschichte"},
+   {"untertitel": "32:14", "von": 1935.26, "bis": 1936.06, "sicherheit": 5.89, "aussprache": 4.9, "im_deutschen": "Geschichte"}
+  ]},
+  {"id": "medone", "wort": "medone", "bedeutung": "Dinge · Sachen, Dinge", "eintraege": ["L07-W-medone", "L10-W-medone", "L11-W-medone"], "stellen": [
+   {"untertitel": "3:55", "von": 236.5, "bis": 237.38, "sicherheit": 0.86, "aussprache": 4.5, "im_deutschen": "Dinge"},
+   {"untertitel": "31:06", "von": 1873.54, "bis": 1874.42, "sicherheit": 1.02, "aussprache": 4.7, "im_deutschen": "Dinge"}
+  ]}
+ ]
+}

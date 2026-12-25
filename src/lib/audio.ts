@@ -21,6 +21,9 @@ let status: Status = { url: null, zustand: 'ruhe' };
 let element: HTMLAudioElement | null = null;
 let fertig: ((ausgang: Ausgang) => void) | null = null;
 const zuhoerer = new Set<() => void>();
+/** Der Podcast-Player (`hoerplayer.ts`) verstummt, sobald hier etwas anderes läuft oder alles still sein soll. */
+const andere = new Set<() => void>();
+export const auchVerstummen = (f: () => void) => void andere.add(f);
 
 function setze(neu: Status) {
   status = neu;
@@ -56,6 +59,7 @@ function player(): HTMLAudioElement {
 /** Spielt eine Aufnahme. Das Ergebnis sagt, ob sie zu Ende lief, abgebrochen wurde oder nicht lud. */
 export function spiele(url: string): Promise<Ausgang> {
   const audio = player();
+  andere.forEach((f) => f());
   if (fertig) beende('abbruch');
   return new Promise((resolve) => {
     fertig = resolve;
@@ -77,7 +81,9 @@ export function spiele(url: string): Promise<Ausgang> {
   });
 }
 
+/** Bringt jeden Ton in der App zum Schweigen. */
 export function stopp() {
+  andere.forEach((f) => f());
   if (!element) return;
   element.pause();
   if (fertig) beende('abbruch');

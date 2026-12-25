@@ -1,5 +1,5 @@
 import { AudioButton } from '../components/AudioButton';
-import { IconFlamme, IconHaken, IconKarten, IconPfeil, IconSchloss } from '../components/Icons';
+import { IconFlamme, IconHaken, IconKarten, IconOhr, IconPfeil, IconSchloss } from '../components/Icons';
 import { InstallHint } from '../components/InstallHint';
 import { Leiste } from '../components/Leiste';
 import { Pfad } from '../components/Pfad';
@@ -8,6 +8,7 @@ import { SatzDerWoche } from '../components/SatzDerWoche';
 import { Surayt } from '../components/Surayt';
 import { APP_NAME, QUELLE } from '../config';
 import { alleLektionen, kurs, verfuegbar } from '../data';
+import { hoerstuecke } from '../data/podcast';
 import { entsperren } from '../lib/audio';
 import { aktuelleLektion, einheitGeuebt, einheiten, karteikasten, lektionsstand, naechsteEinheit } from '../lib/einheiten';
 import { useMotivation } from '../lib/motivation';
@@ -29,6 +30,8 @@ export function StartScreen() {
   const kasten = karteikasten(alleLektionen, f, heute);
   const { laenge, heuteDabei } = serie(m.tage, heute);
   const xpHeute = m.tage[tagSchluessel(heute)] ?? 0;
+
+  const hoerstueck = hoerstuecke.find((s) => !(s.id in m.hoerstuecke));
 
   // Sind alle Lektionen geschafft, bleibt der Karteikasten.
   const los: Route = naechste
@@ -106,6 +109,16 @@ export function StartScreen() {
             <IconPfeil size={20} />
           </a>
         )}
+        <a className="karteikasten karteikasten--hoeren" href={href({ name: 'hoeren', id: hoerstueck?.id })}>
+          <span className="karteikasten__icon">
+            <IconOhr size={26} />
+          </span>
+          <span className="karteikasten__text">
+            <strong>{hoerstueck ? hoerstueck.titel : 'Hören'}</strong>
+            <span>{hoerstueck ? 'Echtes Surayt zum Reinhören' : 'Alle Hörstücke geübt'}</span>
+          </span>
+          <IconPfeil size={20} />
+        </a>
       </div>
 
       <main className="start__pfad">

@@ -14,15 +14,17 @@ interface Props {
   /** Einträge, die abgefragt wurden, und die mit Fehler. */
   gesamt: number;
   falsche: Eintrag[];
+  /** Anzahl der Fehler, wenn es keine Einträge dazu gibt (Übungen zum Podcast). */
+  fehler?: number;
   /** Zeile über dem Lob, z. B. „Einheit 3 geschafft“. */
   titel?: ReactNode;
   /** Die Knöpfe am Ende. */
   children: ReactNode;
 }
 
-export function Rundenende({ bericht, gesamt, falsche, titel, children }: Props) {
-  const richtig = gesamt - falsche.length;
-  const lob = falsche.length === 0 ? LOB.sehrGut : richtig >= gesamt / 2 ? LOB.gut : undefined;
+export function Rundenende({ bericht, gesamt, falsche, fehler = falsche.length, titel, children }: Props) {
+  const richtig = gesamt - fehler;
+  const lob = fehler === 0 ? LOB.sehrGut : richtig >= gesamt / 2 ? LOB.gut : undefined;
 
   return (
     <div className="seite ergebnis">

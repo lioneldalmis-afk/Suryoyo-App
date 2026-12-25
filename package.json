@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "extract": "node scripts/extract-lesson.mjs",
-    "familientisch": "node scripts/familientisch.mjs"
+    "familientisch": "node scripts/familientisch.mjs",
+    "podcast": "node scripts/podcast.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

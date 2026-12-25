@@ -1,0 +1,2534 @@
+{
+  "folgen": [
+    {
+      "id": "KT01",
+      "reihe": "Kano Talk",
+      "titel": "Gespräch mit Patriarch Mor Aphrem II.",
+      "abgerufen": "2026-12-25",
+      "stuecke": [
+        {
+          "id": "kt01-danke",
+          "stufe": 1,
+          "titel": "Danke sagen – früher und heute",
+          "worum": "Mit welchen Wörtern man sich vor 30 Jahren begrüßt und bedankt hat – und mit welchen heute.",
+          "audio": "podcast/kano-talk-01-danke-b51769b5.mp3",
+          "dauer": 35.07,
+          "saetze": [
+            {
+              "id": "KT01-17",
+              "von": 0.1,
+              "bis": 4.9,
+              "deutsch": "Natürlich sind einige Fremdwörter ins Turoyo gelangt, aber wir können die Sprache reinigen."
+            },
+            {
+              "id": "KT01-18",
+              "von": 4.81,
+              "bis": 12.68,
+              "deutsch": "Und Gott sei Dank arbeiten die Fernsehsender unseres Volkes genau darauf hin."
+            },
+            {
+              "id": "KT01-19",
+              "von": 12.97,
+              "bis": 18.73,
+              "deutsch": "Sie führen Suryoyo-Wörter statt arabischer Begriffe ein, und das hat eine Veränderung bewirkt."
+            },
+            {
+              "id": "KT01-20",
+              "von": 18.76,
+              "bis": 27.1,
+              "deutsch": "Vor 30 Jahren wurde man ausgelacht, wenn man „Tawdi“ oder „Shubqono“ sagte. Heute sagen die meisten […] „Tawdi“, „Shubqono“ und „B shayno“."
+            },
+            {
+              "id": "KT01-21",
+              "von": 27.12,
+              "bis": 34.92,
+              "deutsch": "Früher sagte man „Marhaba“, heute sagt man „B shayno“ und „Shlomo“. Es gibt also Fortschritte in dieser Hinsicht."
+            }
+          ]
+        },
+        {
+          "id": "kt01-kind",
+          "stufe": 1,
+          "titel": "Wo lernt ein Kind sprechen?",
+          "worum": "Lernt ein Kind seine ersten Wörter aus einem Buch? Und wann verliert man eine Sprache?",
+          "audio": "podcast/kano-talk-01-kind-c28e9031.mp3",
+          "dauer": 29.96,
+          "saetze": [
+            {
+              "id": "KT01-59",
+              "von": 0.1,
+              "bis": 9.06,
+              "deutsch": "Wenn ein Kind seine ersten Wörter lernt, aus welchem Buch lernt es sie? Nicht aus einem Buch, besonders..."
+            },
+            {
+              "id": "KT01-60",
+              "von": 8.96,
+              "bis": 11.91,
+              "deutsch": "Wo lernt es sie? Von Mutter und Vater."
+            },
+            {
+              "id": "KT01-61",
+              "von": 11.99,
+              "bis": 16.46,
+              "deutsch": "Es lernt sie im Gespräch, wenn die Mutter „Mein Sohn...“ sagt oder ihm ein Kinderlied vorsingt und so weiter. Das sind die ersten Wörter im Kopf eines Kindes."
+            },
+            {
+              "id": "KT01-62",
+              "von": 16.68,
+              "bis": 27.57,
+              "deutsch": "Das hat nichts mit Lesen zu tun. Lesen lernt es erst später. So ist es in jeder Sprache. Wir verlieren unsere Sprache nicht, weil wir sie nicht schreiben können."
+            },
+            {
+              "id": "KT01-63",
+              "von": 27.47,
+              "bis": 29.81,
+              "deutsch": "Wir verlieren sie, wenn wir aufhören, sie zu sprechen. Da stimmen wir Ihnen absolut zu."
+            }
+          ]
+        },
+        {
+          "id": "kt01-zoom",
+          "stufe": 1,
+          "titel": "Ein Treffen mit Zoom",
+          "worum": "Der Gast hat zu einem Treffen eingeladen. Alle kamen – bis auf einen.",
+          "audio": "podcast/kano-talk-01-zoom-d109f6f5.mp3",
+          "dauer": 30.09,
+          "saetze": [
+            {
+              "id": "KT01-118",
+              "von": 0.1,
+              "bis": 5.33,
+              "deutsch": "Ich habe die Patriarchen gerufen, und alle kamen – bis auf einen, der sich über Zoom zugeschaltet hat."
+            },
+            {
+              "id": "KT01-119",
+              "von": 5.5,
+              "bis": 9.8,
+              "deutsch": "Auch wir Patriarchen benutzen manchmal Zoom."
+            },
+            {
+              "id": "KT01-120",
+              "von": 9.94,
+              "bis": 15.9,
+              "deutsch": "Das nächste Mal, wenn ihr das macht, ruft uns an, und wir machen einen Podcast mit euch allen zusammen.",
+              "moderation": true
+            },
+            {
+              "id": "KT01-121",
+              "von": 16.28,
+              "bis": 25.97,
+              "deutsch": "Wir haben ein Treffen abgehalten. Ich kann nicht sagen, dass es sehr große Früchte getragen hätte, aber das Bild, das wir gemeinsam abgegeben haben, war uns sehr wichtig."
+            },
+            {
+              "id": "KT01-122",
+              "von": 26.12,
+              "bis": 29.94,
+              "deutsch": "Es ist etwas sehr Großes, dass wir Kirchen, die sich voneinander getrennt haben, so zusammen waren."
+            }
+          ]
+        },
+        {
+          "id": "kt01-fragen",
+          "stufe": 1,
+          "titel": "Hundert Fragen, wenig Zeit",
+          "worum": "Die Moderatoren hatten viel mehr Fragen, als in die Sendung passen.",
+          "audio": "podcast/kano-talk-01-fragen-1763e1ab.mp3",
+          "dauer": 28.51,
+          "saetze": [
+            {
+              "id": "KT01-82",
+              "von": 0.1,
+              "bis": 3.14,
+              "deutsch": "Eure Heiligkeit, leider läuft uns die Zeit davon.",
+              "moderation": true
+            },
+            {
+              "id": "KT01-83",
+              "von": 3.38,
+              "bis": 11.84,
+              "deutsch": "Glauben Sie uns, bei der Vorbereitung auf dieses Interview hatten wir vielleicht hundert Fragen. - Wir haben sie so weit es ging gekürzt. - Wir haben sie auf zwanzig reduziert!",
+              "moderation": true
+            },
+            {
+              "id": "KT01-84",
+              "von": 11.91,
+              "bis": 13.78,
+              "deutsch": "Sie haben ein erfülltes Leben geführt und so viel erlebt.",
+              "moderation": true
+            },
+            {
+              "id": "KT01-85",
+              "von": 14.07,
+              "bis": 19.6,
+              "deutsch": "Es gibt so vieles, was Sie erlebt haben und worüber wir Sie gerne fragen würden.",
+              "moderation": true
+            },
+            {
+              "id": "KT01-86",
+              "von": 19.51,
+              "bis": 28.36,
+              "deutsch": "Wir könnten jedes Thema viel tiefer ergründen, aber natürlich achten wir auf Ihre Zeit. Vielen Dank für die Zeit, die Sie uns geschenkt haben. Es ist uns ein großes Privileg und eine Ehre.",
+              "moderation": true
+            }
+          ]
+        },
+        {
+          "id": "kt01-platz",
+          "stufe": 1,
+          "titel": "Hand, Fuß, Auge, Ohr",
+          "worum": "Warum jeder gebraucht wird – mit einem alten Bild: dem Körper.",
+          "audio": "podcast/kano-talk-01-platz-37e0c02c.mp3",
+          "dauer": 38.19,
+          "saetze": [
+            {
+              "id": "KT01-249",
+              "von": 0.1,
+              "bis": 8.16,
+              "deutsch": "Was ich sagen will, ist, dass jeder von uns, ob jung oder alt, einen Platz in dieser Kirche haben muss. Einen Ort in dieser Kirche."
+            },
+            {
+              "id": "KT01-250",
+              "von": 8.07,
+              "bis": 10.57,
+              "deutsch": "Gemeinsam können wir es vollbringen."
+            },
+            {
+              "id": "KT01-251",
+              "von": 10.45,
+              "bis": 18.05,
+              "deutsch": "Der Apostel Paulus nutzt ein schönes Bild für die Kirche: Die Kirche ist ein Leib, und das Haupt ist Jesus Christus."
+            },
+            {
+              "id": "KT01-252",
+              "von": 17.98,
+              "bis": 25.29,
+              "deutsch": "Wir alle aber sind Helfer und Glieder. Er sagt: Der Fuß kann nicht zur Hand sagen: „Ich habe keinen Nutzen von dir.“"
+            },
+            {
+              "id": "KT01-253",
+              "von": 25.17,
+              "bis": 34.16,
+              "deutsch": "Das Auge kann nicht zum Ohr sagen: „Dich brauche ich nicht.“ Jeder von uns hat einen Platz! Jeder, jeder! Nicht nur die Priester. Die Priester sind nicht die Kirche."
+            },
+            {
+              "id": "KT01-254",
+              "von": 34.07,
+              "bis": 38.04,
+              "deutsch": "Die Priester und das Volk sind die Kirche. Und auch das Volk ohne die Priester ist nicht die Kirche."
+            }
+          ]
+        },
+        {
+          "id": "kt01-traum",
+          "stufe": 2,
+          "titel": "Traum oder Vision?",
+          "worum": "Reicht es, zu träumen? Und was ist der Unterschied zu einer Vision?",
+          "audio": "podcast/kano-talk-01-traum-77b08de6.mp3",
+          "dauer": 41.62,
+          "saetze": [
+            {
+              "id": "KT01-230",
+              "von": 0.1,
+              "bis": 5.93,
+              "deutsch": "Einen Traum kann man lange mit sich tragen, und vielleicht bleibt er unerfüllt. Er ist passiv."
+            },
+            {
+              "id": "KT01-231",
+              "von": 5.92,
+              "bis": 15.83,
+              "deutsch": "Aber die Vision zielt auf die Zukunft ab. Doch auch der Traum ist sehr wichtig. Wer nicht träumt, wird sich auch nicht trauen, etwas zu unternehmen."
+            },
+            {
+              "id": "KT01-232",
+              "von": 15.71,
+              "bis": 24.28,
+              "deutsch": "Vor wenigen Tagen hörte ich eine Jugendliche oder jemanden sagen: „Träume reichen uns nicht. Wir brauchen eine Vision!“"
+            },
+            {
+              "id": "KT01-233",
+              "von": 24.16,
+              "bis": 29.25,
+              "deutsch": "Stimmt – wenn wir den Traum nur träumen und ihn dann beiseitelegen, hilft uns das nicht."
+            },
+            {
+              "id": "KT01-234",
+              "von": 29.13,
+              "bis": 38.49,
+              "deutsch": "Aber der Traum, den wir meinen, ist nicht nur etwas, das wir in unseren Träumen sehen, sondern der Traum, den wir erreichen wollen – und über den sprachst du."
+            },
+            {
+              "id": "KT01-235",
+              "von": 38.41,
+              "bis": 41.47,
+              "deutsch": "Diesen nennen wir Vision."
+            }
+          ]
+        },
+        {
+          "id": "kt01-warten",
+          "stufe": 2,
+          "titel": "Nicht aufeinander warten",
+          "worum": "Wie man gemeinsam arbeitet – auch wenn die eigene Idee nicht gewinnt.",
+          "audio": "podcast/kano-talk-01-warten-a2a4131f.mp3",
+          "dauer": 31.37,
+          "saetze": [
+            {
+              "id": "KT01-239",
+              "von": 0.1,
+              "bis": 7.7,
+              "deutsch": "Das kann geschehen, wenn jeder Sohn und jede Tochter der Kirche seine Ideen und Fähigkeiten einbringt und wir gemeinsam arbeiten."
+            },
+            {
+              "id": "KT01-240",
+              "von": 7.77,
+              "bis": 14.17,
+              "deutsch": "Wir sollten nicht aufeinander warten müssen. Zu den Geistlichen, dem Patriarchen, den Bischöfen und Priestern sagen wir: Lasst uns nicht aufeinander warten."
+            },
+            {
+              "id": "KT01-241",
+              "von": 14.92,
+              "bis": 19.64,
+              "deutsch": "Lasst uns alle gemeinsam arbeiten und unsere Ideen einbringen."
+            },
+            {
+              "id": "KT01-242",
+              "von": 19.55,
+              "bis": 24.76,
+              "deutsch": "Auch wenn meine Idee nicht angenommen wird, heißt das nicht, dass ich die Ideen der anderen untergraben muss."
+            },
+            {
+              "id": "KT01-243",
+              "von": 25.87,
+              "bis": 31.22,
+              "deutsch": "Wir sollten immer schauen, was die bessere Idee ist, und dieser folgen."
+            }
+          ]
+        },
+        {
+          "id": "kt01-dank",
+          "stufe": 2,
+          "titel": "Danke für das Gespräch",
+          "worum": "Die Moderatoren bedanken sich und haben noch eine Bitte.",
+          "audio": "podcast/kano-talk-01-dank-98f1c422.mp3",
+          "dauer": 38.29,
+          "saetze": [
+            {
+              "id": "KT01-294",
+              "von": 0.1,
+              "bis": 10.32,
+              "deutsch": "Das ist es, was ich möchte. Barekhmor, vielen Dank für Ihre schönen Worte. Im Namen von ganz Kano danken wir Ihnen, und es ist uns eine große Ehre."
+            },
+            {
+              "id": "KT01-295",
+              "von": 10.22,
+              "bis": 23.38,
+              "deutsch": "Aus tiefstem Herzen sagen wir Tawdi, dass Sie sich die Zeit nahmen. Das ist nicht selbstverständlich.",
+              "moderation": true
+            },
+            {
+              "id": "KT01-296",
+              "von": 23.29,
+              "bis": 25.99,
+              "deutsch": "Wir wissen, dass Ihre Zeit sehr knapp ist – vielen Dank.",
+              "moderation": true
+            },
+            {
+              "id": "KT01-297",
+              "von": 26.27,
+              "bis": 35.17,
+              "deutsch": "Wenn Sie möchten, würde es uns freuen, wenn wir diesen Podcast mit einem Gebet beenden könnten.",
+              "moderation": true
+            },
+            {
+              "id": "KT01-298",
+              "von": 35.18,
+              "bis": 38.14,
+              "deutsch": "Das letzte Wort überlassen wir Ihnen.",
+              "moderation": true
+            }
+          ]
+        },
+        {
+          "id": "kt01-grundniveau",
+          "stufe": 2,
+          "titel": "Wenn die Sprache stehen bleibt",
+          "worum": "Warum viele nur so gut sprechen wie als Kind.",
+          "audio": "podcast/kano-talk-01-grundniveau-f80f8810.mp3",
+          "dauer": 36.73,
+          "saetze": [
+            {
+              "id": "KT01-64",
+              "von": 0.1,
+              "bis": 10.1,
+              "deutsch": "Wir beobachten, dass das Turoyo vieler Menschen auf dem Niveau eines Kindes stehen bleibt.",
+              "moderation": true
+            },
+            {
+              "id": "KT01-65",
+              "von": 10.27,
+              "bis": 14.47,
+              "deutsch": "Denn wenn sie klein sind, sprechen Eltern und Großeltern mit ihnen.",
+              "moderation": true
+            },
+            {
+              "id": "KT01-66",
+              "von": 14.57,
+              "bis": 21.48,
+              "deutsch": "Doch später gehen sie in deutsche oder niederländische Schulen, und die Sprache des Landes wird stärker.",
+              "moderation": true
+            },
+            {
+              "id": "KT01-67",
+              "von": 21.7,
+              "bis": 32.26,
+              "deutsch": "Mit ihren Freunden sprechen sie diese Sprache und beherrschen sie immer besser, während ihr Suryoyo auf einem Grundniveau bleibt.",
+              "moderation": true
+            },
+            {
+              "id": "KT01-68",
+              "von": 32.79,
+              "bis": 36.58,
+              "deutsch": "Das liegt nicht an der fehlenden Schrift, sondern daran, dass sie es nicht mehr sprechen. Ja, sie sprechen es nicht mehr."
+            }
+          ]
+        },
+        {
+          "id": "kt01-jugend",
+          "stufe": 2,
+          "titel": "Ich sitze da und verstehe nichts",
+          "worum": "Was Jugendliche brauchen, die die Sprache nicht verstehen.",
+          "audio": "podcast/kano-talk-01-jugend-0e352d1e.mp3",
+          "dauer": 55.83,
+          "saetze": [
+            {
+              "id": "KT01-26",
+              "von": 0.1,
+              "bis": 4.54,
+              "deutsch": "Doch wir müssen auch an die Jugendlichen denken, die kein Suryoyo verstehen."
+            },
+            {
+              "id": "KT01-27",
+              "von": 4.71,
+              "bis": 12.17,
+              "deutsch": "Heute sprechen und verstehen Gott sei Dank recht viele Menschen in Europa Suryoyo. Aber an anderen Orten sieht die Lage anders aus."
+            },
+            {
+              "id": "KT01-28",
+              "von": 12.71,
+              "bis": 19.73,
+              "deutsch": "Dort sprechen weit weniger Menschen Suryoyo, und noch weniger verstehen es."
+            },
+            {
+              "id": "KT01-29",
+              "von": 19.88,
+              "bis": 27.82,
+              "deutsch": "Wenn sie ein-, zwei- oder dreimal in die Kirche kommen, ohne etwas zu verstehen, kann man sie nicht weiter zwingen zu kommen."
+            },
+            {
+              "id": "KT01-30",
+              "von": 28.12,
+              "bis": 30.97,
+              "deutsch": "Sie sagen vielleicht: „Ich sitze nur da und verstehe nichts. Was passiert hier?"
+            },
+            {
+              "id": "KT01-31",
+              "von": 30.85,
+              "bis": 36.54,
+              "deutsch": "Ich sehe, dass am Altar etwas geschieht, aber ich verstehe nicht, was sie tun.“ Deshalb können wir über zwei Dinge sprechen:"
+            },
+            {
+              "id": "KT01-32",
+              "von": 36.54,
+              "bis": 45.34,
+              "deutsch": "Erstens müssen wir unserem Volk die Messe und die Gebete lehren und erklären, besonders der jüngeren Generation, damit sie versteht, was im Gottesdienst geschieht."
+            },
+            {
+              "id": "KT01-33",
+              "von": 46.27,
+              "bis": 53.21,
+              "deutsch": "Zweitens müssen wir Jugendlichen, die kein Suryoyo können, auch etwas anbieten, das sie verstehen."
+            },
+            {
+              "id": "KT01-34",
+              "von": 53.44,
+              "bis": 55.68,
+              "deutsch": "Diese beiden Dinge sollten Hand in Hand gehen."
+            }
+          ]
+        },
+        {
+          "id": "kt01-anpacken",
+          "stufe": 3,
+          "titel": "Alle packen mit an",
+          "worum": "Zuschauen oder mitmachen?",
+          "audio": "podcast/kano-talk-01-anpacken-e541fa92.mp3",
+          "dauer": 50.76,
+          "saetze": [
+            {
+              "id": "KT01-264",
+              "von": 0.1,
+              "bis": 8.42,
+              "deutsch": "Wir müssen uns alle als Teile der Kirche verstehen – und zwar als aktive, lebendige Teile! Nicht passiv."
+            },
+            {
+              "id": "KT01-265",
+              "von": 8.84,
+              "bis": 17.33,
+              "deutsch": "Wir sollten uns nicht zurücklehnen und sagen: „Mal schauen, was der Priester so kann“, oder: „Der Kirchenvorstand wurde neu gewählt – mal schauen, was die so schaffen.“ Nein!"
+            },
+            {
+              "id": "KT01-266",
+              "von": 17.88,
+              "bis": 28.19,
+              "deutsch": "Lasst uns alle anpacken. Lasst uns alle Fleiß, Kraft und Gedanken einbringen, sodass wir gemeinsam diese Kirche verbessern, damit sie bis in alle Ewigkeit erhalten bleibt."
+            },
+            {
+              "id": "KT01-268",
+              "von": 28.41,
+              "bis": 34.13,
+              "deutsch": "Das ist mein Traum, das ist meine Vision: dass unser Volk seine Geschichte"
+            },
+            {
+              "id": "KT01-269",
+              "von": 34.48,
+              "bis": 41.82,
+              "deutsch": "und die Geschichte der Kirche kennt und den Wert der Kirche kennt und gemeinsam arbeitet."
+            },
+            {
+              "id": "KT01-270",
+              "von": 42.18,
+              "bis": 50.61,
+              "deutsch": "Die Einigkeit ist ein sehr wichtiger Punkt für die Entwicklung und den Erfolg."
+            }
+          ]
+        },
+        {
+          "id": "kt01-mut",
+          "stufe": 3,
+          "titel": "Den Menschen Mut machen",
+          "worum": "Wie man über Gutes und über Schlechtes reden sollte.",
+          "audio": "podcast/kano-talk-01-mut-0c8f42e8.mp3",
+          "dauer": 30.4,
+          "saetze": [
+            {
+              "id": "KT01-302",
+              "von": 0.1,
+              "bis": 8.02,
+              "deutsch": "Es muss nicht immer nur positiv sein, und auch Kritik ist berechtigt."
+            },
+            {
+              "id": "KT01-303",
+              "von": 8.34,
+              "bis": 12.33,
+              "deutsch": "Es gibt nichts Vollkommenes auf der Welt und auch keinen vollkommenen Menschen."
+            },
+            {
+              "id": "KT01-304",
+              "von": 12.21,
+              "bis": 20.85,
+              "deutsch": "Wir alle sollten aber versuchen, den Menschen Mut zu machen, wenn wir das Gute zeigen."
+            },
+            {
+              "id": "KT01-305",
+              "von": 21.12,
+              "bis": 30.25,
+              "deutsch": "Und wenn wir über die negativen Dinge reden, sollte das Ziel sein, dass wir als Volk und als Kirche eine neue und bessere Stufe erreichen."
+            }
+          ]
+        },
+        {
+          "id": "kt01-bleibt",
+          "stufe": 3,
+          "titel": "Woran sollen sich Menschen erinnern?",
+          "worum": "Eine persönliche Frage – und eine überraschende Antwort.",
+          "audio": "podcast/kano-talk-01-bleibt-077af5e7.mp3",
+          "dauer": 47.29,
+          "saetze": [
+            {
+              "id": "KT01-272",
+              "von": 0.1,
+              "bis": 6.84,
+              "deutsch": "Bevor jemand kirchliche oder andere Ämter übernimmt, ist er vor allem erst einmal ein Mensch.",
+              "moderation": true
+            },
+            {
+              "id": "KT01-273",
+              "von": 7.2,
+              "bis": 11.92,
+              "deutsch": "Und die Zeit von uns allen auf dieser Erde ist begrenzt.",
+              "moderation": true
+            },
+            {
+              "id": "KT01-274",
+              "von": 12.54,
+              "bis": 24.07,
+              "deutsch": "Als Mensch betrachtet: Woran sollen die Menschen in 100 Jahren oder nach Ihrer Zeit auf Erden bei Ihnen denken?",
+              "moderation": true
+            },
+            {
+              "id": "KT01-275",
+              "von": 24.4,
+              "bis": 29.79,
+              "deutsch": "Es interessiert mich wenig, was das Volk über mich denken wird."
+            },
+            {
+              "id": "KT01-276",
+              "von": 29.7,
+              "bis": 38.4,
+              "deutsch": "Nicht das ist es, was mich antreibt."
+            },
+            {
+              "id": "KT01-277",
+              "von": 38.32,
+              "bis": 47.14,
+              "deutsch": "Was mich interessiert, ist, was ich bewirken kann und ob ich es tue oder nicht. Die Meinung der Menschen ist nicht wichtig."
+            }
+          ]
+        },
+        {
+          "id": "kt01-getan",
+          "stufe": 3,
+          "titel": "Alles getan, was ich konnte",
+          "worum": "Was dem Gast wichtig ist, wenn er auf seine Arbeit schaut.",
+          "audio": "podcast/kano-talk-01-getan-5508ce63.mp3",
+          "dauer": 36.56,
+          "saetze": [
+            {
+              "id": "KT01-280",
+              "von": 0.1,
+              "bis": 6.23,
+              "deutsch": "Dass ich alles gegeben habe, was nötig war – das ist eine schwere Aufgabe. Es ist nicht einfach."
+            },
+            {
+              "id": "KT01-281",
+              "von": 6.17,
+              "bis": 9.81,
+              "deutsch": "Wir haben immer Schwächen und Fehler."
+            },
+            {
+              "id": "KT01-282",
+              "von": 9.71,
+              "bis": 16.25,
+              "deutsch": "Ich will für mich selbst nur wissen, dass ich alles getan habe, was ich tun konnte. Alles, was mir möglich war, tat ich auch."
+            },
+            {
+              "id": "KT01-283",
+              "von": 16.36,
+              "bis": 25.71,
+              "deutsch": "Dass ich nicht versucht habe, mich und mein Wohlergehen vor das Wohlergehen der Kirche zu stellen, vor das Leben der Kirche."
+            },
+            {
+              "id": "KT01-284",
+              "von": 25.63,
+              "bis": 29.33,
+              "deutsch": "Die Kirche ist größer als wir alle. Die Kirche steht über uns allen."
+            },
+            {
+              "id": "KT01-285",
+              "von": 29.41,
+              "bis": 36.41,
+              "deutsch": "Wir können und sollten nicht unsere Gesundheit und unser Wohlergehen vor die Kirche stellen."
+            }
+          ]
+        },
+        {
+          "id": "kt01-freiheit",
+          "stufe": 3,
+          "titel": "Wofür ist Freiheit da?",
+          "worum": "Darf man alles sagen, nur weil man frei ist?",
+          "audio": "podcast/kano-talk-01-freiheit-7427aa2c.mp3",
+          "dauer": 52.09,
+          "saetze": [
+            {
+              "id": "KT01-309",
+              "von": 0.1,
+              "bis": 9.61,
+              "deutsch": "Wir schätzen die Freiheit, die wir haben, sehr, und jeder Mensch ist frei – aber die Freiheit ist nicht"
+            },
+            {
+              "id": "KT01-310",
+              "von": 10.06,
+              "bis": 21.07,
+              "deutsch": "dazu da oder dafür zu nutzen, andere im geistigen Sinne umzubringen oder andere zu beleidigen."
+            },
+            {
+              "id": "KT01-311",
+              "von": 21.29,
+              "bis": 26.52,
+              "deutsch": "Dafür ist die Freiheit nicht gedacht. Die Freiheit ist dazu da, die Wahrheit ans Licht zu bringen. Die Wahrheit hervorzubringen ist gut."
+            },
+            {
+              "id": "KT01-312",
+              "von": 26.51,
+              "bis": 34.32,
+              "deutsch": "Aber man sollte nicht versuchen, einseitig zu berichten und seine eigene Wahrheit zu erfinden."
+            },
+            {
+              "id": "KT01-313",
+              "von": 35.05,
+              "bis": 40.52,
+              "deutsch": "Das sage ich nicht über euch. Ganz im Gegenteil, was ihr tut, ist sehr gut – und danke dafür."
+            },
+            {
+              "id": "KT01-314",
+              "von": 40.44,
+              "bis": 51.94,
+              "deutsch": "Aber allgemein gesprochen sollte die eigene Freiheit uns erheben und nicht herunterziehen."
+            }
+          ]
+        },
+        {
+          "id": "kt01-andere",
+          "stufe": 3,
+          "titel": "Mit anderen zusammen lernen",
+          "worum": "Was passiert, wenn man mit Menschen studiert, die anders glauben?",
+          "audio": "podcast/kano-talk-01-andere-9d22144c.mp3",
+          "dauer": 30.81,
+          "saetze": [
+            {
+              "id": "KT01-93",
+              "von": 0.1,
+              "bis": 10.82,
+              "deutsch": "Zusammen mit Mitgliedern anderer Kirchen zu studieren, ob koptisch oder katholisch, hat meinen Glauben nicht geschwächt."
+            },
+            {
+              "id": "KT01-94",
+              "von": 11.03,
+              "bis": 14.62,
+              "deutsch": "Im Gegenteil: Es hat meinen Glauben an meine eigene Kirche gestärkt."
+            },
+            {
+              "id": "KT01-95",
+              "von": 14.7,
+              "bis": 26.44,
+              "deutsch": "Manchmal sagen die Leute: „Jemand studierte im Ausland oder in einer anderen Kirche, und sein Glaube wurde erschüttert.“ Nein. Als ich mit anderen zusammen studierte, erkannte ich den Wert meiner eigenen Kirche, meiner Vorfahren und meines Erbes."
+            },
+            {
+              "id": "KT01-96",
+              "von": 26.35,
+              "bis": 30.66,
+              "deutsch": "Das ist ein sehr wichtiger Punkt. Zweitens sind wir von Gott zur Einheit berufen."
+            }
+          ]
+        }
+      ],
+      "wortspuren": [
+        {
+          "id": "cito",
+          "wort": "cito",
+          "bedeutung": "Kirche",
+          "eintraege": [
+            "L16-W-cito",
+            "GL-cito"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-2",
+              "zeit": "1:00",
+              "quelle": 62.06,
+              "audio": "podcast/kano-talk-01-satz-2-de7ffb20.mp3",
+              "wort": [
+                1.87,
+                2.47
+              ],
+              "ganz": [
+                0.1,
+                3.59
+              ],
+              "deutsch": "Ich denke, Ktobonoyo hat eine starke Stellung in der Kirche, auch wenn ich mir nicht ganz sicher bin, ob das wirklich so ist.",
+              "treffer": "Kirche"
+            },
+            {
+              "satz": "KT01-29",
+              "zeit": "3:43",
+              "quelle": 231.5,
+              "audio": "podcast/kano-talk-01-jugend-0e352d1e.mp3",
+              "wort": [
+                27.04,
+                27.76
+              ],
+              "ganz": [
+                19.88,
+                27.82
+              ],
+              "deutsch": "Wenn sie ein-, zwei- oder dreimal in die Kirche kommen, ohne etwas zu verstehen, kann man sie nicht weiter zwingen zu kommen.",
+              "treffer": "Kirche"
+            },
+            {
+              "satz": "KT01-245",
+              "zeit": "29:28",
+              "quelle": 1771.3,
+              "audio": "podcast/kano-talk-01-satz-245-c70181a1.mp3",
+              "wort": [
+                2.1,
+                2.82
+              ],
+              "ganz": [
+                0.1,
+                5.2
+              ],
+              "deutsch": "Sie stehen in der Mitte und tragen Verantwortung für die Kirche.",
+              "treffer": "Kirche"
+            },
+            {
+              "satz": "KT01-261",
+              "zeit": "31:23",
+              "quelle": 1885.18,
+              "audio": "podcast/kano-talk-01-satz-261-bbeaf972.mp3",
+              "wort": [
+                2.11,
+                2.83
+              ],
+              "ganz": [
+                0.1,
+                5.52
+              ],
+              "deutsch": "Denn unsere Kirche ist eine apostolische, heilige und reine Kirche.",
+              "treffer": "Kirche"
+            },
+            {
+              "satz": "KT01-269",
+              "zeit": "32:14",
+              "quelle": 1935.9,
+              "audio": "podcast/kano-talk-01-anpacken-e541fa92.mp3",
+              "wort": [
+                37.29,
+                38.01
+              ],
+              "ganz": [
+                34.48,
+                41.82
+              ],
+              "deutsch": "und die Geschichte der Kirche kennt und den Wert der Kirche kennt und gemeinsam arbeitet.",
+              "treffer": "Kirche"
+            },
+            {
+              "satz": "KT01-284",
+              "zeit": "34:14",
+              "quelle": 2053.98,
+              "audio": "podcast/kano-talk-01-getan-5508ce63.mp3",
+              "wort": [
+                25.26,
+                25.98
+              ],
+              "ganz": [
+                25.63,
+                29.33
+              ],
+              "deutsch": "Die Kirche ist größer als wir alle. Die Kirche steht über uns allen.",
+              "treffer": "Kirche"
+            },
+            {
+              "satz": "KT01-285",
+              "zeit": "34:18",
+              "quelle": 2064.02,
+              "audio": "podcast/kano-talk-01-getan-5508ce63.mp3",
+              "wort": [
+                35.3,
+                36.02
+              ],
+              "ganz": [
+                29.41,
+                36.41
+              ],
+              "deutsch": "Wir können und sollten nicht unsere Gesundheit und unser Wohlergehen vor die Kirche stellen.",
+              "treffer": "Kirche"
+            }
+          ]
+        },
+        {
+          "id": "galabe",
+          "wort": "ġalabe",
+          "bedeutung": "sehr · viel, viele",
+          "eintraege": [
+            "L03-W-galabe",
+            "L04-W-galabe",
+            "L05-W-galabe",
+            "GL-galabe"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-25",
+              "zeit": "3:18",
+              "quelle": 200.9,
+              "audio": "podcast/kano-talk-01-satz-25-45096223.mp3",
+              "wort": [
+                2.07,
+                2.91
+              ],
+              "ganz": [
+                0.1,
+                5.6
+              ],
+              "deutsch": "Das liegt mir natürlich sehr am Herzen, und das würde ich mir sehr wünschen.",
+              "treffer": "sehr"
+            },
+            {
+              "satz": "KT01-96",
+              "zeit": "11:33",
+              "quelle": 694.14,
+              "audio": "podcast/kano-talk-01-andere-9d22144c.mp3",
+              "wort": [
+                27.57,
+                28.41
+              ],
+              "ganz": [
+                26.35,
+                30.66
+              ],
+              "deutsch": "Das ist ein sehr wichtiger Punkt. Zweitens sind wir von Gott zur Einheit berufen.",
+              "treffer": "sehr"
+            },
+            {
+              "satz": "KT01-104",
+              "zeit": "12:34",
+              "quelle": 756.02,
+              "audio": "podcast/kano-talk-01-satz-104-5360c4c7.mp3",
+              "wort": [
+                1.41,
+                2.25
+              ],
+              "ganz": [
+                0.1,
+                2.85
+              ],
+              "deutsch": "Das ist sehr wichtig.",
+              "treffer": "sehr"
+            },
+            {
+              "satz": "KT01-114",
+              "zeit": "13:55",
+              "quelle": 838.54,
+              "audio": "podcast/kano-talk-01-satz-114-0086187b.mp3",
+              "wort": [
+                3.64,
+                4.48
+              ],
+              "ganz": [
+                0.1,
+                9.54
+              ],
+              "deutsch": "Vielleicht erinnert ihr euch: Vor drei Jahren hatten wir ein sehr wichtiges Treffen bei uns im Patriarchat.",
+              "treffer": "sehr"
+            },
+            {
+              "satz": "KT01-121",
+              "zeit": "14:45",
+              "quelle": 894.82,
+              "audio": "podcast/kano-talk-01-zoom-d109f6f5.mp3",
+              "wort": [
+                24.15,
+                24.99
+              ],
+              "ganz": [
+                16.28,
+                25.97
+              ],
+              "deutsch": "Wir haben ein Treffen abgehalten. Ich kann nicht sagen, dass es sehr große Früchte getragen hätte, aber das Bild, das wir gemeinsam abgegeben haben, war uns sehr wichtig.",
+              "treffer": "sehr"
+            },
+            {
+              "satz": "KT01-158",
+              "zeit": "19:07",
+              "quelle": 1150.5,
+              "audio": "podcast/kano-talk-01-satz-158-00b84abc.mp3",
+              "wort": [
+                3.23,
+                4.07
+              ],
+              "ganz": [
+                0.1,
+                6.18
+              ],
+              "deutsch": "Ihr kulturelles Erbe war eins und das Erbe war sehr reich.",
+              "treffer": "sehr"
+            },
+            {
+              "satz": "KT01-270",
+              "zeit": "32:19",
+              "quelle": 1942.14,
+              "audio": "podcast/kano-talk-01-anpacken-e541fa92.mp3",
+              "wort": [
+                43.53,
+                44.37
+              ],
+              "ganz": [
+                42.18,
+                50.61
+              ],
+              "deutsch": "Die Einigkeit ist ein sehr wichtiger Punkt für die Entwicklung und den Erfolg.",
+              "treffer": "sehr"
+            },
+            {
+              "satz": "KT01-322",
+              "zeit": "39:04",
+              "quelle": 2347.7,
+              "audio": "podcast/kano-talk-01-satz-322-afa62c3c.mp3",
+              "wort": [
+                3.73,
+                4.57
+              ],
+              "ganz": [
+                0.1,
+                4.48
+              ],
+              "deutsch": "In deiner christlichen Kirche gibt es Spaltung und viele Kirchen.",
+              "treffer": "viele"
+            }
+          ]
+        },
+        {
+          "id": "ono",
+          "wort": "ono",
+          "bedeutung": "ich",
+          "eintraege": [
+            "L03-W-ono",
+            "GL-ono"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-102",
+              "zeit": "12:16",
+              "quelle": 738.58,
+              "audio": "podcast/kano-talk-01-satz-102-071c970c.mp3",
+              "wort": [
+                1.85,
+                2.53
+              ],
+              "ganz": [
+                0.1,
+                6.74
+              ],
+              "deutsch": "Ich selbst hatte die Gelegenheit, an vielen dieser Treffen teilzunehmen.",
+              "treffer": "Ich"
+            },
+            {
+              "satz": "KT01-142",
+              "zeit": "17:14",
+              "quelle": 1038.9,
+              "audio": "podcast/kano-talk-01-satz-142-92bb0fd6.mp3",
+              "wort": [
+                4.34,
+                5.02
+              ],
+              "ganz": [
+                0.1,
+                6.44
+              ],
+              "deutsch": "Also diejenigen, die Teil dieser Kirchen sind – können wir sie als ein Volk betrachten? Ich habe keine Zweifel daran, dass wir ein Volk sind.",
+              "treffer": "Ich"
+            },
+            {
+              "satz": "KT01-201",
+              "zeit": "24:15",
+              "quelle": 1455.54,
+              "audio": "podcast/kano-talk-01-satz-201-4d1cc475.mp3",
+              "wort": [
+                0.19,
+                0.75
+              ],
+              "ganz": [
+                0.1,
+                2.94
+              ],
+              "deutsch": "Das wollte ich zu diesem Punkt noch hinzufügen.",
+              "treffer": "ich"
+            },
+            {
+              "satz": "KT01-279",
+              "zeit": "33:35",
+              "quelle": 2018.9,
+              "audio": "podcast/kano-talk-01-satz-279-e9762990.mp3",
+              "wort": [
+                3.68,
+                4.36
+              ],
+              "ganz": [
+                0.1,
+                12.4
+              ],
+              "deutsch": "und Hirte dieser Kirche tätig bin –, möchte ich sagen können, dass ich alles getan habe, was in meiner Macht stand, für dieses Volk und diese Kirche.",
+              "treffer": "ich"
+            },
+            {
+              "satz": "KT01-282",
+              "zeit": "33:58",
+              "quelle": 2038.54,
+              "audio": "podcast/kano-talk-01-getan-5508ce63.mp3",
+              "wort": [
+                9.82,
+                10.38
+              ],
+              "ganz": [
+                9.71,
+                16.25
+              ],
+              "deutsch": "Ich will für mich selbst nur wissen, dass ich alles getan habe, was ich tun konnte. Alles, was mir möglich war, tat ich auch.",
+              "treffer": "Ich"
+            },
+            {
+              "satz": "KT01-299",
+              "zeit": "36:11",
+              "quelle": 2172.78,
+              "audio": "podcast/kano-talk-01-satz-299-901025a5.mp3",
+              "wort": [
+                1.41,
+                2.09
+              ],
+              "ganz": [
+                0.1,
+                4.54
+              ],
+              "deutsch": "Bevor wir beten, möchte ich mich auch bei euch bedanken, dafür, dass",
+              "treffer": "ich"
+            },
+            {
+              "satz": "KT01-313",
+              "zeit": "37:56",
+              "quelle": 2277.46,
+              "audio": "podcast/kano-talk-01-freiheit-7427aa2c.mp3",
+              "wort": [
+                35.19,
+                35.87
+              ],
+              "ganz": [
+                35.05,
+                40.52
+              ],
+              "deutsch": "Das sage ich nicht über euch. Ganz im Gegenteil, was ihr tut, ist sehr gut – und danke dafür.",
+              "treffer": "ich"
+            }
+          ]
+        },
+        {
+          "id": "tawdi",
+          "wort": "tawdi",
+          "bedeutung": "Danke!",
+          "eintraege": [
+            "L03-W-tawdi",
+            "GL-tawdi"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-18",
+              "zeit": "2:35",
+              "quelle": 155.62,
+              "audio": "podcast/kano-talk-01-danke-b51769b5.mp3",
+              "wort": [
+                5.11,
+                5.63
+              ],
+              "ganz": [
+                4.81,
+                12.68
+              ],
+              "deutsch": "Und Gott sei Dank arbeiten die Fernsehsender unseres Volkes genau darauf hin.",
+              "treffer": "Dank"
+            },
+            {
+              "satz": "KT01-20",
+              "zeit": "2:49",
+              "quelle": 170.7,
+              "audio": "podcast/kano-talk-01-danke-b51769b5.mp3",
+              "wort": [
+                20.19,
+                20.79
+              ],
+              "ganz": [
+                18.76,
+                27.1
+              ],
+              "deutsch": "Vor 30 Jahren wurde man ausgelacht, wenn man „Tawdi“ oder „Shubqono“ sagte. Heute sagen die meisten […] „Tawdi“, „Shubqono“ und „B shayno“.",
+              "treffer": "Tawdi"
+            },
+            {
+              "satz": "KT01-27",
+              "zeit": "3:29",
+              "quelle": 213.9,
+              "audio": "podcast/kano-talk-01-jugend-0e352d1e.mp3",
+              "wort": [
+                9.44,
+                9.96
+              ],
+              "ganz": [
+                4.71,
+                12.17
+              ],
+              "deutsch": "Heute sprechen und verstehen Gott sei Dank recht viele Menschen in Europa Suryoyo. Aber an anderen Orten sieht die Lage anders aus.",
+              "treffer": "Dank"
+            },
+            {
+              "satz": "KT01-86",
+              "zeit": "10:18",
+              "quelle": 622.94,
+              "audio": "podcast/kano-talk-01-fragen-1763e1ab.mp3",
+              "wort": [
+                23.63,
+                24.15
+              ],
+              "ganz": [
+                19.51,
+                28.36
+              ],
+              "deutsch": "Wir könnten jedes Thema viel tiefer ergründen, aber natürlich achten wir auf Ihre Zeit. Vielen Dank für die Zeit, die Sie uns geschenkt haben. Es ist uns ein großes Privileg und eine Ehre.",
+              "treffer": "Dank"
+            },
+            {
+              "satz": "KT01-294",
+              "zeit": "35:33",
+              "quelle": 2140.66,
+              "audio": "podcast/kano-talk-01-dank-98f1c422.mp3",
+              "wort": [
+                7.63,
+                8.15
+              ],
+              "ganz": [
+                0.1,
+                10.32
+              ],
+              "deutsch": "Das ist es, was ich möchte. Barekhmor, vielen Dank für Ihre schönen Worte. Im Namen von ganz Kano danken wir Ihnen, und es ist uns eine große Ehre.",
+              "treffer": "Dank"
+            },
+            {
+              "satz": "KT01-295",
+              "zeit": "35:43",
+              "quelle": 2145.1,
+              "audio": "podcast/kano-talk-01-dank-98f1c422.mp3",
+              "wort": [
+                12.07,
+                12.59
+              ],
+              "ganz": [
+                10.22,
+                23.38
+              ],
+              "deutsch": "Aus tiefstem Herzen sagen wir Tawdi, dass Sie sich die Zeit nahmen. Das ist nicht selbstverständlich.",
+              "treffer": "Tawdi"
+            },
+            {
+              "satz": "KT01-299",
+              "zeit": "36:11",
+              "quelle": 2174.14,
+              "audio": "podcast/kano-talk-01-satz-299-901025a5.mp3",
+              "wort": [
+                2.77,
+                3.29
+              ],
+              "ganz": [
+                0.1,
+                4.54
+              ],
+              "deutsch": "Bevor wir beten, möchte ich mich auch bei euch bedanken, dafür, dass",
+              "treffer": "bedanken"
+            }
+          ]
+        },
+        {
+          "id": "hrene",
+          "wort": "ḥrene",
+          "bedeutung": "andere, weitere (pl.)",
+          "eintraege": [
+            "L10-W-hrene"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-93",
+              "zeit": "11:06",
+              "quelle": 668.62,
+              "audio": "podcast/kano-talk-01-andere-9d22144c.mp3",
+              "wort": [
+                2.05,
+                2.77
+              ],
+              "ganz": [
+                0.1,
+                10.82
+              ],
+              "deutsch": "Zusammen mit Mitgliedern anderer Kirchen zu studieren, ob koptisch oder katholisch, hat meinen Glauben nicht geschwächt.",
+              "treffer": "anderer"
+            },
+            {
+              "satz": "KT01-95",
+              "zeit": "11:21",
+              "quelle": 687.98,
+              "audio": "podcast/kano-talk-01-andere-9d22144c.mp3",
+              "wort": [
+                21.41,
+                22.01
+              ],
+              "ganz": [
+                14.7,
+                26.44
+              ],
+              "deutsch": "Manchmal sagen die Leute: „Jemand studierte im Ausland oder in einer anderen Kirche, und sein Glaube wurde erschüttert.“ Nein. Als ich mit anderen zusammen studierte, erkannte ich den Wert meiner eigenen Kirche, meiner Vorfahren und meines Erbes.",
+              "treffer": "anderen"
+            },
+            {
+              "satz": "KT01-105",
+              "zeit": "12:37",
+              "quelle": 759.06,
+              "audio": "podcast/kano-talk-01-satz-105-f88d0747.mp3",
+              "wort": [
+                1.57,
+                2.17
+              ],
+              "ganz": [
+                0.1,
+                7.4
+              ],
+              "deutsch": "Natürlich ist der Kontakt zu anderen Kirchen für uns notwendig und fruchtbar. Auch wir haben etwas beizutragen.",
+              "treffer": "anderen"
+            },
+            {
+              "satz": "KT01-242",
+              "zeit": "29:08",
+              "quelle": 1751.06,
+              "audio": "podcast/kano-talk-01-warten-a2a4131f.mp3",
+              "wort": [
+                21.93,
+                22.53
+              ],
+              "ganz": [
+                19.55,
+                24.76
+              ],
+              "deutsch": "Auch wenn meine Idee nicht angenommen wird, heißt das nicht, dass ich die Ideen der anderen untergraben muss.",
+              "treffer": "anderen"
+            },
+            {
+              "satz": "KT01-310",
+              "zeit": "37:32",
+              "quelle": 2256.74,
+              "audio": "podcast/kano-talk-01-freiheit-7427aa2c.mp3",
+              "wort": [
+                14.47,
+                15.19
+              ],
+              "ganz": [
+                10.06,
+                21.07
+              ],
+              "deutsch": "dazu da oder dafür zu nutzen, andere im geistigen Sinne umzubringen oder andere zu beleidigen.",
+              "treffer": "andere"
+            }
+          ]
+        },
+        {
+          "id": "adyawma",
+          "wort": "adyawma",
+          "bedeutung": "heute",
+          "eintraege": [
+            "L08-W-adyawma",
+            "L10-W-adyawma",
+            "GL-adyawma"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-3",
+              "zeit": "1:05",
+              "quelle": 67.62,
+              "audio": "podcast/kano-talk-01-satz-3-c618a5bf.mp3",
+              "wort": [
+                3.74,
+                4.42
+              ],
+              "ganz": [
+                0.1,
+                8.23
+              ],
+              "deutsch": "Wenn wir es aus Sicht des Turoyo betrachten: Heute sprechen vielleicht nur noch 10 Prozent unseres Volkes Suryoyo.",
+              "treffer": "Heute"
+            },
+            {
+              "satz": "KT01-50",
+              "zeit": "6:08",
+              "quelle": 370.62,
+              "audio": "podcast/kano-talk-01-satz-50-69e49ac7.mp3",
+              "wort": [
+                2.02,
+                2.58
+              ],
+              "ganz": [
+                0.1,
+                7.01
+              ],
+              "deutsch": "Sie erklären, wenn sie heute Texte im Internet ansehen, seien die meisten in lateinischen Buchstaben geschrieben.",
+              "treffer": "heute"
+            },
+            {
+              "satz": "KT01-106",
+              "zeit": "12:44",
+              "quelle": 770.46,
+              "audio": "podcast/kano-talk-01-satz-106-2ccbd749.mp3",
+              "wort": [
+                5.78,
+                6.34
+              ],
+              "ganz": [
+                0.1,
+                8.13
+              ],
+              "deutsch": "Wir bereichern einander. In der Zeit, in der wir leben, gibt es heute zwei wichtige Dinge für uns.",
+              "treffer": "heute"
+            },
+            {
+              "satz": "KT01-107",
+              "zeit": "12:52",
+              "quelle": 781.98,
+              "audio": "podcast/kano-talk-01-satz-107-135ab215.mp3",
+              "wort": [
+                9.35,
+                9.91
+              ],
+              "ganz": [
+                0.1,
+                9.78
+              ],
+              "deutsch": "Erstens müssen die östlichen Kirchen heute zusammenstehen – ob katholisch, orthodox oder protestantisch.",
+              "treffer": "heute"
+            },
+            {
+              "satz": "KT01-321",
+              "zeit": "38:56",
+              "quelle": 2341.3,
+              "audio": "podcast/kano-talk-01-satz-321-219b10a0.mp3",
+              "wort": [
+                5.4,
+                5.96
+              ],
+              "ganz": [
+                0.1,
+                8.25
+              ],
+              "deutsch": "Du hast die Feindschaft zwischen den himmlischen und irdischen Mächten aufgehoben und sie miteinander versöhnt. Deine Kirche ist heute gespalten.",
+              "treffer": "heute"
+            }
+          ]
+        },
+        {
+          "id": "brito",
+          "wort": "briṯo",
+          "bedeutung": "Welt",
+          "eintraege": [
+            "L02-W-brito",
+            "GL-brito"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-103",
+              "zeit": "12:23",
+              "quelle": 752.1,
+              "audio": "podcast/kano-talk-01-satz-103-4fd57372.mp3",
+              "wort": [
+                8.77,
+                9.33
+              ],
+              "ganz": [
+                0.1,
+                11.47
+              ],
+              "deutsch": "Acht Jahre lang vertrat ich unsere Kirche im Zentralausschuss und im Exekutivausschuss, der hier in Genf aus nur 20 Mitgliedern besteht und 350 Kirchen aus der ganzen Welt vertritt.",
+              "treffer": "Welt"
+            },
+            {
+              "satz": "KT01-303",
+              "zeit": "36:40",
+              "quelle": 2202.1,
+              "audio": "podcast/kano-talk-01-mut-0c8f42e8.mp3",
+              "wort": [
+                9.58,
+                10.14
+              ],
+              "ganz": [
+                8.34,
+                12.33
+              ],
+              "deutsch": "Es gibt nichts Vollkommenes auf der Welt und auch keinen vollkommenen Menschen.",
+              "treffer": "Welt"
+            },
+            {
+              "satz": "KT01-319",
+              "zeit": "38:45",
+              "quelle": 2329.02,
+              "audio": "podcast/kano-talk-01-satz-319-35ac3e2f.mp3",
+              "wort": [
+                4.21,
+                4.69
+              ],
+              "ganz": [
+                0.1,
+                5.15
+              ],
+              "deutsch": "Wir bitten dich, o Herr, segne dein Volk, deine Kirche und die ganze Welt.",
+              "treffer": "Welt"
+            },
+            {
+              "satz": "KT01-320",
+              "zeit": "38:50",
+              "quelle": 2335.34,
+              "audio": "podcast/kano-talk-01-satz-320-bbc25091.mp3",
+              "wort": [
+                4.74,
+                5.3
+              ],
+              "ganz": [
+                0.1,
+                5.4
+              ],
+              "deutsch": "Lege diesen Frieden in ihre Herzen – den Frieden, für den du auf diese Welt gekommen bist.",
+              "treffer": "Welt"
+            },
+            {
+              "satz": "KT01-326",
+              "zeit": "39:27",
+              "quelle": 2367.78,
+              "audio": "podcast/kano-talk-01-satz-326-2100f964.mp3",
+              "wort": [
+                0.22,
+                0.78
+              ],
+              "ganz": [
+                0.1,
+                10.8
+              ],
+              "deutsch": "Unserer Welt fehlt es an Frieden und Hoffnung.",
+              "treffer": "Welt"
+            }
+          ]
+        },
+        {
+          "id": "nose",
+          "wort": "noše",
+          "bedeutung": "Leute, Menschen",
+          "eintraege": [
+            "L05-W-nose"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-64",
+              "zeit": "7:52",
+              "quelle": 479.02,
+              "audio": "podcast/kano-talk-01-grundniveau-f80f8810.mp3",
+              "wort": [
+                8.14,
+                8.74
+              ],
+              "ganz": [
+                0.1,
+                10.1
+              ],
+              "deutsch": "Wir beobachten, dass das Turoyo vieler Menschen auf dem Niveau eines Kindes stehen bleibt.",
+              "treffer": "Menschen"
+            },
+            {
+              "satz": "KT01-72",
+              "zeit": "8:52",
+              "quelle": 532.5,
+              "audio": "podcast/kano-talk-01-satz-72-6ebbddbf.mp3",
+              "wort": [
+                0.29,
+                1.01
+              ],
+              "ganz": [
+                0.1,
+                2.61
+              ],
+              "deutsch": "Es gibt Menschen, deren Absichten nicht gut sind.",
+              "treffer": "Menschen"
+            },
+            {
+              "satz": "KT01-274",
+              "zeit": "32:53",
+              "quelle": 1978.78,
+              "audio": "podcast/kano-talk-01-bleibt-077af5e7.mp3",
+              "wort": [
+                17.77,
+                18.37
+              ],
+              "ganz": [
+                12.54,
+                24.07
+              ],
+              "deutsch": "Als Mensch betrachtet: Woran sollen die Menschen in 100 Jahren oder nach Ihrer Zeit auf Erden bei Ihnen denken?",
+              "treffer": "Menschen"
+            },
+            {
+              "satz": "KT01-277",
+              "zeit": "33:19",
+              "quelle": 2006.26,
+              "audio": "podcast/kano-talk-01-bleibt-077af5e7.mp3",
+              "wort": [
+                45.25,
+                45.85
+              ],
+              "ganz": [
+                38.32,
+                47.14
+              ],
+              "deutsch": "Was mich interessiert, ist, was ich bewirken kann und ob ich es tue oder nicht. Die Meinung der Menschen ist nicht wichtig.",
+              "treffer": "Menschen"
+            },
+            {
+              "satz": "KT01-308",
+              "zeit": "37:15",
+              "quelle": 2236.7,
+              "audio": "podcast/kano-talk-01-satz-308-635cef4c.mp3",
+              "wort": [
+                1.96,
+                2.68
+              ],
+              "ganz": [
+                0.1,
+                7.72
+              ],
+              "deutsch": "Und sie reden darüber und stellen die Menschen bloß und ziehen über die Priester, die Gemeinden, die Bischöfe und den Patriarchen her.",
+              "treffer": "Menschen"
+            }
+          ]
+        },
+        {
+          "id": "msiho",
+          "wort": "Mšiḥo",
+          "bedeutung": "Christus, Messias",
+          "eintraege": [
+            "GL-msiho"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-97",
+              "zeit": "11:39",
+              "quelle": 700.86,
+              "audio": "podcast/kano-talk-01-satz-97-1ae2ba70.mp3",
+              "wort": [
+                1.97,
+                2.53
+              ],
+              "ganz": [
+                0.1,
+                5.36
+              ],
+              "deutsch": "Unser Herr Jesus betete, dass alle eins seien, so wie er und der Vater eins sind.",
+              "treffer": "Jesus"
+            },
+            {
+              "satz": "KT01-98",
+              "zeit": "11:45",
+              "quelle": 712.66,
+              "audio": "podcast/kano-talk-01-satz-98-16c65446.mp3",
+              "wort": [
+                8.55,
+                9.35
+              ],
+              "ganz": [
+                0.1,
+                11.78
+              ],
+              "deutsch": "Die Einheit der Kirche ist etwas, um das Jesus selbst gebeten hat. Er fordert uns auf, auf diese Einheit hinzuarbeiten.",
+              "treffer": "Jesus"
+            },
+            {
+              "satz": "KT01-210",
+              "zeit": "25:08",
+              "quelle": 1516.62,
+              "audio": "podcast/kano-talk-01-satz-210-eae5fde8.mp3",
+              "wort": [
+                7.62,
+                8.18
+              ],
+              "ganz": [
+                0.1,
+                9.23
+              ],
+              "deutsch": "Diejenigen, die unserem Herrn Jesus Christus damals folgten, wurden in Antiochien zum ersten Mal unter diesem Namen bekannt.",
+              "treffer": "Jesus"
+            },
+            {
+              "satz": "KT01-251",
+              "zeit": "30:08",
+              "quelle": 1815.38,
+              "audio": "podcast/kano-talk-01-platz-37e0c02c.mp3",
+              "wort": [
+                17.19,
+                17.87
+              ],
+              "ganz": [
+                10.45,
+                18.05
+              ],
+              "deutsch": "Der Apostel Paulus nutzt ein schönes Bild für die Kirche: Die Kirche ist ein Leib, und das Haupt ist Jesus Christus.",
+              "treffer": "Jesus"
+            }
+          ]
+        },
+        {
+          "id": "slomo",
+          "wort": "šlomo",
+          "bedeutung": "Frieden, Friede · Gruß",
+          "eintraege": [
+            "L03-W-slomo",
+            "GL-slomo"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-21",
+              "zeit": "2:57",
+              "quelle": 180.5,
+              "audio": "podcast/kano-talk-01-danke-b51769b5.mp3",
+              "wort": [
+                29.99,
+                30.87
+              ],
+              "ganz": [
+                27.12,
+                34.92
+              ],
+              "deutsch": "Früher sagte man „Marhaba“, heute sagt man „B shayno“ und „Shlomo“. Es gibt also Fortschritte in dieser Hinsicht.",
+              "treffer": "Shlomo"
+            },
+            {
+              "satz": "KT01-320",
+              "zeit": "38:50",
+              "quelle": 2333.9,
+              "audio": "podcast/kano-talk-01-satz-320-bbc25091.mp3",
+              "wort": [
+                3.3,
+                4.02
+              ],
+              "ganz": [
+                0.1,
+                5.4
+              ],
+              "deutsch": "Lege diesen Frieden in ihre Herzen – den Frieden, für den du auf diese Welt gekommen bist.",
+              "treffer": "Frieden"
+            },
+            {
+              "satz": "KT01-326",
+              "zeit": "39:27",
+              "quelle": 2373.82,
+              "audio": "podcast/kano-talk-01-satz-326-2100f964.mp3",
+              "wort": [
+                6.26,
+                6.98
+              ],
+              "ganz": [
+                0.1,
+                10.8
+              ],
+              "deutsch": "Unserer Welt fehlt es an Frieden und Hoffnung.",
+              "treffer": "Frieden"
+            },
+            {
+              "satz": "KT01-327",
+              "zeit": "39:38",
+              "quelle": 2381.34,
+              "audio": "podcast/kano-talk-01-satz-327-1a3537ff.mp3",
+              "wort": [
+                2.63,
+                3.23
+              ],
+              "ganz": [
+                0.1,
+                7.42
+              ],
+              "deutsch": "Lege diese Hoffnung in jedes unserer Herzen. Lege auch Frieden in das Herz der Verantwortlichen,",
+              "treffer": "Frieden"
+            }
+          ]
+        },
+        {
+          "id": "lisono",
+          "wort": "lišono",
+          "bedeutung": "Sprache · Zunge, Sprache",
+          "eintraege": [
+            "L04-W-lisono",
+            "L05-W-lisono",
+            "L07-W-lisono",
+            "GL-lisono"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-165",
+              "zeit": "19:50",
+              "quelle": 1194.1,
+              "audio": "podcast/kano-talk-01-satz-165-65b2cd4c.mp3",
+              "wort": [
+                3.72,
+                4.64
+              ],
+              "ganz": [
+                0.1,
+                4.99
+              ],
+              "deutsch": "Das ist der Dialekt, in dem die Kirchenväter schrieben und den wir benutzen – aber es ist eine Sprache.",
+              "treffer": "Sprache"
+            }
+          ]
+        },
+        {
+          "id": "kit",
+          "wort": "kit",
+          "bedeutung": "es gibt",
+          "eintraege": [
+            "L08-W-kit",
+            "L11-W-kit",
+            "GL-kit"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-21",
+              "zeit": "2:57",
+              "quelle": 182.26,
+              "audio": "podcast/kano-talk-01-danke-b51769b5.mp3",
+              "wort": [
+                31.75,
+                32.27
+              ],
+              "ganz": [
+                27.12,
+                34.92
+              ],
+              "deutsch": "Früher sagte man „Marhaba“, heute sagt man „B shayno“ und „Shlomo“. Es gibt also Fortschritte in dieser Hinsicht.",
+              "treffer": "Es gibt"
+            },
+            {
+              "satz": "KT01-72",
+              "zeit": "8:52",
+              "quelle": 532.34,
+              "audio": "podcast/kano-talk-01-satz-72-6ebbddbf.mp3",
+              "wort": [
+                0.13,
+                0.57
+              ],
+              "ganz": [
+                0.1,
+                2.61
+              ],
+              "deutsch": "Es gibt Menschen, deren Absichten nicht gut sind.",
+              "treffer": "Es gibt"
+            },
+            {
+              "satz": "KT01-237",
+              "zeit": "28:26",
+              "quelle": 1712.9,
+              "audio": "podcast/kano-talk-01-satz-237-a9e5cc7d.mp3",
+              "wort": [
+                6.87,
+                7.31
+              ],
+              "ganz": [
+                0.1,
+                12.45
+              ],
+              "deutsch": "Dabei rede ich nicht über die Zahl der Mitglieder, sondern sie soll eine der starken Kirchen sein. Sie soll eine Kirche sein, in der es Entwicklung gibt, die lebendig ist.",
+              "treffer": "gibt"
+            }
+          ]
+        },
+        {
+          "id": "hasyo",
+          "wort": "ḥasyo",
+          "bedeutung": "Bischof, Erzbischof",
+          "eintraege": [
+            "GL-hasyo"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-89",
+              "zeit": "10:37",
+              "quelle": 640.14,
+              "audio": "podcast/kano-talk-01-satz-89-3b8242b6.mp3",
+              "wort": [
+                2.43,
+                3.07
+              ],
+              "ganz": [
+                0.1,
+                6.2
+              ],
+              "deutsch": "Das sahen wir schon in Ihrer frühen Zeit als Erzbischof und später als Patriarch. Das war Ihnen offensichtlich sehr wichtig.",
+              "treffer": "Erzbischof"
+            },
+            {
+              "satz": "KT01-256",
+              "zeit": "30:49",
+              "quelle": 1850.1,
+              "audio": "podcast/kano-talk-01-satz-256-1fa29e98.mp3",
+              "wort": [
+                0.75,
+                1.39
+              ],
+              "ganz": [
+                0.1,
+                5.65
+              ],
+              "deutsch": "Die Kirche ist nicht der Patriarch allein, der Bischof allein oder der Priester allein. Sie ist auch nicht nur das Volk allein.",
+              "treffer": "Bischof"
+            },
+            {
+              "satz": "KT01-308",
+              "zeit": "37:15",
+              "quelle": 2241.22,
+              "audio": "podcast/kano-talk-01-satz-308-635cef4c.mp3",
+              "wort": [
+                6.48,
+                7.12
+              ],
+              "ganz": [
+                0.1,
+                7.72
+              ],
+              "deutsch": "Und sie reden darüber und stellen die Menschen bloß und ziehen über die Priester, die Gemeinden, die Bischöfe und den Patriarchen her.",
+              "treffer": "Bischöfe"
+            }
+          ]
+        },
+        {
+          "id": "hiruto",
+          "wort": "ḥiruṯo",
+          "bedeutung": "Freiheit",
+          "eintraege": [
+            "GL-hiruto"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-309",
+              "zeit": "37:22",
+              "quelle": 2250.1,
+              "audio": "podcast/kano-talk-01-freiheit-7427aa2c.mp3",
+              "wort": [
+                7.83,
+                8.95
+              ],
+              "ganz": [
+                0.1,
+                9.61
+              ],
+              "deutsch": "Wir schätzen die Freiheit, die wir haben, sehr, und jeder Mensch ist frei – aber die Freiheit ist nicht",
+              "treffer": "Freiheit"
+            },
+            {
+              "satz": "KT01-311",
+              "zeit": "37:43",
+              "quelle": 2263.98,
+              "audio": "podcast/kano-talk-01-freiheit-7427aa2c.mp3",
+              "wort": [
+                21.71,
+                22.63
+              ],
+              "ganz": [
+                21.29,
+                26.52
+              ],
+              "deutsch": "Dafür ist die Freiheit nicht gedacht. Die Freiheit ist dazu da, die Wahrheit ans Licht zu bringen. Die Wahrheit hervorzubringen ist gut.",
+              "treffer": "Freiheit"
+            },
+            {
+              "satz": "KT01-314",
+              "zeit": "38:02",
+              "quelle": 2286.18,
+              "audio": "podcast/kano-talk-01-freiheit-7427aa2c.mp3",
+              "wort": [
+                43.91,
+                44.83
+              ],
+              "ganz": [
+                40.44,
+                51.94
+              ],
+              "deutsch": "Aber allgemein gesprochen sollte die eigene Freiheit uns erheben und nicht herunterziehen.",
+              "treffer": "Freiheit"
+            }
+          ]
+        },
+        {
+          "id": "susoto",
+          "wort": "šušoṭo",
+          "bedeutung": "Fortschritt, Entwicklung",
+          "eintraege": [
+            "GL-susoto"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-21",
+              "zeit": "2:57",
+              "quelle": 183.74,
+              "audio": "podcast/kano-talk-01-danke-b51769b5.mp3",
+              "wort": [
+                33.23,
+                34.15
+              ],
+              "ganz": [
+                27.12,
+                34.92
+              ],
+              "deutsch": "Früher sagte man „Marhaba“, heute sagt man „B shayno“ und „Shlomo“. Es gibt also Fortschritte in dieser Hinsicht.",
+              "treffer": "Fortschritte"
+            },
+            {
+              "satz": "KT01-237",
+              "zeit": "28:26",
+              "quelle": 1714.1,
+              "audio": "podcast/kano-talk-01-satz-237-a9e5cc7d.mp3",
+              "wort": [
+                8.07,
+                9.19
+              ],
+              "ganz": [
+                0.1,
+                12.45
+              ],
+              "deutsch": "Dabei rede ich nicht über die Zahl der Mitglieder, sondern sie soll eine der starken Kirchen sein. Sie soll eine Kirche sein, in der es Entwicklung gibt, die lebendig ist.",
+              "treffer": "Entwicklung"
+            },
+            {
+              "satz": "KT01-270",
+              "zeit": "32:19",
+              "quelle": 1946.94,
+              "audio": "podcast/kano-talk-01-anpacken-e541fa92.mp3",
+              "wort": [
+                48.33,
+                49.45
+              ],
+              "ganz": [
+                42.18,
+                50.61
+              ],
+              "deutsch": "Die Einigkeit ist ein sehr wichtiger Punkt für die Entwicklung und den Erfolg.",
+              "treffer": "Entwicklung"
+            }
+          ]
+        },
+        {
+          "id": "clayme",
+          "wort": "clayme",
+          "bedeutung": "Jugendliche; junge Männer",
+          "eintraege": [
+            "L11-W-clayme"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-26",
+              "zeit": "3:24",
+              "quelle": 206.18,
+              "audio": "podcast/kano-talk-01-jugend-0e352d1e.mp3",
+              "wort": [
+                1.72,
+                2.44
+              ],
+              "ganz": [
+                0.1,
+                4.54
+              ],
+              "deutsch": "Doch wir müssen auch an die Jugendlichen denken, die kein Suryoyo verstehen.",
+              "treffer": "Jugendlichen"
+            },
+            {
+              "satz": "KT01-33",
+              "zeit": "4:10",
+              "quelle": 254.74,
+              "audio": "podcast/kano-talk-01-jugend-0e352d1e.mp3",
+              "wort": [
+                50.28,
+                51.32
+              ],
+              "ganz": [
+                46.27,
+                53.21
+              ],
+              "deutsch": "Zweitens müssen wir Jugendlichen, die kein Suryoyo können, auch etwas anbieten, das sie verstehen.",
+              "treffer": "Jugendlichen"
+            },
+            {
+              "satz": "KT01-232",
+              "zeit": "27:52",
+              "quelle": 1675.34,
+              "audio": "podcast/kano-talk-01-traum-77b08de6.mp3",
+              "wort": [
+                18.41,
+                19.13
+              ],
+              "ganz": [
+                15.71,
+                24.28
+              ],
+              "deutsch": "Vor wenigen Tagen hörte ich eine Jugendliche oder jemanden sagen: „Träume reichen uns nicht. Wir brauchen eine Vision!“",
+              "treffer": "Jugendliche"
+            }
+          ]
+        },
+        {
+          "id": "hozina",
+          "wort": "ḥozina",
+          "bedeutung": "(dass) wir sehen",
+          "eintraege": [
+            "L10-W-hozina"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-51",
+              "zeit": "6:15",
+              "quelle": 376.62,
+              "audio": "podcast/kano-talk-01-satz-51-742daae8.mp3",
+              "wort": [
+                0.52,
+                1.08
+              ],
+              "ganz": [
+                0.1,
+                3.9
+              ],
+              "deutsch": "Die Menschen nutzen das lateinische Alphabet bereits. Wir sehen es im Internet, auf Facebook und in den sozialen Medien.",
+              "treffer": "sehen"
+            },
+            {
+              "satz": "KT01-111",
+              "zeit": "13:35",
+              "quelle": 817.62,
+              "audio": "podcast/kano-talk-01-satz-111-3d311e0c.mp3",
+              "wort": [
+                2.12,
+                2.76
+              ],
+              "ganz": [
+                0.1,
+                10.55
+              ],
+              "deutsch": "zusammenzukommen, um zu sehen, wie wir standhafte Christen bleiben können in den Ländern, in denen das Christentum geboren wurde und begann.",
+              "treffer": "sehen"
+            },
+            {
+              "satz": "KT01-234",
+              "zeit": "28:05",
+              "quelle": 1688.42,
+              "audio": "podcast/kano-talk-01-traum-77b08de6.mp3",
+              "wort": [
+                31.49,
+                32.13
+              ],
+              "ganz": [
+                29.13,
+                38.49
+              ],
+              "deutsch": "Aber der Traum, den wir meinen, ist nicht nur etwas, das wir in unseren Träumen sehen, sondern der Traum, den wir erreichen wollen – und über den sprachst du.",
+              "treffer": "sehen"
+            }
+          ]
+        },
+        {
+          "id": "almanoyo",
+          "wort": "Almanoyo",
+          "bedeutung": "Deutscher · deutsch · (sg. m.) Deutsch (Sprache)",
+          "eintraege": [
+            "GL-almanoyo"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-4",
+              "zeit": "1:12",
+              "quelle": 74.98,
+              "audio": "podcast/kano-talk-01-satz-4-2558d7ad.mp3",
+              "wort": [
+                2.75,
+                3.55
+              ],
+              "ganz": [
+                0.1,
+                4.29
+              ],
+              "deutsch": "Die meisten anderen haben Suryoyo vergessen und sprechen Arabisch, Deutsch, Englisch oder andere Sprachen.",
+              "treffer": "Deutsch"
+            },
+            {
+              "satz": "KT01-7",
+              "zeit": "1:25",
+              "quelle": 89.58,
+              "audio": "podcast/kano-talk-01-satz-7-967412c7.mp3",
+              "wort": [
+                4.54,
+                5.34
+              ],
+              "ganz": [
+                0.1,
+                7.66
+              ],
+              "deutsch": "Beim Predigen wechseln sie problemlos ins Deutsche oder Englische, weil sie finden, dass die Menschen verstehen sollten, was gesagt wird.",
+              "treffer": "Deutsche"
+            },
+            {
+              "satz": "KT01-66",
+              "zeit": "8:05",
+              "quelle": 487.62,
+              "audio": "podcast/kano-talk-01-grundniveau-f80f8810.mp3",
+              "wort": [
+                16.74,
+                17.42
+              ],
+              "ganz": [
+                14.57,
+                21.48
+              ],
+              "deutsch": "Doch später gehen sie in deutsche oder niederländische Schulen, und die Sprache des Landes wird stärker.",
+              "treffer": "deutsche"
+            }
+          ]
+        },
+        {
+          "id": "sayno",
+          "wort": "šayno",
+          "bedeutung": "Frieden, Friede",
+          "eintraege": [
+            "GL-sayno"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-20",
+              "zeit": "2:49",
+              "quelle": 176.86,
+              "audio": "podcast/kano-talk-01-danke-b51769b5.mp3",
+              "wort": [
+                26.35,
+                27.03
+              ],
+              "ganz": [
+                18.76,
+                27.1
+              ],
+              "deutsch": "Vor 30 Jahren wurde man ausgelacht, wenn man „Tawdi“ oder „Shubqono“ sagte. Heute sagen die meisten […] „Tawdi“, „Shubqono“ und „B shayno“.",
+              "treffer": "shayno"
+            },
+            {
+              "satz": "KT01-21",
+              "zeit": "2:57",
+              "quelle": 179.86,
+              "audio": "podcast/kano-talk-01-danke-b51769b5.mp3",
+              "wort": [
+                29.35,
+                30.03
+              ],
+              "ganz": [
+                27.12,
+                34.92
+              ],
+              "deutsch": "Früher sagte man „Marhaba“, heute sagt man „B shayno“ und „Shlomo“. Es gibt also Fortschritte in dieser Hinsicht.",
+              "treffer": "shayno"
+            },
+            {
+              "satz": "KT01-320",
+              "zeit": "38:50",
+              "quelle": 2330.9,
+              "audio": "podcast/kano-talk-01-satz-320-bbc25091.mp3",
+              "wort": [
+                0.3,
+                0.86
+              ],
+              "ganz": [
+                0.1,
+                5.4
+              ],
+              "deutsch": "Lege diesen Frieden in ihre Herzen – den Frieden, für den du auf diese Welt gekommen bist.",
+              "treffer": "Frieden"
+            }
+          ]
+        },
+        {
+          "id": "noso",
+          "wort": "nošo",
+          "bedeutung": "Mensch",
+          "eintraege": [
+            "L07-W-noso",
+            "GL-noso"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-271",
+              "zeit": "32:30",
+              "quelle": 1956.66,
+              "audio": "podcast/kano-talk-01-satz-271-732dea0f.mp3",
+              "wort": [
+                5.78,
+                6.5
+              ],
+              "ganz": [
+                0.1,
+                10.11
+              ],
+              "deutsch": "Eure Heiligkeit, bevor... Bevor ein Mensch Christ wird, ist er ein Mensch.",
+              "treffer": "Mensch"
+            },
+            {
+              "satz": "KT01-274",
+              "zeit": "32:53",
+              "quelle": 1974.06,
+              "audio": "podcast/kano-talk-01-bleibt-077af5e7.mp3",
+              "wort": [
+                13.05,
+                13.77
+              ],
+              "ganz": [
+                12.54,
+                24.07
+              ],
+              "deutsch": "Als Mensch betrachtet: Woran sollen die Menschen in 100 Jahren oder nach Ihrer Zeit auf Erden bei Ihnen denken?",
+              "treffer": "Mensch"
+            }
+          ]
+        },
+        {
+          "id": "msakar",
+          "wort": "msakar",
+          "bedeutung": "verlieren",
+          "eintraege": [
+            "GL-msakar"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-62",
+              "zeit": "7:38",
+              "quelle": 464.54,
+              "audio": "podcast/kano-talk-01-kind-c28e9031.mp3",
+              "wort": [
+                24.11,
+                24.67
+              ],
+              "ganz": [
+                16.68,
+                27.57
+              ],
+              "deutsch": "Das hat nichts mit Lesen zu tun. Lesen lernt es erst später. So ist es in jeder Sprache. Wir verlieren unsere Sprache nicht, weil wir sie nicht schreiben können.",
+              "treffer": "verlieren"
+            },
+            {
+              "satz": "KT01-63",
+              "zeit": "7:48",
+              "quelle": 469.62,
+              "audio": "podcast/kano-talk-01-kind-c28e9031.mp3",
+              "wort": [
+                29.19,
+                29.67
+              ],
+              "ganz": [
+                27.47,
+                29.81
+              ],
+              "deutsch": "Wir verlieren sie, wenn wir aufhören, sie zu sprechen. Da stimmen wir Ihnen absolut zu.",
+              "treffer": "verlieren"
+            }
+          ]
+        },
+        {
+          "id": "sabro",
+          "wort": "sabro",
+          "bedeutung": "Hoffnung",
+          "eintraege": [
+            "GL-sabro"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-326",
+              "zeit": "39:27",
+              "quelle": 2377.62,
+              "audio": "podcast/kano-talk-01-satz-326-2100f964.mp3",
+              "wort": [
+                10.06,
+                10.86
+              ],
+              "ganz": [
+                0.1,
+                10.8
+              ],
+              "deutsch": "Unserer Welt fehlt es an Frieden und Hoffnung.",
+              "treffer": "Hoffnung"
+            },
+            {
+              "satz": "KT01-327",
+              "zeit": "39:38",
+              "quelle": 2379.18,
+              "audio": "podcast/kano-talk-01-satz-327-1a3537ff.mp3",
+              "wort": [
+                0.47,
+                1.03
+              ],
+              "ganz": [
+                0.1,
+                7.42
+              ],
+              "deutsch": "Lege diese Hoffnung in jedes unserer Herzen. Lege auch Frieden in das Herz der Verantwortlichen,",
+              "treffer": "Hoffnung"
+            }
+          ]
+        },
+        {
+          "id": "srolo",
+          "wort": "šrolo",
+          "bedeutung": "richtig, wahr · wirklich, wahrheitsgemäß · Wahrheit",
+          "eintraege": [
+            "L06-W-srolo",
+            "GL-srolo"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-311",
+              "zeit": "37:43",
+              "quelle": 2266.3,
+              "audio": "podcast/kano-talk-01-freiheit-7427aa2c.mp3",
+              "wort": [
+                24.03,
+                24.63
+              ],
+              "ganz": [
+                21.29,
+                26.52
+              ],
+              "deutsch": "Dafür ist die Freiheit nicht gedacht. Die Freiheit ist dazu da, die Wahrheit ans Licht zu bringen. Die Wahrheit hervorzubringen ist gut.",
+              "treffer": "Wahrheit"
+            },
+            {
+              "satz": "KT01-312",
+              "zeit": "37:48",
+              "quelle": 2275.06,
+              "audio": "podcast/kano-talk-01-freiheit-7427aa2c.mp3",
+              "wort": [
+                32.79,
+                33.51
+              ],
+              "ganz": [
+                26.51,
+                34.32
+              ],
+              "deutsch": "Aber man sollte nicht versuchen, einseitig zu berichten und seine eigene Wahrheit zu erfinden.",
+              "treffer": "Wahrheit"
+            }
+          ]
+        },
+        {
+          "id": "balki",
+          "wort": "balki",
+          "bedeutung": "vielleicht",
+          "eintraege": [
+            "GL-balki"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-83",
+              "zeit": "10:02",
+              "quelle": 606.86,
+              "audio": "podcast/kano-talk-01-fragen-1763e1ab.mp3",
+              "wort": [
+                7.55,
+                8.11
+              ],
+              "ganz": [
+                3.38,
+                11.84
+              ],
+              "deutsch": "Glauben Sie uns, bei der Vorbereitung auf dieses Interview hatten wir vielleicht hundert Fragen. - Wir haben sie so weit es ging gekürzt. - Wir haben sie auf zwanzig reduziert!",
+              "treffer": "vielleicht"
+            },
+            {
+              "satz": "KT01-114",
+              "zeit": "13:55",
+              "quelle": 835.54,
+              "audio": "podcast/kano-talk-01-satz-114-0086187b.mp3",
+              "wort": [
+                0.64,
+                1.28
+              ],
+              "ganz": [
+                0.1,
+                9.54
+              ],
+              "deutsch": "Vielleicht erinnert ihr euch: Vor drei Jahren hatten wir ein sehr wichtiges Treffen bei uns im Patriarchat.",
+              "treffer": "Vielleicht"
+            }
+          ]
+        },
+        {
+          "id": "maxtabzabno",
+          "wort": "maxtabzabno",
+          "bedeutung": "Geschichte",
+          "eintraege": [
+            "GL-maxtabzabno"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-200",
+              "zeit": "24:08",
+              "quelle": 1450.18,
+              "audio": "podcast/kano-talk-01-satz-200-76fb14b1.mp3",
+              "wort": [
+                2.48,
+                3.44
+              ],
+              "ganz": [
+                0.1,
+                7.86
+              ],
+              "deutsch": "Jede dieser Kirchen hat ihre eigene Geschichte und ihr eigenes Erbe. Für die Spaltung gibt es verschiedene historische Gründe.",
+              "treffer": "Geschichte"
+            },
+            {
+              "satz": "KT01-269",
+              "zeit": "32:14",
+              "quelle": 1935.26,
+              "audio": "podcast/kano-talk-01-anpacken-e541fa92.mp3",
+              "wort": [
+                36.65,
+                37.45
+              ],
+              "ganz": [
+                34.48,
+                41.82
+              ],
+              "deutsch": "und die Geschichte der Kirche kennt und den Wert der Kirche kennt und gemeinsam arbeitet.",
+              "treffer": "Geschichte"
+            }
+          ]
+        },
+        {
+          "id": "medone",
+          "wort": "medone",
+          "bedeutung": "Dinge · Sachen, Dinge",
+          "eintraege": [
+            "L07-W-medone",
+            "L10-W-medone",
+            "L11-W-medone"
+          ],
+          "stellen": [
+            {
+              "satz": "KT01-31",
+              "zeit": "3:55",
+              "quelle": 236.5,
+              "audio": "podcast/kano-talk-01-jugend-0e352d1e.mp3",
+              "wort": [
+                32.04,
+                32.92
+              ],
+              "ganz": [
+                30.85,
+                36.54
+              ],
+              "deutsch": "Ich sehe, dass am Altar etwas geschieht, aber ich verstehe nicht, was sie tun.“ Deshalb können wir über zwei Dinge sprechen:",
+              "treffer": "Dinge"
+            },
+            {
+              "satz": "KT01-258",
+              "zeit": "31:06",
+              "quelle": 1873.54,
+              "audio": "podcast/kano-talk-01-satz-258-6e315fc4.mp3",
+              "wort": [
+                7.64,
+                8.52
+              ],
+              "ganz": [
+                0.1,
+                9.28
+              ],
+              "deutsch": "Wir sollten nicht sagen: „Diese und jene Kirche macht das, und es gehen mehr Leute dorthin.“ Das ist in Ordnung, aber wir haben Dinge, von denen wir nicht ablassen können.",
+              "treffer": "Dinge"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

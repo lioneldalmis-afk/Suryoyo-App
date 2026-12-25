@@ -3,8 +3,11 @@ import { AudioHinweis } from './components/AudioHinweis';
 import { stopp } from './lib/audio';
 import { parse, useHash } from './lib/router';
 import { ErfolgeScreen } from './screens/Erfolge';
+import { HoerenScreen, HoerstueckScreen, WortspurScreen } from './screens/Hoeren';
+import { HoeruebungScreen } from './screens/Hoeruebung';
 import { InfoScreen } from './screens/Info';
 import { LektionScreen } from './screens/Lektion';
+import { MitpruefenScreen } from './screens/Mitpruefen';
 import { RollenspielScreen } from './screens/Rollenspiel';
 import { KarteikastenScreen } from './screens/Karteikasten';
 import { EinheitScreen, KartenrundeScreen, RundeScreen } from './screens/Runde';
@@ -35,6 +38,10 @@ export function App() {
       {route.name === 'karteikasten' && <KarteikastenScreen />}
       {route.name === 'kartenrunde' && <KartenrundeScreen key={hash} />}
       {route.name === 'rollenspiel' && <RollenspielScreen key={hash} nr={route.nr} />}
+      {route.name === 'hoeren' && (route.id ? <HoerstueckScreen key={route.id} id={route.id} /> : <HoerenScreen />)}
+      {route.name === 'hoeruebung' && <HoeruebungScreen key={route.id} id={route.id} />}
+      {route.name === 'wortspur' && <WortspurScreen key={route.id} id={route.id} />}
+      {route.name === 'mitpruefen' && <MitpruefenScreen />}
       {route.name === 'uebersetzer' &&
         (route.id ? <EintragScreen key={route.id} id={route.id} /> : <WoerterbuchScreen />)}
       <AudioHinweis />

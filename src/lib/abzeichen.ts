@@ -128,6 +128,14 @@ export function alleAbzeichen(lektionen: readonly Lektion[]): Regel[] {
         return paare.length > 0 && paare.every((p) => p.woerter.some((w) => (f[w.id]?.richtig ?? 0) > 0));
       },
     },
+    ...stufen([1, 5, 15] as const, (n) => ({
+      id: `podcast-${n}`,
+      art: 'hoeren' as const,
+      name: n === 1 ? 'Echt gehört' : n === 5 ? 'Offene Ohren' : 'Ganz Ohr',
+      text: n === 1 ? 'Die Übung zu einem Hörstück aus dem Podcast geschafft.' : `Die Übungen zu ${n} verschiedenen Hörstücken geschafft.`,
+      ...(n > 1 ? { marke: String(n) } : {}),
+      erreicht: ({ m }: Kontext) => Object.keys(m.hoerstuecke).length >= n,
+    })),
     {
       id: 'familientisch',
       art: 'familie',

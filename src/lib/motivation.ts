@@ -29,6 +29,8 @@ export interface Motivation {
   zaehler: Zaehler;
   /** Sätze, die zu Hause ausprobiert wurden („Hab ich gesagt!“), mit Zeitpunkt. */
   familientisch: Record<string, number>;
+  /** Hörstücke aus dem Podcast, deren Übung geschafft ist, mit Zeitpunkt. */
+  hoerstuecke: Record<string, number>;
   /** Der Satz der Woche, einmal pro Woche ausgewählt. */
   satzDerWoche: { woche: string; id: string } | null;
   /** Nachsprechen-Aufgaben in den Einheiten? */
@@ -66,6 +68,7 @@ const leer = (): Motivation => ({
   abzeichen: {},
   zaehler: { runden: 0, fehlerfrei: 0, wiederholungen: 0, rollenspiele: 0, nachgesprochen: 0 },
   familientisch: {},
+  hoerstuecke: {},
   satzDerWoche: null,
   sprechen: true,
   sprechenPauseBis: 0,
@@ -82,7 +85,7 @@ const zustand = speicher<Motivation>('surayt.motivation.v1', leer, aufbereiten);
 export const useMotivation = zustand.use;
 export const motivation = zustand.lies;
 
-export type Rundenart = 'einheit' | 'frei' | 'wiederholung' | 'rollenspiel';
+export type Rundenart = 'einheit' | 'frei' | 'wiederholung' | 'rollenspiel' | 'hoeren';
 
 export interface Rundenergebnis {
   art: Rundenart;
@@ -93,6 +96,8 @@ export interface Rundenergebnis {
   fehler: number;
   /** Wie oft nachgesprochen wurde. */
   nachgesprochen: number;
+  /** Bei einer Übung zum Podcast: das Hörstück. */
+  hoerstueck?: string;
 }
 
 /** XP einer Runde, aufgeschlüsselt – für die Anzeige am Ende. */
@@ -129,6 +134,7 @@ export function nachRunde(m: Motivation, r: Rundenergebnis, jetzt: number): Moti
       rollenspiele: z.rollenspiele + (r.art === 'rollenspiel' ? 1 : 0),
       nachgesprochen: z.nachgesprochen + r.nachgesprochen,
     },
+    hoerstuecke: r.hoerstueck ? { ...m.hoerstuecke, [r.hoerstueck]: jetzt } : m.hoerstuecke,
   };
 }
 

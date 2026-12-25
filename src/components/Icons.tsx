@@ -196,3 +196,23 @@ export const IconBuch = ({ size }: P) => (
     <path d="M12 6.5v13" />
   </Icon>
 );
+
+export const IconPause = ({ size }: P) => (
+  <Icon size={size}>
+    <rect x="6.5" y="5.5" width="4" height="13" rx="1.4" fill="currentColor" stroke="none" />
+    <rect x="13.5" y="5.5" width="4" height="13" rx="1.4" fill="currentColor" stroke="none" />
+  </Icon>
+);
+
+export const IconAuge = ({ size }: P) => (
+  <Icon size={size}>
+    <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+    <circle cx="12" cy="12" r="2.8" />
+  </Icon>
+);
+
+export const IconLaden = ({ size }: P) => (
+  <Icon size={size}>
+    <path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14" />
+  </Icon>
+);

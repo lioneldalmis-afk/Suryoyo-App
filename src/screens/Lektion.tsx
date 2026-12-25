@@ -21,6 +21,7 @@ import { Pfad } from '../components/Pfad';
 import { ProgressRing } from '../components/ProgressRing';
 import { Surayt } from '../components/Surayt';
 import { istDialog, verfuegbar } from '../data';
+import { spurZu } from '../data/podcast';
 import { entsperren, spiele, stopp, useAudioStatus } from '../lib/audio';
 import { einheitGeuebt, einheiten, einheitenZustand, lektionsstand, naechsteEinheit, type Einheit } from '../lib/einheiten';
 import { abschnitteDerSeite, grammatikStoffe, stoffGeschafft } from '../lib/grammatikeinheiten';
@@ -288,6 +289,7 @@ function Woerter({ lektion }: { lektion: Lektion }) {
       <ul className="woerter">
         {lektion.wortschatz.map((wort) => {
           const l = lage(f, wort.id);
+          const spur = spurZu(wort.id);
           return (
             <li key={wort.id} className="wort">
               <AudioButton url={wort.audio} label={wort.latein} />
@@ -303,6 +305,11 @@ function Woerter({ lektion }: { lektion: Lektion }) {
                 </span>
                 <span className="wort__de">{wort.deutsch}</span>
               </div>
+              {spur && (
+                <a className="wort__podcast" href={href({ name: 'wortspur', id: spur.id })} aria-label={`${wort.latein} im echten Gespräch anhören`}>
+                  <IconOhr size={20} />
+                </a>
+              )}
               <span className={`punkt punkt--${l}`}>
                 <span className="nur-vorlesen">{LAGE[l]}</span>
               </span>

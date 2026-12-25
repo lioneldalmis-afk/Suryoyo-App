@@ -241,3 +241,70 @@ export interface Grammatik {
   quelle: { name: string; url: string; abgerufen: string };
   seiten: GrammatikSeite[];
 }
+
+// --- Podcast (Phase 4c) ------------------------------------------------------
+
+/** Ein Untertitel des Podcasts: deutsche Übersetzung, wörtlich, mit der Stelle im Ton (Sekunden). */
+export interface Hoersatz {
+  id: string;
+  von: number;
+  bis: number;
+  deutsch: string;
+  /** Hier spricht die Moderation, sonst der Gast. */
+  moderation?: boolean;
+}
+
+/** Ein kurzer Abschnitt aus einer Folge. Surayt-Text gibt es dazu nicht – nur Ton und Übersetzung. */
+export interface Hoerstueck {
+  id: string;
+  /** 1 leicht, 2 mittel, 3 schwer. */
+  stufe: 1 | 2 | 3;
+  titel: string;
+  /** Worum es geht, in einem Satz (deutscher Oberflächentext). */
+  worum: string;
+  audio: string;
+  dauer: number;
+  saetze: Hoersatz[];
+}
+
+/** Eine Stelle, an der ein Lehrbuch-Wort im Podcast zu hören ist. */
+export interface Fundstelle {
+  /** Der Untertitel, in dem das Wort vorkommt. */
+  satz: string;
+  /** Zeit des Untertitels im Transkript, z. B. „7:48“. */
+  zeit: string;
+  /** Anfang des Wortes in der ganzen Folge (Sekunden) – so findet eine Prüfung die Stelle wieder. */
+  quelle: number;
+  audio: string;
+  /** Nur das Wort bzw. der ganze Satz: von, bis (Sekunden in `audio`). */
+  wort: [number, number];
+  ganz: [number, number];
+  deutsch: string;
+  /** Das deutsche Wort im Untertitel, um das es geht. */
+  treffer: string;
+  /** Ein Muttersprachler hat bestätigt, dass hier dieses Wort zu hören ist. */
+  geprueft?: boolean;
+}
+
+/**
+ * Ein Wort aus dem Lehrbuch und wo es im Podcast vorkommt. Die Stellen hat der Computer gefunden;
+ * solange `geprueft` fehlt, tragen sie das Schild „Nicht geprüft“ und kommen in keine Übung.
+ */
+export interface Wortspur {
+  id: string;
+  /** Wort und Bedeutung wörtlich aus dem Lehrbuch. */
+  wort: string;
+  bedeutung: string;
+  /** Kennungen der Lehrbuch-Einträge (Wortschatz, Glossar). */
+  eintraege: string[];
+  stellen: Fundstelle[];
+}
+
+export interface Podcastfolge {
+  id: string;
+  reihe: string;
+  titel: string;
+  abgerufen: string;
+  stuecke: Hoerstueck[];
+  wortspuren: Wortspur[];
+}

@@ -31,6 +31,7 @@ const leer: Motivation = {
   abzeichen: {},
   zaehler: { runden: 0, fehlerfrei: 0, wiederholungen: 0, rollenspiele: 0, nachgesprochen: 0 },
   familientisch: {},
+  hoerstuecke: {},
   satzDerWoche: null,
   sprechen: true,
   sprechenPauseBis: 0,
