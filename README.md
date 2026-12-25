@@ -13,7 +13,7 @@ Den Link oben auf dem Handy öffnen und die App auf den Homescreen legen – dan
 - **iPhone:** in **Safari** öffnen, unten auf das Teilen-Symbol (Quadrat mit Pfeil) tippen, dann **„Zum Home-Bildschirm“**.
 - **Android/Samsung:** in **Chrome** öffnen, oben rechts auf ⋮ tippen, dann **„App installieren“** oder **„Zum Startbildschirm hinzufügen“**.
 
-Neue Versionen kommen von selbst: Einfach die App schließen und neu öffnen. Die Aufnahmen kommen von der Lehrbuch-Website und brauchen Internet; alles andere geht auch offline.
+Neue Versionen kommen von selbst: Einfach die App schließen und neu öffnen. Die Aufnahmen des Lehrbuchs kommen von dessen Website und brauchen Internet; alles andere geht auch offline (die Hörstücke nach „Für unterwegs speichern“).
 
 **Was ausprobieren (etwa 10 Minuten):**
 
@@ -22,9 +22,10 @@ Neue Versionen kommen von selbst: Einfach die App schließen und neu öffnen. Di
 3. In Lektion 3 unter „Üben“ das **Rollenspiel** starten, z. B. als Afrem.
 4. Oben auf der Startseite die Flamme antippen: „Deine Erfolge“ mit Serie, Tagesziel und Abzeichen.
 5. Unten auf **Übersetzer** tippen und etwas nachschlagen – auf Deutsch („Danke“, „Wie geht es dir?“) oder auf Surayt, auch ohne Sonderzeichen („slomo“). Einen Treffer antippen: großer Lautsprecher zum Vorspielen, Schild und Herkunft, Beispielsatz. Etwas suchen, das fehlt, und „Wort anfragen“ ausprobieren. Einen einfachen Satz suchen, der nicht im Lehrbuch steht, z. B. „ich bin müde“, „unser Haus“, „in der Schule“, „du hast einen Hund“ oder „er wird essen“: Der Übersetzer setzt ihn nach Regeln aus dem Lehrbuch zusammen – mit orangem Schild und Bauplan. Bei „ich“ fragt er einmal, ob ein Junge oder ein Mädchen übersetzt.
-6. Am nächsten Tag wiederkommen: Unten unter **Karteikasten** steht, wie viele Karten dran sind. Erst überlegen, dann aufdecken und ehrlich bewerten: „Nicht gewusst“, „Knapp“ oder „Gewusst“.
+6. Unten auf **Hören** tippen: „Danke sagen – früher und heute“ erst ohne Deutsch anhören, dann Satz für Satz mit Deutsch, dann „Jetzt üben“. Danach unter „Wörter, die du kennst“ ein Wort antippen und hören, wie es im Gespräch klingt. Wer Surayt spricht: „Hilf beim Prüfen“.
+7. Am nächsten Tag wiederkommen: Unten unter **Karteikasten** steht, wie viele Karten dran sind. Erst überlegen, dann aufdecken und ehrlich bewerten: „Nicht gewusst“, „Knapp“ oder „Gewusst“.
 
-**Fragen fürs Feedback:** Sind die Einheiten zu lang oder zu kurz? Klappen Audio und Mikrofon? Ist irgendwo unklar, was man tun soll? Klingt beim Nachsprechen etwas komisch? Findet der Übersetzer, was man sucht – und welche Wörter fehlen? Versteht man die Schilder?
+**Fragen fürs Feedback:** Sind die Einheiten zu lang oder zu kurz? Klappen Audio und Mikrofon? Ist irgendwo unklar, was man tun soll? Klingt beim Nachsprechen etwas komisch? Findet der Übersetzer, was man sucht – und welche Wörter fehlen? Versteht man die Schilder? Ist das Gespräch unter „Hören“ zu schnell oder zu schwer?
 
 Der Lernstand bleibt nur auf dem jeweiligen Handy. Zum Neuanfangen: „Über die App“ → „Lernstand zurücksetzen“.
 
@@ -43,12 +44,15 @@ Prototyp mit allen 16 Lektionen aus Level A des Lehrbuchs *Šlomo Surayt*:
 - XP, Tagesziel, Tagesserie und Abzeichen – bewusst ohne „Leben“, Fehler kosten nichts
 - Satz der Woche für den Familientisch (sobald die Familientisch-Liste geprüft ist)
 - Übersetzer Deutsch ↔ Surayt mit gut 4.300 Wörtern, Formen und Sätzen aus den Lektionen, dem Glossar und der Grammatik des Lehrbuchs (samt Verbtabellen: „ich schlafe“ findet die passende Form, die Eintragsseite zeigt die Tabelle aus dem Lehrbuch), jeder Treffer mit Schild (Lehrbuch / Muttersprachler / Zusammengesetzt – nicht geprüft): findet auch ohne Sonderzeichen („slomo“ → „šlomo“), mit „sch“/„sh“, Wortteilen und Tippfehlern; großer Lautsprecher zum Vorspielen, Herkunft und Beispielsatz; geht offline. Keine KI-Übersetzung – was fehlt, lässt sich anfragen (die Anfragen werden bis zu Phase 5 auf dem Gerät gesammelt)
+- Hören: 16 kurze Ausschnitte aus einem echten Gespräch (Podcast „Kano Talk“) mit deutscher Übersetzung, auch langsamer, mit Übungen; dazu 25 Lehrbuch-Wörter an 91 Stellen im Gespräch (vom Computer gefunden, als „Nicht geprüft“ gekennzeichnet)
 - Lernstand wird auf dem Gerät gespeichert, ohne Konto
-- Läuft offline, auch der Übersetzer (bis auf das Audio, das von der Lehrbuch-Website kommt)
+- Läuft offline, auch der Übersetzer (bis auf die Aufnahmen von der Lehrbuch-Website)
 
 ## Woher die Inhalte kommen
 
-Alle Wörter, Sätze, Übersetzungen und Aufnahmen stammen aus dem Online-Lehrbuch [Šlomo Surayt](https://textbook.surayt.com/de) (Aramaic Online Project, Freie Universität Berlin). Es wird nichts frei übersetzt oder dazuerfunden, und es kommt kein klassisches Syrisch hinein.
+Alle Wörter, Sätze, Übersetzungen und Aufnahmen der Lektionen und des Übersetzers stammen aus dem Online-Lehrbuch [Šlomo Surayt](https://textbook.surayt.com/de) (Aramaic Online Project, Freie Universität Berlin). Es wird nichts frei übersetzt oder dazuerfunden, und es kommt kein klassisches Syrisch hinein.
+
+Die Hörstücke sind Ausschnitte aus dem Podcast „Kano Talk“ (Gespräch mit Patriarch Mor Aphrem II.) mit den deutschen Untertiteln des Podcasts, wörtlich.
 
 Die Erlaubnis des Lehrbuch-Teams für Texte und Audio ist noch nicht eingeholt (siehe Fahrplan, Phase 0). Bis dahin ist das hier ein Prototyp zum Ausprobieren im kleinen Kreis.
 
@@ -73,6 +77,20 @@ npm run build
 ```
 
 `npm run dev` startet die App lokal, `npm test` prüft Inhalte und Übungslogik, `npm run build` erzeugt die fertige App im Ordner `dist`.
+
+### Neue Podcast-Folge einlesen
+
+MP3 und Word-Transkript in einen Ordner legen (nicht ins Repository), in `inhalte/podcast/` einen Plan nach dem Vorbild von `kano-talk-01.json` anlegen, dann (braucht ffmpeg):
+
+```bash
+npm run podcast -- kano-talk-02 ~/Downloads/folge2
+```
+
+Lehrbuch-Wörter in der Folge sucht `scripts/podcast-wortspuren.py`; wie das geht und was es braucht, steht oben in der Datei. Antworten aus „Hilf beim Prüfen“ als Textdatei speichern und eintragen:
+
+```bash
+npm run podcast -- kano-talk-01 pruefung antworten.txt
+```
 
 ## Aufbau
 

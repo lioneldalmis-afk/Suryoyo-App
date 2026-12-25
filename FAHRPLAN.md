@@ -11,7 +11,7 @@
 **Leitlinien**
 
 1. **Erst hören, dann lesen.** Audio und Alltagssätze gehen vor Grammatik und Schrift.
-2. **Saubere Quelle.** Die Inhalte kommen nur aus *Šlomo Surayt* (textbook.surayt.com, Level A) und aus geprüften Community-Einreichungen. **Kein klassisches Syrisch** (Kṯoboyo/Gebetssprache). Claude erfindet keine Übersetzungen.
+2. **Saubere Quelle.** Die Inhalte kommen nur aus *Šlomo Surayt* (textbook.surayt.com, Level A), aus zur Verfügung gestellten Podcast-Folgen (nur Ton und wörtliche Untertitel, Phase 4c) und aus geprüften Community-Einreichungen. **Kein klassisches Syrisch** (Kṯoboyo/Gebetssprache). Claude erfindet keine Übersetzungen.
 3. **So einfach wie möglich.** Eine einzige Web-App (PWA), die auf iPhone und Android/Samsung wie eine normale App auf dem Homescreen läuft. In die App Stores kommt sie nur, wenn das später gewünscht ist.
 4. **Lateinische Umschrift zuerst**, so wie im Lehrbuch (š, ṭ, ḥ, ṯ, ḏ, c, ë …). Die syrische Schrift wird gleich mit gespeichert und kann später per Schalter eingeblendet werden.
 5. **Jede Sitzung liefert etwas zum Ausprobieren**, das man auf dem Handy testen kann.
@@ -234,6 +234,16 @@
 
 **Aufwand:** etwa 5–7 Sitzungen. Schritt 1–3 lohnen sich auch dann, wenn der Baukasten später kleiner ausfällt als erhofft.
 
+### Phase 4c – Hören: echte Gespräche aus dem Podcast (begonnen am 25.12.2026)
+- [x] Folge 1 („Kano Talk“, Gespräch mit Patriarch Mor Aphrem II., 40 Minuten) auswerten: 16 Hörstücke von 30 bis 55 Sekunden (zusammen gut 10 Minuten, 88 Sätze) mit wörtlicher deutscher Übersetzung
+- [x] Neuer Bereich **„Hören“** in der Leiste: Hörstück anhören (auch 0,6× und 0,8×), Satz für Satz, Deutsch erst auf Tippen, danach eine Übungsrunde (Satz verstehen, Stelle finden, Reihenfolge) mit XP und Abzeichen; für unterwegs speicherbar
+- [x] **Lehrbuch-Wörter im echten Gespräch:** 25 Wörter an 91 Stellen, vom Computer am Klang gefunden, mit Schild „Nicht geprüft“; verlinkt aus dem Übersetzer und den Wortlisten der Lektionen
+- [x] **„Hilf beim Prüfen“:** Muttersprachler hören Stelle für Stelle und antworten mit Ja oder Nein; das Ergebnis lässt sich teilen und mit einem Befehl eintragen
+- [ ] Die 91 Stellen von einem Muttersprachler prüfen lassen (in der App: Hören → „Hilf beim Prüfen“)
+- [ ] Die nächsten Folgen einlesen, sobald MP3 und Word-Transkript da sind (`npm run podcast`, siehe README)
+- [ ] Einen Muttersprachler die besten Sätze in Umschrift aufschreiben lassen – dann können sie in Übungen, Karteikasten und Übersetzer
+- [ ] Klären: Ist das Gebet am Ende der Folge gesprochenes Surayt? Dann könnte es ein eigenes Hörstück werden
+
 ### Phase 5 – Community-Einreichungen + wöchentliches Update (2 Sitzungen + Einrichtung)
 - [ ] Supabase-Projekt anlegen (kostenlos) und den Supabase-Connector in Claude verbinden
 - [ ] Formular in der App: Satz oder Wort in Umschrift, deutsche Bedeutung, Situation (z. B. „beim Essen"), Herkunftsort/Dialekt (z. B. Midyat, Midin, Iwardo …), Name optional
@@ -258,6 +268,7 @@
 ---
 
 ## 5. Rechtliches (Kurzfassung, keine Rechtsberatung)
+- Podcast: schriftlich bestätigen lassen, dass Ausschnitte (Ton und Untertitel) in der App und im öffentlichen GitHub-Repository stehen dürfen; Quellenangabe steht unter „Hören“ und „Über die App“
 - Erlaubnis für Lehrbuch-Inhalte und Audio einholen (Phase 0); Quellenangabe in der App („Inhalte: Šlomo Surayt, FU Berlin / Aramaic Online Project")
 - Vor dem öffentlichen Start: Impressum und Datenschutzerklärung
 - Datensparsam: Einreichungen ohne Login; Name und Audioaufnahmen nur freiwillig und mit Einwilligung (viele Nutzer sind minderjährig)
@@ -270,6 +281,9 @@
 - **Grober Aufwand:** etwa 10–15 Arbeitssitzungen bis zur vollständigen Version mit Level A, Übersetzer und Einreichungen.
 
 ## 7. Offene Entscheidungen
+- [ ] **Podcast: Name der Sprache.** Im Gespräch heißt sie „Turoyo“ oder „Suryoyo“, in der App „Surayt“. *Stand jetzt: Die Untertitel bleiben wörtlich, unter „Hören“ steht ein erklärender Satz.* Einverstanden?
+- [ ] **Podcast: Welche Themen?** *Stand jetzt fehlen die Abschnitte über Namen, Kirchennamen und Politik (Kapitel 5–8), der Streit um Umschrift und Schriftsprache (Anfang von Kapitel 3) und das Gebet.* Die Auswahl steht in `inhalte/podcast/kano-talk-01.json` und lässt sich dort ändern.
+- [ ] **Syrische Schrift früher einblenden?** Im Podcast (4:47) spricht sich der Patriarch dagegen aus, Turoyo mit lateinischen Buchstaben zu schreiben. Die App benutzt die Umschrift des Lehrbuchs. *Vorschlag: den Schalter für die syrische Schrift (Phase 6) vorziehen.*
 - [x] GitHub-Repository: `lioneldalmis-afk/Suryoyo-App`
 - [ ] Wer prüft die Einreichungen sprachlich? *Dieselbe Person könnte auch die Familientisch-Liste (`inhalte/familientisch-vorschlag.md`) abhaken und die zusammengesetzten Sätze des Übersetzers bestätigen (Phase 4b).*
 - [ ] App-Name. *Die App läuft vorerst unter dem Arbeitstitel „Mamlo" (änderbar in `src/config.ts`, `index.html`, `vite.config.ts`).*
@@ -282,6 +296,18 @@
 - [x] **Übersetzer: Reicht eine Bestätigung?** *Ja (21.11.2026).* Vorschlag: eine Bestätigung durch einen eingetragenen Prüfer reicht; abweichende Fassungen aus anderen Orten werden mit Ort zusätzlich gespeichert.
 
 ## 8. Getroffene Entscheidungen
+
+**25.12.2026 – Phase 4c (Hören): Podcast, Folge 1**
+- **Auftrag:** aus Ton, Video und deutschem Transkript der ersten Podcast-Folge das Beste für die App herausholen. Weitere Folgen kommen; deshalb ist alles wiederholbar gebaut.
+- **Was die App bisher nicht hatte:** Menschen, die frei und in normalem Tempo sprechen. Das Lehrbuch bietet vorgelesene Sätze.
+- **Kein Surayt-Text zum Podcast:** Es gibt nur Ton und deutsche Untertitel. Claude schreibt keine Umschrift dazu. Geübt wird deshalb nur mit Ton und wörtlicher Übersetzung; alle falschen Antworten sind andere Sätze desselben Hörstücks.
+- **Auswahl:** 16 abgeschlossene Abschnitte, die Jugendliche verstehen und die für sich stehen. Nicht dabei: Vorspann, Namen und Kirchennamen, Politik (Regel „keine Bezeichnungen für die Volksgruppe“), der Streit um Schrift und Schriftsprache, das Gebet. Eine Stelle ist mit „[…]“ gekürzt (2:49, eine Volksbezeichnung). Die Rollen „Gast“ und „Moderation“ sind nach dem Inhalt zugeordnet, nicht nach der Stimme.
+- **Satzgrenzen:** Das Transkript hat nur ganze Sekunden; `scripts/podcast.mjs` schiebt jede Grenze in die nächste Sprechpause.
+- **Lehrbuch-Wörter im Gespräch:** `scripts/podcast-wortspuren.py` sucht 60 Lehrbuch-Wörter nur in Sätzen, deren Übersetzung die Bedeutung enthält, und verlangt zwei Hinweise: Es klingt wie die Umschrift des Lehrbuchs, und die Stelle kehrt in den anderen Sätzen wieder. In der Gegenprobe mit falscher Bedeutung kamen 1,9 % der Sätze durch. Übernommen sind nur Stellen, die ein zweiter Durchlauf wieder fand; rechnerisch sind etwa 4 der 91 falsch.
+- **Zwei Beobachtungen:** „cito“ (Lehrbuch) klingt in den Sätzen mit „Kirche“ deutlich an, eine klassisch klingende Vergleichsform nicht besser als Zufall – gesprochen wird also die Umgangssprache. Im Satz „heute sagt man ‚B shayno‘ und ‚Shlomo‘“ liegen šayno und šlomo in der richtigen Reihenfolge.
+- **Schild:** Gefundene Stellen tragen „Nicht geprüft“ (orange), bis ein Muttersprachler zustimmt, und kommen in keine Übung, keinen Karteikasten und keinen Satz der Woche (Test in `hoeren.test.ts`).
+- **Ton in der App:** Die Ausschnitte liegen als MP3 in `public/podcast` (7,2 MB). Sie werden nicht vorab geladen; was gehört wurde oder über „Für unterwegs speichern“ geladen ist, läuft offline. Das vollständige Transkript und die ganze Folge liegen nicht im Repository.
+- **Speicher:** `surayt.hoeren.v1` (angehört, Tempo, Antworten beim Prüfen); geübte Hörstücke stehen in `surayt.motivation.v1` (`hoerstuecke`). Alte Stände funktionieren weiter.
 
 **25.12.2026 – Phase 4b (Übersetzer), Schritt 7d: Alltagssätze, die fehlten**
 - **Auftrag:** „Wo ist das Kreuz?“ ergab keine Übersetzung, obwohl Wortschatz und Grammatik dafür da sind; die App soll besser werden. Statt einzelne Fälle zu flicken, lief ein Test mit 139 typischen Alltagssätzen durch den Übersetzer (liegt nicht im Projekt; die wichtigsten 38 stehen jetzt als Test in `regeln.test.ts`, „Alltagssätze, die gebaut werden müssen“).

@@ -1,5 +1,5 @@
 {
- "hinweis": "Vom Computer gefundene Stellen (scripts/podcast-wortspuren.py): Hier klingt der Podcast wie das Lehrbuch-Wort, und die Übersetzung passt. Nicht von einem Menschen geprüft. Ein Muttersprachler kann an jeder Stelle „geprueft“: true (stimmt) oder false (stimmt nicht, fällt aus der App) ergänzen; „von“ und „bis“ sind Sekunden in der Folge, „untertitel“ ist die Zeit im Transkript.",
+ "hinweis": "Vom Computer gefundene Stellen (scripts/podcast-wortspuren.py): Hier klingt der Podcast wie das Lehrbuch-Wort, und die Übersetzung passt. Nicht von einem Menschen geprüft. Ein Muttersprachler kann an jeder Stelle „geprueft“: true (stimmt) oder false (stimmt nicht, fällt aus der App) ergänzen – am einfachsten in der App unter „Hilf beim Prüfen“. „von“ und „bis“ sind Sekunden in der Folge, „untertitel“ ist die Zeit im Transkript.",
  "spuren": [
   {"id": "cito", "wort": "cito", "bedeutung": "Kirche", "eintraege": ["L16-W-cito", "GL-cito"], "stellen": [
    {"untertitel": "1:00", "von": 62.06, "bis": 62.66, "sicherheit": 0.45, "aussprache": 3.4, "im_deutschen": "Kirche"},
@@ -7,7 +7,6 @@
    {"untertitel": "3:43", "von": 231.5, "bis": 232.22, "sicherheit": 1.54, "aussprache": 4.8, "im_deutschen": "Kirche"},
    {"untertitel": "29:28", "von": 1771.3, "bis": 1772.02, "sicherheit": 1.18, "aussprache": 3.8, "im_deutschen": "Kirche"},
    {"untertitel": "31:23", "von": 1885.18, "bis": 1885.9, "sicherheit": 0.58, "aussprache": 4.6, "im_deutschen": "Kirche"},
-   {"untertitel": "32:14", "von": 1935.9, "bis": 1936.62, "sicherheit": 0.5, "aussprache": 4, "im_deutschen": "Kirche"},
    {"untertitel": "34:14", "von": 2053.98, "bis": 2054.7, "sicherheit": 1.2, "aussprache": 4.4, "im_deutschen": "Kirche"},
    {"untertitel": "34:18", "von": 2064.02, "bis": 2064.74, "sicherheit": 0.89, "aussprache": 4.8, "im_deutschen": "Kirche"}
   ]},
@@ -96,8 +95,6 @@
    {"untertitel": "37:15", "von": 2241.22, "bis": 2241.86, "sicherheit": 3.36, "aussprache": 5.3, "im_deutschen": "Bischöfe"}
   ]},
   {"id": "hiruto", "wort": "ḥiruṯo", "bedeutung": "Freiheit", "eintraege": ["GL-hiruto"], "stellen": [
-   {"untertitel": "37:22", "von": 2250.1, "bis": 2251.22, "sicherheit": 3.07, "aussprache": 6, "im_deutschen": "Freiheit"},
-   {"untertitel": "37:43", "von": 2263.98, "bis": 2264.9, "sicherheit": 0.92, "aussprache": 3.1, "im_deutschen": "Freiheit"},
    {"untertitel": "38:02", "von": 2286.18, "bis": 2287.1, "sicherheit": 6.23, "aussprache": 3.7, "im_deutschen": "Freiheit"}
   ]},
   {"id": "susoto", "wort": "šušoṭo", "bedeutung": "Fortschritt, Entwicklung", "eintraege": ["GL-susoto"], "stellen": [
@@ -124,10 +121,6 @@
    {"untertitel": "2:49", "von": 176.86, "bis": 177.54, "sicherheit": 2.91, "aussprache": 6.1, "im_deutschen": "shayno"},
    {"untertitel": "2:57", "von": 179.86, "bis": 180.54, "sicherheit": 4.22, "aussprache": 7.1, "im_deutschen": "shayno"},
    {"untertitel": "38:50", "von": 2330.9, "bis": 2331.46, "sicherheit": 1.8, "aussprache": 5.3, "im_deutschen": "Frieden"}
-  ]},
-  {"id": "noso", "wort": "nošo", "bedeutung": "Mensch", "eintraege": ["L07-W-noso", "GL-noso"], "stellen": [
-   {"untertitel": "32:30", "von": 1956.66, "bis": 1957.38, "sicherheit": 0.32, "aussprache": 5.4, "im_deutschen": "Mensch"},
-   {"untertitel": "32:53", "von": 1974.06, "bis": 1974.78, "sicherheit": 0.7, "aussprache": 5.8, "im_deutschen": "Mensch"}
   ]},
   {"id": "msakar", "wort": "msakar", "bedeutung": "verlieren", "eintraege": ["GL-msakar"], "stellen": [
    {"untertitel": "7:38", "von": 464.54, "bis": 465.1, "sicherheit": 2.83, "aussprache": 5, "im_deutschen": "verlieren"},

@@ -787,22 +787,6 @@
               "treffer": "Kirche"
             },
             {
-              "satz": "KT01-269",
-              "zeit": "32:14",
-              "quelle": 1935.9,
-              "audio": "podcast/kano-talk-01-anpacken-e541fa92.mp3",
-              "wort": [
-                37.29,
-                38.01
-              ],
-              "ganz": [
-                34.48,
-                41.82
-              ],
-              "deutsch": "und die Geschichte der Kirche kennt und den Wert der Kirche kennt und gemeinsam arbeitet.",
-              "treffer": "Kirche"
-            },
-            {
               "satz": "KT01-284",
               "zeit": "34:14",
               "quelle": 2053.98,
@@ -1891,38 +1875,6 @@
           ],
           "stellen": [
             {
-              "satz": "KT01-309",
-              "zeit": "37:22",
-              "quelle": 2250.1,
-              "audio": "podcast/kano-talk-01-freiheit-7427aa2c.mp3",
-              "wort": [
-                7.83,
-                8.95
-              ],
-              "ganz": [
-                0.1,
-                9.61
-              ],
-              "deutsch": "Wir schätzen die Freiheit, die wir haben, sehr, und jeder Mensch ist frei – aber die Freiheit ist nicht",
-              "treffer": "Freiheit"
-            },
-            {
-              "satz": "KT01-311",
-              "zeit": "37:43",
-              "quelle": 2263.98,
-              "audio": "podcast/kano-talk-01-freiheit-7427aa2c.mp3",
-              "wort": [
-                21.71,
-                22.63
-              ],
-              "ganz": [
-                21.29,
-                26.52
-              ],
-              "deutsch": "Dafür ist die Freiheit nicht gedacht. Die Freiheit ist dazu da, die Wahrheit ans Licht zu bringen. Die Wahrheit hervorzubringen ist gut.",
-              "treffer": "Freiheit"
-            },
-            {
               "satz": "KT01-314",
               "zeit": "38:02",
               "quelle": 2286.18,
@@ -2227,49 +2179,6 @@
               ],
               "deutsch": "Lege diesen Frieden in ihre Herzen – den Frieden, für den du auf diese Welt gekommen bist.",
               "treffer": "Frieden"
-            }
-          ]
-        },
-        {
-          "id": "noso",
-          "wort": "nošo",
-          "bedeutung": "Mensch",
-          "eintraege": [
-            "L07-W-noso",
-            "GL-noso"
-          ],
-          "stellen": [
-            {
-              "satz": "KT01-271",
-              "zeit": "32:30",
-              "quelle": 1956.66,
-              "audio": "podcast/kano-talk-01-satz-271-732dea0f.mp3",
-              "wort": [
-                5.78,
-                6.5
-              ],
-              "ganz": [
-                0.1,
-                10.11
-              ],
-              "deutsch": "Eure Heiligkeit, bevor... Bevor ein Mensch Christ wird, ist er ein Mensch.",
-              "treffer": "Mensch"
-            },
-            {
-              "satz": "KT01-274",
-              "zeit": "32:53",
-              "quelle": 1974.06,
-              "audio": "podcast/kano-talk-01-bleibt-077af5e7.mp3",
-              "wort": [
-                13.05,
-                13.77
-              ],
-              "ganz": [
-                12.54,
-                24.07
-              ],
-              "deutsch": "Als Mensch betrachtet: Woran sollen die Menschen in 100 Jahren oder nach Ihrer Zeit auf Erden bei Ihnen denken?",
-              "treffer": "Mensch"
             }
           ]
         },
