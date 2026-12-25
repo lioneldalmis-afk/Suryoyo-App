@@ -41,7 +41,7 @@ export function InfoScreen() {
         </p>
         {folgen.map((folge) => (
           <p key={folge.id}>
-            Die Hörstücke unter „Hören“ sind Ausschnitte aus dem Podcast „{folge.reihe}“ ({folge.titel.replace(/\.$/, '')}), mit den deutschen
+            Die Hörstücke unter „Hören“ sind Ausschnitte aus dem Podcast „{folge.reihe}“ ({folge.titel}), mit den deutschen
             Untertiteln des Podcasts. Lehrbuch-Wörter darin hat ein Computerprogramm am Klang gefunden; diese Stellen sind
             noch nicht von Muttersprachlern geprüft und deshalb gekennzeichnet.
           </p>
