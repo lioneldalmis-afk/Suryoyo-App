@@ -88,16 +88,15 @@ describe('Regeln: aus dem Lehrbuch', () => {
 
 describe('Regeln: Gegenprobe', () => {
   it('schaltet nur Regeln ein, die einen Beleg genau treffen und nie danebenliegen', () => {
-    // Stand 23.11.2026 (Schritt 7c): 25 von 29 Regeln. „Das ist …“ (Demonstrativ), der Vorschlag
-    // („Wollen wir …?“ mit Subjunktiv), ṭro und „weil“ haben keinen Beleg, den der Baukasten bauen kann.
-    expect(an.size).toBeGreaterThanOrEqual(25);
+    // Stand 25.12.2026: 26 von 29 Regeln. Der Vorschlag („Wollen wir …?“ mit Subjunktiv), ṭro und
+    // „weil“ haben keinen Beleg, den der Baukasten bauen kann. „Das ist …“ ist seit 25.12. an.
+    expect(an.size).toBeGreaterThanOrEqual(26);
     for (const id of an) {
       const s = probe.regeln.get(id)!;
       expect(s.belegeGetroffen, id).toBeGreaterThanOrEqual(1);
       expect(s.daneben, id).toBe(0);
     }
-    expect(an.has('demonstrativ')).toBe(false);
-    for (const id of ['modal', 'verneinung', 'frage', 'janein', 'adverb', 'verbalsatz', 'und', 'muster', 'possessiv2', 'praeposition2', 'praepsuffix', 'praeteritum', 'muster2', 'objektsuffix', 'subjunktiv'] as RegelId[]) expect(an.has(id), id).toBe(true);
+    for (const id of ['demonstrativ', 'modal', 'verneinung', 'frage', 'janein', 'adverb', 'verbalsatz', 'und', 'muster', 'possessiv2', 'praeposition2', 'praepsuffix', 'praeteritum', 'muster2', 'objektsuffix', 'subjunktiv'] as RegelId[]) expect(an.has(id), id).toBe(true);
   });
 
   it('liegt bei keinem vergleichbaren Lehrbuch-Satz daneben', () => {
@@ -206,16 +205,18 @@ describe('Regeln: Wortgruppen', () => {
     expect(saetze('zum Schluss')).toEqual([]);
   });
 
-  it('„Das ist …“ bleibt aus, solange kein Beispiel des Lehrbuchs gebaut werden kann', () => {
-    expect(saetze('das ist ein Haus')).toEqual([]);
-    const mit = saetze('das ist ein Haus', { regeln: new Set<RegelId>([...an, 'demonstrativ']) });
-    expect(genau(mit[0]?.latein ?? '').split(' ')[0]).toBe(form('1.5.3', 'dieser', 'Für die Nähe'));
+  it('„Das ist …“: Demonstrativ, Substantiv, Kopula – auch mit einer Wendung aus den Daten (Grammatik 5b)', () => {
+    // Beleg „haṯe i aṯtayḏi yo – diese ist meine Frau“: „i aṯtayḏi – meine Frau“ steht im Wortschatz von Lektion 3
+    const frau = klein(wb.funde.find((f) => f.herkunft === 'wortschatz' && f.deutsch === 'meine Frau')!.latein);
+    expect(lateins(saetze('Das ist meine Frau.'))).toContain(`${form('1.5.3', 'diese (Sg.)', 'Für die Nähe')} ${frau} ${hilfs('sein', 'Gegenwart, Sg., 3.')}`);
+    expect(genau(saetze('das ist ein Haus')[0]?.latein ?? '').split(' ')[0]).toBe(form('1.5.3', 'dieser', 'Für die Nähe'));
+    expect(saetze('Das ist mein Bruder.').length).toBeGreaterThan(0);
+    expect(probe.proben.find((p) => p.fund.deutsch === 'diese ist meine Frau')?.getroffen).toBe(true);
   });
 
   it('lieber nichts als Unsinn', () => {
-    // Zahl unklar, „es“, kein Satz, „wollen“ ohne Verb und ohne Ding, Stellung des Subjekts in der Frage unklar
-    // („I hawa aydarbo yo?“, aber „Ayna yo aḥunax?“), abgetrennte Vorsilbe eines unbekannten Verbs, „sie“ als Objekt
-    for (const a of ['die Lehrer', 'niederländische Schüler', 'es ist kalt', 'Ich bin', 'der', 'ich will nach Hause', 'Wie ist das Wetter?', 'Wann kommt der Lehrer?', 'sie singt uns die Lieder vor', 'ich sehe sie']) {
+    // Zahl unklar, „es“, kein Satz, „wollen“ ohne Verb und ohne Ding, abgetrennte Vorsilbe eines unbekannten Verbs, „sie“ als Objekt
+    for (const a of ['die Lehrer', 'niederländische Schüler', 'es ist kalt', 'Ich bin', 'der', 'ich will nach Hause', 'sie singt uns die Lieder vor', 'ich sehe sie']) {
       expect(saetze(a).map((r) => r.latein), a).toEqual([]);
     }
   });
@@ -340,6 +341,20 @@ describe('Regeln: weniger Lücken (Phase 4b, Schritt 7c)', () => {
     for (const d of ['mir geht es nicht gut', 'wie geht es dir?', 'wie geht es euch?']) expect(finde(d)?.getroffen, d).toBe(true);
   });
 
+  it('„Wo ist das Kreuz?“: Fragewort, Kopula, Subjekt – die Kopula folgt direkt auf das Fragewort (Grammatik 24a)', () => {
+    const wo = wortschatz('wo');
+    const kreuz = wortschatz('Kreuz');
+    const yo = hilfs('sein', 'Gegenwart, Sg., 3.');
+    expect(lateins(saetze('Wo ist das Kreuz?'))).toEqual([`${wo} ${yo} ${artikel('Sg., m.')} ${kreuz}`]);
+    expect(lateins(saetze('Wo war das Kreuz?'))).toEqual([`${wo} ${hilfs('sein', 'Vergangenheit, Sg., 3.')} ${artikel('Sg., m.')} ${kreuz}`]);
+    expect(lateins(saetze('Wo ist meine Mutter?')).length).toBeGreaterThan(0);
+    expect(lateins(saetze('Wo sind die Kinder?')).length).toBeGreaterThan(0);
+    // Namen: „Man yo u Yacqub? – Wer ist Jakob?“; ein Name, der nicht im Lehrbuch steht, wird übernommen
+    expect(saetze('Wo ist Adam?')[0].hinweise?.join(' ')).toMatch(/als Name übernommen/);
+    // In der Gegenprobe getroffen – auch „I hawa aydarbo yo? – Wie ist das Wetter?“ mit dem Subjekt vorn
+    for (const d of ['Wie ist das Wetter?', 'Wann ist das Spiel?']) expect(finde(d)?.getroffen, d).toBe(true);
+  });
+
   it('„zur Schule“ wie „in die Schule“ (l + Artikel, wie „këzzën li madrašto – gehen zur Schule“)', () => {
     const zur = lateins(saetze('Ich gehe zur Schule'));
     expect(zur.length).toBeGreaterThan(0);
@@ -436,5 +451,96 @@ describe('Regeln: nur im Übersetzer', () => {
       .map(([datei]) => datei)
       .sort();
     expect(nutzer).toEqual(['../components/Zusammengesetzt.tsx', '../screens/Woerterbuch.tsx']);
+  });
+});
+
+describe('Regeln: Alltagssätze (25.12.2026)', () => {
+  const rollen = (r: Regelsatz) => r.stuecke.map((s) => s.rolle);
+  const finde = (deutsch: string) => probe.proben.find((p) => p.fund.deutsch === deutsch);
+  const ohneAusruf = (t: string) => t.replace(/!$/, '');
+  const nichtWort = klein(wb.funde.find((f) => f.herkunft === 'wortschatz' && f.deutsch === 'nein, nicht')!.latein);
+  const fragewort = (deutsch: string) => form('2.8.3', deutsch);
+
+  it('Befehle: Imperativ aus den Tabellen, verneint mit lo + Grundform der 2. Person (Grammatik 16d)', () => {
+    expect(lateins(saetze('Schlaf!'))).toEqual([verb('schlafen', 'Imperativ, Sg.')]);
+    expect(lateins(saetze('Schlaft!'))).toEqual([verb('schlafen', 'Imperativ, Pl.')]);
+    expect(lateins(saetze('Schlaf nicht!'))).toEqual([`${nichtWort} ${verb('schlafen', 'Präsens, Sg., 2. m.')}`]);
+    // „kommen“: zu einem Jungen und zu einem Mädchen verschieden (Formentabelle E)
+    const komm = saetze('Komm!');
+    expect(lateins(komm).sort()).toEqual([ohneAusruf(form('4.5', 'kommen', 'Imperativ, m.')), ohneAusruf(form('4.5', 'kommen', 'Imperativ, f.'))].sort());
+    expect(komm.map((r) => r.variante).sort()).toEqual(['zu einem Jungen', 'zu einem Mädchen']);
+    expect(komm[0].latein).toMatch(/!$/);
+    expect(saetze('Komm her!')[0].hinweise?.join(' ')).toMatch(/„her“ weggelassen/);
+    // Ein einzelnes Wort nur mit Ausrufezeichen, Begleiter nie („meine Frau“ ist nicht „meinen!“)
+    expect(saetze('Spiel')).toEqual([]);
+    expect(saetze('meine Frau').some((r) => r.regeln.some((x) => x.regel === 'imperativ'))).toBe(false);
+    // In der Gegenprobe genau getroffen
+    for (const d of ['schlaf!', 'schlaf nicht!', 'kommt!', 'vergiss nicht!']) expect(finde(d)?.getroffen, d).toBe(true);
+  });
+
+  it('„Ich heiße …“ wie „mein Name ist …“, „Wie heißt du?“ wie „Was ist dein Name?“ (Lektion 3 und 4)', () => {
+    const meinName = wortschatz('mein Name');
+    const yo = hilfs('sein', 'Gegenwart, Sg., 3.');
+    const r = saetze('Ich heiße Maria.');
+    expect(lateins(r)).toEqual([`${meinName} maria ${yo}`]);
+    expect(r[0].hinweise?.join(' ')).toMatch(/so übersetzt es das Lehrbuch/);
+    expect(lateins(saetze('Mein Name ist Maria.'))).toEqual(lateins(r));
+    const wie = saetze('Wie heißt du?');
+    expect(wie.length).toBe(2);
+    for (const x of wie) expect(genau(x.latein).split(' ').slice(0, 2).join(' ')).toBe(`${fragewort('was?')} ${yo}`);
+  });
+
+  it('Alter, Hunger und Durst so, wie das Lehrbuch sie ausdrückt', () => {
+    expect(lateins(saetze('Ich bin fünfzehn Jahre alt.', { ich: 'm' }))).toEqual([`${form('Die Zahlen', '15')} ${wortschatz('Jahre')} ${hilfs('sein', 'Gegenwart, Sg., 1.')}`]);
+    const hungrig = wb.funde.find((f) => f.herkunft === 'glossar' && f.deutsch === 'ich (m.) bin hungrig')!;
+    expect(lateins(saetze('Ich habe Hunger.', { ich: 'm' }))).toEqual([genau(hungrig.latein)]);
+    expect(saetze('Hast du Durst?').length).toBeGreaterThan(0);
+  });
+
+  it('Fragewort + Verb + Subjekt: das Verb vor dem Subjekt (Beispiele in Grammatik 24a)', () => {
+    const r = saetze('Wann kommt der Lehrer?');
+    expect(r.length).toBeGreaterThan(0);
+    expect(rollen(r[0])).toEqual(['Fragewort', 'Verb im Präsens', 'Artikel', 'Substantiv']);
+    expect(genau(r[0].latein).split(' ')[0]).toBe(fragewort('wann?'));
+    expect(lateins(saetze('Wann wird der Lehrer kommen?'))[0].split(' ')[1]).toBe(kleinwort('Futurmarker'));
+    // verneint: dafür fehlen Beispiele
+    expect(saetze('Wann kommt der Lehrer nicht?')).toEqual([]);
+    for (const d of ['Wo studiert Maryam?', 'Was studiert Maryam?']) expect(finde(d)?.getroffen, d).toBe(true);
+  });
+
+  it('„Wie viele …?“ mit kmo, „Wie viel …?“ mit mëqqa (Anmerkung in Grammatik 24a), „Wer kommt?“', () => {
+    const kmo = saetze('Wie viele Kinder hast du?');
+    expect(kmo.length).toBe(2);
+    const viel = saetze('Wie viel Zeit hast du?');
+    expect(genau(kmo[0].latein).split(' ')[0]).not.toBe(genau(viel[0].latein).split(' ')[0]);
+    expect(finde('wie viele Schüler habt ihr in der Klasse?')?.getroffen).toBe(true);
+    expect(genau(saetze('Wer kommt?')[0].latein).split(' ')[0]).toBe(fragewort('wer?'));
+  });
+
+  it('„Das ist …“, „Oma“, Einzahl nach „ein“ und keine kleingeschriebenen Namen', () => {
+    expect(saetze('Wo ist Oma?')[0].hinweise?.join(' ')).toMatch(/„Oma“ wie „die Oma“/);
+    // „wir sind eine Familie“: eine Familie, nicht Familien
+    for (const r of saetze('Wir sind eine Familie.')) expect(r.stuecke.find((s) => s.rolle === 'Substantiv')?.merkmal ?? '').not.toMatch(/Mehrzahl/);
+    // „zwanzig“, „weh“: kleingeschrieben, also kein Name
+    for (const a of ['Ich habe zwanzig Bücher.', 'Mein Bauch tut weh.']) {
+      for (const r of saetze(a)) expect(r.stuecke.some((s) => s.rolle === 'Name'), a).toBe(false);
+    }
+  });
+});
+
+describe('Regeln: Alltagssätze, die gebaut werden müssen', () => {
+  // Sätze, die Jugendliche am Familientisch brauchen (Stand 25.12.2026). Wie sie gebaut werden, prüfen die Tests oben;
+  // hier nur: Es kommt etwas heraus – damit nichts davon unbemerkt wieder wegfällt.
+  const ALLTAG = [
+    'Wo ist das Kreuz?', 'Wo ist die Kirche?', 'Wo ist Oma?', 'Wo wohnst du?', 'Wie heißt du?', 'Ich heiße Maria.',
+    'Ich bin fünfzehn Jahre alt.', 'Mir geht es gut.', 'Ich habe Hunger.', 'Ich bin müde.', 'Das Essen ist lecker.',
+    'Ich möchte Wasser.', 'Das ist mein Bruder.', 'Ich habe zwei Brüder.', 'Ich komme aus Deutschland.', 'Ich lerne Surayt.',
+    'Sprichst du Surayt?', 'Ich verstehe dich nicht.', 'Ich gehe in die Kirche.', 'Wann kommst du?', 'Wann kommt Opa?',
+    'Was macht dein Vater?', 'Komm her!', 'Iss!', 'Setz dich!', 'Schlaf nicht!', 'Kannst du mir helfen?', 'Ich muss gehen.',
+    'Ich habe gegessen.', 'Gestern war ich in der Schule.', 'Ich werde kommen.', 'Wie viele Kinder hast du?', 'Wer kommt heute?',
+    'Wo ist die Toilette?', 'Möchtest du Kaffee?', 'Hast du Zeit?', 'Ich lese ein Buch.', 'Wir sind eine Familie.',
+  ];
+  it('jeder dieser Sätze wird gebaut', () => {
+    for (const a of ALLTAG) expect(saetze(a, { ich: 'm' }).length, a).toBeGreaterThan(0);
   });
 });

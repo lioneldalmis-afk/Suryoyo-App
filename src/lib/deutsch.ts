@@ -691,6 +691,9 @@ export const SYNONYME: Record<string, string[]> = {
   fahren: ['gehen'],
   wohnen: ['leben'],
   heimkommen: ['kommen'],
+  // „Setz dich!“ – sich setzen wie sitzen
+  setzen: ['sitzen'],
+  hinsetzen: ['sitzen'],
   // Trennbare Verben, die das Lehrbuch nicht eigens nennt: wie das Grundverb
   mitkommen: ['kommen'],
   mitgehen: ['gehen'],
@@ -1016,7 +1019,7 @@ export function zerlegeSatz(text: string): DeSatz {
   const mitWendungen = (t: DeToken[]) => (WENDUNGEN.some(([von]) => ` ${t.map((x) => x.w).join(' ')} `.includes(` ${von} `)) ? wendungen(t) : t);
   return {
     frage,
-    teile: teile.map((x) => ({ ...x, tokens: ohneReflexiv(mitWendungen(x.tokens), ersetzt) })),
+    teile: teile.map((x) => ({ ...x, tokens: familieMitArtikel(ohneReflexiv(mitWendungen(x.tokens), ersetzt), ersetzt) })),
     alle: ohneReflexiv(mitWendungen(alle), []),
     ausgelassen,
     ersetzt: [...new Set(ersetzt)],
@@ -1051,4 +1054,165 @@ export function grundformen(wort: string): string[] {
   for (const x of adjektivKandidaten(w)) aus.add(x);
   aus.delete(w);
   return [...aus];
+}
+
+/** „Oma“, „Papa“ … stehen im Deutschen ohne Artikel wie Namen; gemeint ist die eigene Oma. */
+const FAMILIE: Record<string, string> = { oma: 'die', omi: 'die', mama: 'die', mami: 'die', mutti: 'die', opa: 'der', opi: 'der', papa: 'der', papi: 'der', vati: 'der' };
+const VOR_SUBSTANTIV = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|kein|keine|keinen|mein|meine|meinen|meinem|meiner|dein|deine|deinen|deinem|deiner|sein|seine|seinen|seinem|seiner|ihr|ihre|ihren|ihrem|ihrer|unser|unsere|unseren|unserem|unserer|euer|eure|euren|eurem|eurer|mit|bei|zu|von|vom|aus|für|ohne|nach|an|auf|in|über|unter|vor|hinter|neben|zwischen|gegen|um)$/;
+
+/**
+ * „Wo ist Oma?“ → „Wo ist die Oma?“: Ohne Artikel kennt der Übersetzer das Wort nicht als bestimmtes
+ * Substantiv. Nur am Satzanfang und nach Verben oder Fragewörtern, nicht nach Präpositionen (dort
+ * bräuchte der Artikel einen anderen Fall).
+ */
+function familieMitArtikel(t: DeToken[], ersetzt: string[]): DeToken[] {
+  const aus: DeToken[] = [];
+  t.forEach((x, i) => {
+    const artikel = FAMILIE[x.w];
+    if (artikel && !(i > 0 && VOR_SUBSTANTIV.test(t[i - 1].w))) {
+      aus.push({ w: artikel });
+      ersetzt.push(`„${x.roh ?? x.w}“ wie „${artikel} ${x.roh ?? x.w}“`);
+    }
+    aus.push(x);
+  });
+  return aus;
+}
+
+// --- „Ich heiße …“, „Jahre alt“, „Hunger haben“ ------------------------------------------------
+//
+// Wendungen, die das Lehrbuch anders ausdrückt als das Deutsche. Der Übersetzer stellt den
+// deutschen Satz so um, wie das Lehrbuch übersetzt, und sagt dazu, was er umgestellt hat.
+
+const BESITZ_VON: Record<string, string> = { ich: 'mein', du: 'dein', er: 'sein' };
+
+/**
+ * „ich heiße Afrem“ → „mein Name ist Afrem“ („Šlomo, ono ëšmi Afrem yo. – Hallo, ich heiße Afrem.“,
+ * Lektion 3); „wie heißt du?“, „wie ist dein Name?“ → „was ist dein Name?“ („Mën yo ëšme d babax? –
+ * Wie lautet der Name deines Vaters?“, Lektion 4: „wie lautet der Name“ heißt dort mën yo „was ist“).
+ */
+export function heissen(t: readonly DeToken[]): Umstellung[] {
+  const w = t.map((x) => x.w);
+  const woerter = (x: readonly DeToken[]) => x.map((y) => y.roh ?? y.w).join(' ');
+  const mit = (tokens: DeToken[], wie: string) => [{ tokens, hinweis: `„${woerter(t)}“ wie „${woerter(tokens)}“ – ${wie}` }];
+  const lehrbuch = 'so übersetzt es das Lehrbuch („ono ëšmi Afrem yo – ich heiße Afrem“)';
+  // „ich heiße Afrem“, „du heißt Saro“, „er heißt Aday“
+  if (t.length >= 3 && BESITZ_VON[w[0]] && ((w[0] === 'ich' && w[1] === 'heiße') || (w[0] !== 'ich' && w[1] === 'heißt'))) {
+    return mit([{ w: BESITZ_VON[w[0]] }, { w: 'name', roh: 'Name' }, { w: 'ist' }, ...t.slice(2)], lehrbuch);
+  }
+  // „heiße ich Afrem?“ kommt kaum vor; „wie heißt du?“, „wie heißt er?“
+  if (t.length === 3 && w[0] === 'wie' && w[1] === 'heißt' && BESITZ_VON[w[2]]) {
+    return mit([{ w: 'was' }, { w: 'ist' }, { w: BESITZ_VON[w[2]] }, { w: 'name', roh: 'Name' }], 'so fragt das Lehrbuch („Mën yo ëšme d babax? – Wie lautet der Name deines Vaters?“)');
+  }
+  // „wie ist dein Name?“, „wie lautet dein Name?“
+  if (t.length === 4 && w[0] === 'wie' && (w[1] === 'ist' || w[1] === 'lautet') && possessiv(w[2]) && w[3] === 'name') {
+    return mit([{ w: 'was' }, { w: 'ist' }, t[2], t[3]], 'so fragt das Lehrbuch („Mën yo ëšme d babax? – Wie lautet der Name deines Vaters?“)');
+  }
+  return [];
+}
+
+/** „ich bin fünfzehn Jahre alt“ → „ich bin fünfzehn Jahre“ („arbci ëšne yo – er/sie ist vierzig Jahre alt“, Grammatik 4b). */
+export function jahreAlt(t: readonly DeToken[]): Umstellung[] {
+  const i = t.findIndex((x, k) => x.w === 'alt' && t[k - 1]?.w === 'jahre' && k >= 2);
+  if (i < 0) return [];
+  const tokens = [...t.slice(0, i), ...t.slice(i + 1)];
+  return [{ tokens, hinweis: '„Jahre alt“ ohne „alt“ – so sagt es das Lehrbuch („arbci ëšne yo – er/sie ist vierzig Jahre alt“)' }];
+}
+
+/** „Hunger haben“ → „hungrig sein“, „Durst haben“ → „durstig sein“ (Glossar: „kafino no – ich (m.) bin hungrig“). */
+export function hungerDurst(t: readonly DeToken[]): Umstellung[] {
+  const ADJ: Record<string, string> = { hunger: 'hungrig', durst: 'durstig' };
+  const i = t.findIndex((x) => x.w in ADJ);
+  const h = t.findIndex((x) => HABEN.includes(x.w));
+  if (i < 0 || h < 0 || i < h) return [];
+  const zwischen = t.slice(h + 1, i);
+  // „ich habe Hunger“, „hast du Hunger?“, „ich habe keinen Hunger“, „ich habe großen Hunger“ (nicht)
+  if (zwischen.some((x) => !istPronomen(x.w) && x.w !== 'keinen' && x.w !== 'kein')) return [];
+  const sein = SEIN[HABEN.indexOf(t[h].w)];
+  const nicht = zwischen.some((x) => x.w === 'keinen' || x.w === 'kein');
+  const tokens = [
+    ...t.slice(0, h),
+    { ...t[h], w: sein, roh: sein },
+    ...zwischen.filter((x) => istPronomen(x.w)),
+    ...(nicht ? [{ w: 'nicht' }] : []),
+    { w: ADJ[t[i].w] },
+    ...t.slice(i + 1),
+  ];
+  const woerter = (x: readonly DeToken[]) => x.map((y) => y.roh ?? y.w).join(' ');
+  return [{ tokens, hinweis: `„${woerter(t)}“ wie „${woerter(tokens)}“ – so sagt es das Glossar („kafino no – ich (m.) bin hungrig“)` }];
+}
+
+// --- Befehle: „Komm!“, „Iss!“, „Schlaf nicht!“ ---------------------------------------------------
+
+/** Befehlsformen (Einzahl), die nicht einfach der Stamm sind: „iss!“ → essen. */
+const BEFEHL_EINZAHL: Record<string, string> = {
+  iss: 'essen',
+  friss: 'fressen',
+  vergiss: 'vergessen',
+  sieh: 'sehen',
+  lies: 'lesen',
+  gib: 'geben',
+  nimm: 'nehmen',
+  sprich: 'sprechen',
+  brich: 'brechen',
+  triff: 'treffen',
+  hilf: 'helfen',
+  wirf: 'werfen',
+  sei: 'sein',
+  tu: 'tun',
+};
+
+export interface Befehl {
+  /** Mögliche Infinitive des Verbs */
+  inf: string[];
+  zahl: 'sg' | 'pl';
+  /** Was nach dem Verb kommt (ohne „nicht“) */
+  rest: DeToken[];
+  negiert: boolean;
+  /** Was am Deutschen geändert wurde („„her“ weggelassen“) */
+  hinweise: string[];
+}
+
+/**
+ * Ein Befehl: die Befehlsform am Satzanfang, ohne Subjekt – „Komm!“, „Iss!“, „Kommt!“, „Trink Wasser!“,
+ * „Schlaf nicht!“, „Setz dich!“. Nur Deutsch; welche Verben es gibt, sagt `istVerb` (die Daten).
+ */
+export function befehl(t: readonly DeToken[], istVerb: (inf: string) => boolean): Befehl[] {
+  if (!t.length) return [];
+  const [v, ...danach] = t;
+  const w = v.w;
+  // „meine Frau“, „die Stelle“: Begleiter und Präpositionen sind keine Befehle
+  if (VOR_SUBSTANTIV.test(w) || istPronomen(w) || FRAGEWOERTER.has(w)) return [];
+  let rest = [...danach];
+  const hinweise: string[] = [];
+  // „Setz dich!“, „Setzt euch!“: das Reflexivpronomen hat im Surayt kein eigenes Wort
+  if (rest[0] && (rest[0].w === 'dich' || rest[0].w === 'euch')) rest = rest.slice(1);
+  // „Komm her!“: „her“ zeigt nur die Richtung
+  if (rest.length && rest[rest.length - 1].w === 'her') {
+    rest = rest.slice(0, -1);
+    hinweise.push('„her“ weggelassen');
+  }
+  // Ein Pronomen gleich nach dem Verb ist das Subjekt („Kommst du?“) – kein Befehl
+  if (rest[0] && istPronomen(rest[0].w)) return [];
+  const negiert = rest.length > 0 && rest[rest.length - 1].w === 'nicht';
+  if (negiert) rest = rest.slice(0, -1);
+  if (rest.some((x) => x.w === 'nicht')) return [];
+  const aus: Befehl[] = [];
+  const add = (inf: string, zahl: 'sg' | 'pl') => {
+    const da = aus.find((x) => x.zahl === zahl);
+    if (da) {
+      if (!da.inf.includes(inf)) da.inf.push(inf);
+    } else aus.push({ inf: [inf], zahl, rest, negiert, hinweise });
+  };
+  // Einzahl: der Stamm („komm“, „schlaf“), auch mit -e („komme“, „rede“), oder eine eigene Form („iss“)
+  if (BEFEHL_EINZAHL[w] && istVerb(BEFEHL_EINZAHL[w])) add(BEFEHL_EINZAHL[w], 'sg');
+  for (const inf of [`${w}en`, `${w}n`, ...(w.endsWith('e') ? [`${w.slice(0, -1)}en`] : [])]) {
+    if (istVerb(inf) && !(praesens(inf) ?? []).slice(1, 3).includes(w)) add(inf, 'sg');
+  }
+  // Mehrzahl: „kommt“, „schlaft“, „redet“ – die Form für „ihr“
+  if (w.endsWith('t')) {
+    for (const inf of [`${w.slice(0, -1)}en`, ...(w.endsWith('et') ? [`${w.slice(0, -2)}en`] : [])]) {
+      if (istVerb(inf) && (praesens(inf) ?? [])[4] === w) add(inf, 'pl');
+    }
+  }
+  return aus;
 }
