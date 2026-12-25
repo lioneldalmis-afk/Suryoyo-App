@@ -306,7 +306,7 @@
 - **Lehrbuch-Wörter im Gespräch:** `scripts/podcast-wortspuren.py` sucht 60 Lehrbuch-Wörter nur in Sätzen, deren Übersetzung die Bedeutung enthält, und verlangt zwei Hinweise: Es klingt wie die Umschrift des Lehrbuchs, und die Stelle kehrt in den anderen Sätzen wieder. In der Gegenprobe mit falscher Bedeutung kamen 1,9 % der Sätze durch. Übernommen sind nur Stellen, die ein zweiter Durchlauf wieder fand; rechnerisch sind etwa 4 der 91 falsch.
 - **Zwei Beobachtungen:** „cito“ (Lehrbuch) klingt in den Sätzen mit „Kirche“ deutlich an, eine klassisch klingende Vergleichsform nicht besser als Zufall – gesprochen wird also die Umgangssprache. Im Satz „heute sagt man ‚B shayno‘ und ‚Shlomo‘“ liegen šayno und šlomo in der richtigen Reihenfolge.
 - **Schild:** Gefundene Stellen tragen „Nicht geprüft“ (orange), bis ein Muttersprachler zustimmt, und kommen in keine Übung, keinen Karteikasten und keinen Satz der Woche (Test in `hoeren.test.ts`).
-- **Ton in der App:** Die Ausschnitte liegen als MP3 in `public/podcast` (7,2 MB). Sie werden nicht vorab geladen; was gehört wurde oder über „Für unterwegs speichern“ geladen ist, läuft offline. Das vollständige Transkript und die ganze Folge liegen nicht im Repository.
+- **Ton in der App:** Die Ausschnitte liegen als MP3 in `public/podcast` (7,1 MB). Sie werden nicht vorab geladen; was gehört wurde oder über „Für unterwegs speichern“ geladen ist, läuft offline. Das vollständige Transkript und die ganze Folge liegen nicht im Repository.
 - **Speicher:** `surayt.hoeren.v1` (angehört, Tempo, Antworten beim Prüfen); geübte Hörstücke stehen in `surayt.motivation.v1` (`hoerstuecke`). Alte Stände funktionieren weiter.
 
 **25.12.2026 – Phase 4b (Übersetzer), Schritt 7d: Alltagssätze, die fehlten**

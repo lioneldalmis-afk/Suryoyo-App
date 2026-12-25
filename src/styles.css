@@ -4289,10 +4289,6 @@ button.art {
   font-weight: 500;
 }
 
-.stueckplayer__fehler {
-  font-size: 0.9rem;
-}
-
 .tempo {
   display: inline-flex;
   padding: 3px;

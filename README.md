@@ -97,12 +97,13 @@ npm run podcast -- kano-talk-01 pruefung antworten.txt
 | Ort | Inhalt |
 |---|---|
 | `src/data/` | Die Inhalte als JSON: `kurs.json` (Lernpfad), `lektion-01.json` bis `lektion-16.json` (Einleitung, Dialog oder Lesetext bzw. Aussprache, Wortschatz, Audio-Links), `glossar-a.json` (Glossar A), `grammatik-lektionen.json` (Grammatik der Lektionen, für Lernpfad und Übersetzer) und `grammatik.json` (Verb- und Formentabellen, Grammatik von Level B, für den Übersetzer) |
-| `inhalte/` | Listen zum Prüfen durch Menschen, z. B. die Familientisch-Sätze |
-| `src/lib/` | Logik ohne Oberfläche: Übungen erzeugen (`session.ts`), Einheiten und Karteikasten-Runden (`einheiten.ts`), Grammatik-Einheiten (`grammatikeinheiten.ts`), falsche Antwortmöglichkeiten (`ablenker.ts`), Lernstand und Karteikasten (`progress.ts`), XP, Serie und Satz der Woche (`motivation.ts`), Abzeichen (`abzeichen.ts`), Suche im Übersetzer und Schilder (`woerterbuch.ts`), zuletzt Nachgeschlagenes und Wortanfragen (`nachschlagen.ts`), Rollenspiel (`rollenspiel.ts`), eigene Aufnahme (`aufnahme.ts`), Audio (`audio.ts`), Adressen (`router.ts`) |
-| `src/screens/` | Die Bildschirme: Start, Lektion, Übungsrunde, Karteikasten, Übersetzer (`Woerterbuch.tsx`), Rollenspiel, Erfolge, Über die App |
+| `inhalte/` | Listen zum Prüfen durch Menschen, z. B. die Familientisch-Sätze, und die Auswahl der Podcast-Abschnitte (`podcast/`) |
+| `public/podcast/` | Die Hörstücke als MP3 |
+| `src/lib/` | Logik ohne Oberfläche: Übungen erzeugen (`session.ts`), Einheiten und Karteikasten-Runden (`einheiten.ts`), Grammatik-Einheiten (`grammatikeinheiten.ts`), falsche Antwortmöglichkeiten (`ablenker.ts`), Lernstand und Karteikasten (`progress.ts`), XP, Serie und Satz der Woche (`motivation.ts`), Hörstücke und ihre Übungen (`hoeren.ts`, Player `hoerplayer.ts`), Abzeichen (`abzeichen.ts`), Suche im Übersetzer und Schilder (`woerterbuch.ts`), zuletzt Nachgeschlagenes und Wortanfragen (`nachschlagen.ts`), Rollenspiel (`rollenspiel.ts`), eigene Aufnahme (`aufnahme.ts`), Audio (`audio.ts`), Adressen (`router.ts`) |
+| `src/screens/` | Die Bildschirme: Start, Lektion, Übungsrunde, Hören, Karteikasten, Übersetzer (`Woerterbuch.tsx`), Rollenspiel, Erfolge, Über die App |
 | `src/components/` | Bausteine wie Lautsprecher-Knopf, Leiste am unteren Rand und die Übungsaufgaben |
 | `src/styles.css` | Die gesamte Gestaltung; Farben stehen oben als Variablen |
-| `scripts/` | Einlesen der Lehrbuch-Website (`extract-lesson.mjs` mit den Modulen `lektion.mjs`, `alphabet.mjs`, `glossar.mjs`, `grammatik.mjs`) und Übernahme der Familientisch-Häkchen |
+| `scripts/` | Einlesen der Lehrbuch-Website (`extract-lesson.mjs` mit den Modulen `lektion.mjs`, `alphabet.mjs`, `glossar.mjs`, `grammatik.mjs`) und Übernahme der Familientisch-Häkchen; Podcast schneiden (`podcast.mjs`) und Lehrbuch-Wörter darin finden (`podcast-wortspuren.py`) |
 
 ## Eine Lektion hinzufügen
 

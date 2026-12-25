@@ -64,6 +64,10 @@ if (ordner === 'pruefung') {
     w.stellen = w.stellen.filter((s) => s.geprueft !== false);
   }
   fs.writeFileSync(app, JSON.stringify(daten, null, 2) + '\n');
+  // Einzelne Sätze, die jetzt niemand mehr braucht, verschwinden auch als Aufnahme.
+  const neueDaten = JSON.stringify(daten);
+  for (const name of fs.readdirSync(path.join(wurzel, 'public/podcast')))
+    if (!neueDaten.includes(`podcast/${name}`)) fs.unlinkSync(path.join(wurzel, 'public/podcast', name));
   console.log(`${n / 2} Urteile eingetragen: ${[...urteile.values()].filter(Boolean).length} bestätigt, ${[...urteile.values()].filter((x) => !x).length} verworfen`);
   process.exit(0);
 }
@@ -178,9 +182,13 @@ function satzgrenzen(saetze, stille, ende) {
       const wert = Math.min(b - a, 0.8) * 1.6 - Math.abs(b - (t + 0.45)) * 0.9;
       if (!beste || wert > beste.wert) beste = { wert, a, b };
     }
-    return beste && beste.wert > -0.9 ? { von: Math.max(beste.a, beste.b - 0.12), davor: Math.min(beste.b, beste.a + 0.18) } : { von: t, davor: t };
+    return beste && beste.wert > -0.9 ? { von: Math.max(beste.a, beste.b - 0.12), davor: Math.min(beste.b, beste.a + 0.18), a: beste.a, b: beste.b } : { von: t, davor: t, a: t, b: t };
   });
-  return saetze.map((s, i) => ({ ...s, nr: i + 1, von: grenzen[i].von, bis: grenzen[i + 1]?.davor ?? ende }));
+  return saetze.map((s, i) => {
+    const [vorher, nachher] = [grenzen[i], grenzen[i + 1] ?? { davor: ende, b: ende }];
+    // `ab` und `ende`: wie weit eine Aufnahme mit diesem Satz reichen darf, ohne dass der Nachbarsatz anklingt.
+    return { ...s, nr: i + 1, von: vorher.von, bis: nachher.davor, ab: Math.max(vorher.a, vorher.von - 0.1), ende: Math.min(nachher.b, nachher.davor + 0.15) };
+  });
 }
 
 const roh = untertitel();
@@ -190,7 +198,7 @@ const alle = satzgrenzen(roh, pausen(), dauer);
 for (const [a, b] of plan.zusammen ?? []) {
   const i = alle.findIndex((s) => s.t === sekunden(a));
   if (alle[i + 1]?.t !== sekunden(b)) throw new Error(`${a} und ${b} stehen nicht hintereinander`);
-  alle.splice(i, 2, { ...alle[i], deutsch: `${alle[i].deutsch} ${alle[i + 1].deutsch}`, bis: alle[i + 1].bis });
+  alle.splice(i, 2, { ...alle[i], deutsch: `${alle[i].deutsch} ${alle[i + 1].deutsch}`, bis: alle[i + 1].bis, ende: alle[i + 1].ende });
 }
 for (const [zeit, alt, neu] of plan.auslassungen ?? []) {
   const s = alle.find((x) => x.t === sekunden(zeit));
@@ -200,7 +208,7 @@ for (const [zeit, alt, neu] of plan.auslassungen ?? []) {
 
 if (nurSaetze) {
   // Zwischenergebnis für scripts/podcast-wortspuren.py
-  fs.writeFileSync(nurSaetze, JSON.stringify(alle, null, 1));
+  fs.writeFileSync(nurSaetze, JSON.stringify(alle.map(({ ab, ende, ...s }) => s), null, 1));
   console.log(`${alle.length} Sätze → ${nurSaetze}`);
   process.exit(0);
 }
@@ -224,7 +232,7 @@ async function schneide(name, von, bis) {
   const roh = path.join(ziel, `${name}.roh.mp3`);
   await starte('ffmpeg', [
     ...['-v', 'error', '-y', '-ss', von.toFixed(3), '-to', bis.toFixed(3), '-i', mp3, '-vn', '-map_metadata', '-1'],
-    ...['-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '64k'],
+    ...['-af', `loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100,afade=t=in:d=0.03,afade=t=out:st=${(bis - von - 0.06).toFixed(3)}:d=0.06`, '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '64k'],
     roh,
   ]);
   if (warten.length) warten.shift()();
@@ -238,8 +246,8 @@ const rund = (x) => Math.round(x * 100) / 100;
 const stelleVon = new Map(); // Satz-Nummer → { audio, von, bis }
 const stuecke = await Promise.all(plan.stuecke.map(async (p) => {
   const teil = alle.filter((s) => s.t >= sekunden(p.von) && s.t <= sekunden(p.bis));
-  const start = Math.max(0, teil[0].von - 0.1);
-  const schluss = teil.at(-1).bis + 0.15;
+  const start = teil[0].ab;
+  const schluss = teil.at(-1).ende;
   const audio = await schneide(`${folge}-${p.id}`, start, schluss);
   const moderation = new Set(p.moderation.map(sekunden));
   const saetze = teil.map((s) => {
@@ -262,8 +270,8 @@ const gilt = (f) => f.geprueft !== false && !plan.ohne_wortspuren?.includes(f.un
 const einzeln = new Set(spuren.flatMap((w) => w.stellen.filter(gilt).map(satzZu)).filter((s) => !stelleVon.has(s.nr)));
 await Promise.all(
   [...einzeln].map(async (s) => {
-    const start = Math.max(0, s.von - 0.1);
-    const audio = await schneide(`${folge}-satz-${s.nr}`, start, s.bis + 0.15);
+    const start = s.ab;
+    const audio = await schneide(`${folge}-satz-${s.nr}`, start, s.ende);
     const satz = { id: `${plan.id}-${s.nr}`, von: rund(s.von - start), bis: rund(s.bis - start), deutsch: s.deutsch };
     stelleVon.set(s.nr, { audio, start, satz });
   }),

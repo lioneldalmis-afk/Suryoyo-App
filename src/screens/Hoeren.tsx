@@ -354,6 +354,13 @@ function Wortspur({ spur }: { spur: Spur }) {
         </section>
 
         <h2 className="zwischentitel">So klingt es im Gespräch</h2>
+        <p className="hoeren__pruefen">
+          <Schild stufe="zusammengesetzt" klein />
+          <span>
+            Der Computer hat diese Stellen am Klang erkannt; einzelne können falsch sein. Sprichst du Surayt?{' '}
+            <a href={href({ name: 'mitpruefen' })}>Hilf beim Prüfen</a>
+          </span>
+        </p>
         <div className="spur__werkzeug">
           <button type="button" className="knopf knopf--klein" onClick={() => void alle()}>
             {reihe ? <IconStopp size={18} /> : <IconPlay size={18} />}
@@ -393,13 +400,6 @@ function Wortspur({ spur }: { spur: Spur }) {
             );
           })}
         </ul>
-        <p className="hoeren__pruefen">
-          <Schild stufe="zusammengesetzt" klein />
-          <span>
-            Der Computer hat diese Stellen am Klang erkannt; einzelne können falsch sein. Sprichst du Surayt?{' '}
-            <a href={href({ name: 'mitpruefen' })}>Hilf beim Prüfen</a>
-          </span>
-        </p>
       </main>
     </div>
   );

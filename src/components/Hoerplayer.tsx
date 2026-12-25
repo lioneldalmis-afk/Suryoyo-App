@@ -101,11 +101,6 @@ export function StueckPlayer({ stueck }: { stueck: Hoerstueck }) {
           );
         })}
       </div>
-      {p.zustand === 'fehler' && (
-        <p className="stueckplayer__fehler" role="alert">
-          Der Ton lädt gerade nicht. Prüfe deine Internetverbindung und tippe noch einmal.
-        </p>
-      )}
     </section>
   );
 }

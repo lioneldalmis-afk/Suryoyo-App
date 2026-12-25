@@ -11,8 +11,8 @@
           "stufe": 1,
           "titel": "Danke sagen – früher und heute",
           "worum": "Mit welchen Wörtern man sich vor 30 Jahren begrüßt und bedankt hat – und mit welchen heute.",
-          "audio": "podcast/kano-talk-01-danke-b51769b5.mp3",
-          "dauer": 35.07,
+          "audio": "podcast/kano-talk-01-danke-43e784ad.mp3",
+          "dauer": 34.95,
           "saetze": [
             {
               "id": "KT01-17",
@@ -51,37 +51,37 @@
           "stufe": 1,
           "titel": "Wo lernt ein Kind sprechen?",
           "worum": "Lernt ein Kind seine ersten Wörter aus einem Buch? Und wann verliert man eine Sprache?",
-          "audio": "podcast/kano-talk-01-kind-c28e9031.mp3",
-          "dauer": 29.96,
+          "audio": "podcast/kano-talk-01-kind-a28771b6.mp3",
+          "dauer": 29.91,
           "saetze": [
             {
               "id": "KT01-59",
-              "von": 0.1,
-              "bis": 9.06,
+              "von": 0.05,
+              "bis": 9.01,
               "deutsch": "Wenn ein Kind seine ersten Wörter lernt, aus welchem Buch lernt es sie? Nicht aus einem Buch, besonders..."
             },
             {
               "id": "KT01-60",
-              "von": 8.96,
-              "bis": 11.91,
+              "von": 8.91,
+              "bis": 11.86,
               "deutsch": "Wo lernt es sie? Von Mutter und Vater."
             },
             {
               "id": "KT01-61",
-              "von": 11.99,
-              "bis": 16.46,
+              "von": 11.94,
+              "bis": 16.41,
               "deutsch": "Es lernt sie im Gespräch, wenn die Mutter „Mein Sohn...“ sagt oder ihm ein Kinderlied vorsingt und so weiter. Das sind die ersten Wörter im Kopf eines Kindes."
             },
             {
               "id": "KT01-62",
-              "von": 16.68,
-              "bis": 27.57,
+              "von": 16.63,
+              "bis": 27.52,
               "deutsch": "Das hat nichts mit Lesen zu tun. Lesen lernt es erst später. So ist es in jeder Sprache. Wir verlieren unsere Sprache nicht, weil wir sie nicht schreiben können."
             },
             {
               "id": "KT01-63",
-              "von": 27.47,
-              "bis": 29.81,
+              "von": 27.42,
+              "bis": 29.76,
               "deutsch": "Wir verlieren sie, wenn wir aufhören, sie zu sprechen. Da stimmen wir Ihnen absolut zu."
             }
           ]
@@ -91,8 +91,8 @@
           "stufe": 1,
           "titel": "Ein Treffen mit Zoom",
           "worum": "Der Gast hat zu einem Treffen eingeladen. Alle kamen – bis auf einen.",
-          "audio": "podcast/kano-talk-01-zoom-d109f6f5.mp3",
-          "dauer": 30.09,
+          "audio": "podcast/kano-talk-01-zoom-093d9c38.mp3",
+          "dauer": 29.94,
           "saetze": [
             {
               "id": "KT01-118",
@@ -132,7 +132,7 @@
           "stufe": 1,
           "titel": "Hundert Fragen, wenig Zeit",
           "worum": "Die Moderatoren hatten viel mehr Fragen, als in die Sendung passen.",
-          "audio": "podcast/kano-talk-01-fragen-1763e1ab.mp3",
+          "audio": "podcast/kano-talk-01-fragen-90996e6d.mp3",
           "dauer": 28.51,
           "saetze": [
             {
@@ -177,7 +177,7 @@
           "stufe": 1,
           "titel": "Hand, Fuß, Auge, Ohr",
           "worum": "Warum jeder gebraucht wird – mit einem alten Bild: dem Körper.",
-          "audio": "podcast/kano-talk-01-platz-37e0c02c.mp3",
+          "audio": "podcast/kano-talk-01-platz-09478c53.mp3",
           "dauer": 38.19,
           "saetze": [
             {
@@ -223,7 +223,7 @@
           "stufe": 2,
           "titel": "Traum oder Vision?",
           "worum": "Reicht es, zu träumen? Und was ist der Unterschied zu einer Vision?",
-          "audio": "podcast/kano-talk-01-traum-77b08de6.mp3",
+          "audio": "podcast/kano-talk-01-traum-1509b84b.mp3",
           "dauer": 41.62,
           "saetze": [
             {
@@ -269,37 +269,37 @@
           "stufe": 2,
           "titel": "Nicht aufeinander warten",
           "worum": "Wie man gemeinsam arbeitet – auch wenn die eigene Idee nicht gewinnt.",
-          "audio": "podcast/kano-talk-01-warten-a2a4131f.mp3",
-          "dauer": 31.37,
+          "audio": "podcast/kano-talk-01-warten-13898498.mp3",
+          "dauer": 31.29,
           "saetze": [
             {
               "id": "KT01-239",
-              "von": 0.1,
-              "bis": 7.7,
+              "von": 0.02,
+              "bis": 7.62,
               "deutsch": "Das kann geschehen, wenn jeder Sohn und jede Tochter der Kirche seine Ideen und Fähigkeiten einbringt und wir gemeinsam arbeiten."
             },
             {
               "id": "KT01-240",
-              "von": 7.77,
-              "bis": 14.17,
+              "von": 7.69,
+              "bis": 14.09,
               "deutsch": "Wir sollten nicht aufeinander warten müssen. Zu den Geistlichen, dem Patriarchen, den Bischöfen und Priestern sagen wir: Lasst uns nicht aufeinander warten."
             },
             {
               "id": "KT01-241",
-              "von": 14.92,
-              "bis": 19.64,
+              "von": 14.84,
+              "bis": 19.56,
               "deutsch": "Lasst uns alle gemeinsam arbeiten und unsere Ideen einbringen."
             },
             {
               "id": "KT01-242",
-              "von": 19.55,
-              "bis": 24.76,
+              "von": 19.47,
+              "bis": 24.68,
               "deutsch": "Auch wenn meine Idee nicht angenommen wird, heißt das nicht, dass ich die Ideen der anderen untergraben muss."
             },
             {
               "id": "KT01-243",
-              "von": 25.87,
-              "bis": 31.22,
+              "von": 25.79,
+              "bis": 31.14,
               "deutsch": "Wir sollten immer schauen, was die bessere Idee ist, und dieser folgen."
             }
           ]
@@ -309,7 +309,7 @@
           "stufe": 2,
           "titel": "Danke für das Gespräch",
           "worum": "Die Moderatoren bedanken sich und haben noch eine Bitte.",
-          "audio": "podcast/kano-talk-01-dank-98f1c422.mp3",
+          "audio": "podcast/kano-talk-01-dank-66cf735c.mp3",
           "dauer": 38.29,
           "saetze": [
             {
@@ -353,7 +353,7 @@
           "stufe": 2,
           "titel": "Wenn die Sprache stehen bleibt",
           "worum": "Warum viele nur so gut sprechen wie als Kind.",
-          "audio": "podcast/kano-talk-01-grundniveau-f80f8810.mp3",
+          "audio": "podcast/kano-talk-01-grundniveau-1fe97b81.mp3",
           "dauer": 36.73,
           "saetze": [
             {
@@ -397,7 +397,7 @@
           "stufe": 2,
           "titel": "Ich sitze da und verstehe nichts",
           "worum": "Was Jugendliche brauchen, die die Sprache nicht verstehen.",
-          "audio": "podcast/kano-talk-01-jugend-0e352d1e.mp3",
+          "audio": "podcast/kano-talk-01-jugend-f3dbbd5d.mp3",
           "dauer": 55.83,
           "saetze": [
             {
@@ -507,7 +507,7 @@
           "stufe": 3,
           "titel": "Den Menschen Mut machen",
           "worum": "Wie man über Gutes und über Schlechtes reden sollte.",
-          "audio": "podcast/kano-talk-01-mut-0c8f42e8.mp3",
+          "audio": "podcast/kano-talk-01-mut-02b2b95e.mp3",
           "dauer": 30.4,
           "saetze": [
             {
@@ -541,7 +541,7 @@
           "stufe": 3,
           "titel": "Woran sollen sich Menschen erinnern?",
           "worum": "Eine persönliche Frage – und eine überraschende Antwort.",
-          "audio": "podcast/kano-talk-01-bleibt-077af5e7.mp3",
+          "audio": "podcast/kano-talk-01-bleibt-f035ccc1.mp3",
           "dauer": 47.29,
           "saetze": [
             {
@@ -590,8 +590,8 @@
           "stufe": 3,
           "titel": "Alles getan, was ich konnte",
           "worum": "Was dem Gast wichtig ist, wenn er auf seine Arbeit schaut.",
-          "audio": "podcast/kano-talk-01-getan-5508ce63.mp3",
-          "dauer": 36.56,
+          "audio": "podcast/kano-talk-01-getan-7b0c6afe.mp3",
+          "dauer": 36.52,
           "saetze": [
             {
               "id": "KT01-280",
@@ -636,43 +636,43 @@
           "stufe": 3,
           "titel": "Wofür ist Freiheit da?",
           "worum": "Darf man alles sagen, nur weil man frei ist?",
-          "audio": "podcast/kano-talk-01-freiheit-7427aa2c.mp3",
-          "dauer": 52.09,
+          "audio": "podcast/kano-talk-01-freiheit-4190cb23.mp3",
+          "dauer": 51.99,
           "saetze": [
             {
               "id": "KT01-309",
-              "von": 0.1,
-              "bis": 9.61,
+              "von": 0,
+              "bis": 9.51,
               "deutsch": "Wir schätzen die Freiheit, die wir haben, sehr, und jeder Mensch ist frei – aber die Freiheit ist nicht"
             },
             {
               "id": "KT01-310",
-              "von": 10.06,
-              "bis": 21.07,
+              "von": 9.96,
+              "bis": 20.97,
               "deutsch": "dazu da oder dafür zu nutzen, andere im geistigen Sinne umzubringen oder andere zu beleidigen."
             },
             {
               "id": "KT01-311",
-              "von": 21.29,
-              "bis": 26.52,
+              "von": 21.19,
+              "bis": 26.42,
               "deutsch": "Dafür ist die Freiheit nicht gedacht. Die Freiheit ist dazu da, die Wahrheit ans Licht zu bringen. Die Wahrheit hervorzubringen ist gut."
             },
             {
               "id": "KT01-312",
-              "von": 26.51,
-              "bis": 34.32,
+              "von": 26.41,
+              "bis": 34.22,
               "deutsch": "Aber man sollte nicht versuchen, einseitig zu berichten und seine eigene Wahrheit zu erfinden."
             },
             {
               "id": "KT01-313",
-              "von": 35.05,
-              "bis": 40.52,
+              "von": 34.95,
+              "bis": 40.42,
               "deutsch": "Das sage ich nicht über euch. Ganz im Gegenteil, was ihr tut, ist sehr gut – und danke dafür."
             },
             {
               "id": "KT01-314",
-              "von": 40.44,
-              "bis": 51.94,
+              "von": 40.34,
+              "bis": 51.84,
               "deutsch": "Aber allgemein gesprochen sollte die eigene Freiheit uns erheben und nicht herunterziehen."
             }
           ]
@@ -682,31 +682,31 @@
           "stufe": 3,
           "titel": "Mit anderen zusammen lernen",
           "worum": "Was passiert, wenn man mit Menschen studiert, die anders glauben?",
-          "audio": "podcast/kano-talk-01-andere-9d22144c.mp3",
-          "dauer": 30.81,
+          "audio": "podcast/kano-talk-01-andere-6620bf7c.mp3",
+          "dauer": 30.71,
           "saetze": [
             {
               "id": "KT01-93",
-              "von": 0.1,
-              "bis": 10.82,
+              "von": 0,
+              "bis": 10.72,
               "deutsch": "Zusammen mit Mitgliedern anderer Kirchen zu studieren, ob koptisch oder katholisch, hat meinen Glauben nicht geschwächt."
             },
             {
               "id": "KT01-94",
-              "von": 11.03,
-              "bis": 14.62,
+              "von": 10.93,
+              "bis": 14.52,
               "deutsch": "Im Gegenteil: Es hat meinen Glauben an meine eigene Kirche gestärkt."
             },
             {
               "id": "KT01-95",
-              "von": 14.7,
-              "bis": 26.44,
+              "von": 14.6,
+              "bis": 26.34,
               "deutsch": "Manchmal sagen die Leute: „Jemand studierte im Ausland oder in einer anderen Kirche, und sein Glaube wurde erschüttert.“ Nein. Als ich mit anderen zusammen studierte, erkannte ich den Wert meiner eigenen Kirche, meiner Vorfahren und meines Erbes."
             },
             {
               "id": "KT01-96",
-              "von": 26.35,
-              "bis": 30.66,
+              "von": 26.25,
+              "bis": 30.56,
               "deutsch": "Das ist ein sehr wichtiger Punkt. Zweitens sind wir von Gott zur Einheit berufen."
             }
           ]
@@ -726,7 +726,7 @@
               "satz": "KT01-2",
               "zeit": "1:00",
               "quelle": 62.06,
-              "audio": "podcast/kano-talk-01-satz-2-de7ffb20.mp3",
+              "audio": "podcast/kano-talk-01-satz-2-60bbe3d1.mp3",
               "wort": [
                 1.87,
                 2.47
@@ -742,7 +742,7 @@
               "satz": "KT01-29",
               "zeit": "3:43",
               "quelle": 231.5,
-              "audio": "podcast/kano-talk-01-jugend-0e352d1e.mp3",
+              "audio": "podcast/kano-talk-01-jugend-f3dbbd5d.mp3",
               "wort": [
                 27.04,
                 27.76
@@ -758,14 +758,14 @@
               "satz": "KT01-245",
               "zeit": "29:28",
               "quelle": 1771.3,
-              "audio": "podcast/kano-talk-01-satz-245-c70181a1.mp3",
+              "audio": "podcast/kano-talk-01-satz-245-b330a407.mp3",
               "wort": [
-                2.1,
-                2.82
+                2,
+                2.72
               ],
               "ganz": [
-                0.1,
-                5.2
+                0,
+                5.1
               ],
               "deutsch": "Sie stehen in der Mitte und tragen Verantwortung für die Kirche.",
               "treffer": "Kirche"
@@ -774,14 +774,14 @@
               "satz": "KT01-261",
               "zeit": "31:23",
               "quelle": 1885.18,
-              "audio": "podcast/kano-talk-01-satz-261-bbeaf972.mp3",
+              "audio": "podcast/kano-talk-01-satz-261-05602402.mp3",
               "wort": [
-                2.11,
-                2.83
+                2.08,
+                2.8
               ],
               "ganz": [
-                0.1,
-                5.52
+                0.07,
+                5.49
               ],
               "deutsch": "Denn unsere Kirche ist eine apostolische, heilige und reine Kirche.",
               "treffer": "Kirche"
@@ -790,7 +790,7 @@
               "satz": "KT01-284",
               "zeit": "34:14",
               "quelle": 2053.98,
-              "audio": "podcast/kano-talk-01-getan-5508ce63.mp3",
+              "audio": "podcast/kano-talk-01-getan-7b0c6afe.mp3",
               "wort": [
                 25.26,
                 25.98
@@ -806,7 +806,7 @@
               "satz": "KT01-285",
               "zeit": "34:18",
               "quelle": 2064.02,
-              "audio": "podcast/kano-talk-01-getan-5508ce63.mp3",
+              "audio": "podcast/kano-talk-01-getan-7b0c6afe.mp3",
               "wort": [
                 35.3,
                 36.02
@@ -835,7 +835,7 @@
               "satz": "KT01-25",
               "zeit": "3:18",
               "quelle": 200.9,
-              "audio": "podcast/kano-talk-01-satz-25-45096223.mp3",
+              "audio": "podcast/kano-talk-01-satz-25-125db082.mp3",
               "wort": [
                 2.07,
                 2.91
@@ -851,14 +851,14 @@
               "satz": "KT01-96",
               "zeit": "11:33",
               "quelle": 694.14,
-              "audio": "podcast/kano-talk-01-andere-9d22144c.mp3",
+              "audio": "podcast/kano-talk-01-andere-6620bf7c.mp3",
               "wort": [
-                27.57,
-                28.41
+                27.47,
+                28.31
               ],
               "ganz": [
-                26.35,
-                30.66
+                26.25,
+                30.56
               ],
               "deutsch": "Das ist ein sehr wichtiger Punkt. Zweitens sind wir von Gott zur Einheit berufen.",
               "treffer": "sehr"
@@ -867,14 +867,14 @@
               "satz": "KT01-104",
               "zeit": "12:34",
               "quelle": 756.02,
-              "audio": "podcast/kano-talk-01-satz-104-5360c4c7.mp3",
+              "audio": "podcast/kano-talk-01-satz-104-857339d2.mp3",
               "wort": [
-                1.41,
-                2.25
+                1.4,
+                2.24
               ],
               "ganz": [
-                0.1,
-                2.85
+                0.09,
+                2.84
               ],
               "deutsch": "Das ist sehr wichtig.",
               "treffer": "sehr"
@@ -883,7 +883,7 @@
               "satz": "KT01-114",
               "zeit": "13:55",
               "quelle": 838.54,
-              "audio": "podcast/kano-talk-01-satz-114-0086187b.mp3",
+              "audio": "podcast/kano-talk-01-satz-114-9f3d5a37.mp3",
               "wort": [
                 3.64,
                 4.48
@@ -899,7 +899,7 @@
               "satz": "KT01-121",
               "zeit": "14:45",
               "quelle": 894.82,
-              "audio": "podcast/kano-talk-01-zoom-d109f6f5.mp3",
+              "audio": "podcast/kano-talk-01-zoom-093d9c38.mp3",
               "wort": [
                 24.15,
                 24.99
@@ -915,7 +915,7 @@
               "satz": "KT01-158",
               "zeit": "19:07",
               "quelle": 1150.5,
-              "audio": "podcast/kano-talk-01-satz-158-00b84abc.mp3",
+              "audio": "podcast/kano-talk-01-satz-158-61ba0dc5.mp3",
               "wort": [
                 3.23,
                 4.07
@@ -947,14 +947,14 @@
               "satz": "KT01-322",
               "zeit": "39:04",
               "quelle": 2347.7,
-              "audio": "podcast/kano-talk-01-satz-322-afa62c3c.mp3",
+              "audio": "podcast/kano-talk-01-satz-322-77734731.mp3",
               "wort": [
-                3.73,
-                4.57
+                3.63,
+                4.47
               ],
               "ganz": [
-                0.1,
-                4.48
+                0,
+                4.38
               ],
               "deutsch": "In deiner christlichen Kirche gibt es Spaltung und viele Kirchen.",
               "treffer": "viele"
@@ -974,14 +974,14 @@
               "satz": "KT01-102",
               "zeit": "12:16",
               "quelle": 738.58,
-              "audio": "podcast/kano-talk-01-satz-102-071c970c.mp3",
+              "audio": "podcast/kano-talk-01-satz-102-c0243491.mp3",
               "wort": [
-                1.85,
-                2.53
+                1.75,
+                2.43
               ],
               "ganz": [
-                0.1,
-                6.74
+                0,
+                6.64
               ],
               "deutsch": "Ich selbst hatte die Gelegenheit, an vielen dieser Treffen teilzunehmen.",
               "treffer": "Ich"
@@ -990,7 +990,7 @@
               "satz": "KT01-142",
               "zeit": "17:14",
               "quelle": 1038.9,
-              "audio": "podcast/kano-talk-01-satz-142-92bb0fd6.mp3",
+              "audio": "podcast/kano-talk-01-satz-142-5993edc4.mp3",
               "wort": [
                 4.34,
                 5.02
@@ -1006,14 +1006,14 @@
               "satz": "KT01-201",
               "zeit": "24:15",
               "quelle": 1455.54,
-              "audio": "podcast/kano-talk-01-satz-201-4d1cc475.mp3",
+              "audio": "podcast/kano-talk-01-satz-201-7772fc1b.mp3",
               "wort": [
-                0.19,
-                0.75
+                0.09,
+                0.65
               ],
               "ganz": [
-                0.1,
-                2.94
+                0,
+                2.84
               ],
               "deutsch": "Das wollte ich zu diesem Punkt noch hinzufügen.",
               "treffer": "ich"
@@ -1022,14 +1022,14 @@
               "satz": "KT01-279",
               "zeit": "33:35",
               "quelle": 2018.9,
-              "audio": "podcast/kano-talk-01-satz-279-e9762990.mp3",
+              "audio": "podcast/kano-talk-01-satz-279-2a4244fc.mp3",
               "wort": [
-                3.68,
-                4.36
+                3.58,
+                4.26
               ],
               "ganz": [
-                0.1,
-                12.4
+                0,
+                12.3
               ],
               "deutsch": "und Hirte dieser Kirche tätig bin –, möchte ich sagen können, dass ich alles getan habe, was in meiner Macht stand, für dieses Volk und diese Kirche.",
               "treffer": "ich"
@@ -1038,7 +1038,7 @@
               "satz": "KT01-282",
               "zeit": "33:58",
               "quelle": 2038.54,
-              "audio": "podcast/kano-talk-01-getan-5508ce63.mp3",
+              "audio": "podcast/kano-talk-01-getan-7b0c6afe.mp3",
               "wort": [
                 9.82,
                 10.38
@@ -1054,7 +1054,7 @@
               "satz": "KT01-299",
               "zeit": "36:11",
               "quelle": 2172.78,
-              "audio": "podcast/kano-talk-01-satz-299-901025a5.mp3",
+              "audio": "podcast/kano-talk-01-satz-299-a25a8b21.mp3",
               "wort": [
                 1.41,
                 2.09
@@ -1070,14 +1070,14 @@
               "satz": "KT01-313",
               "zeit": "37:56",
               "quelle": 2277.46,
-              "audio": "podcast/kano-talk-01-freiheit-7427aa2c.mp3",
+              "audio": "podcast/kano-talk-01-freiheit-4190cb23.mp3",
               "wort": [
-                35.19,
-                35.87
+                35.09,
+                35.77
               ],
               "ganz": [
-                35.05,
-                40.52
+                34.95,
+                40.42
               ],
               "deutsch": "Das sage ich nicht über euch. Ganz im Gegenteil, was ihr tut, ist sehr gut – und danke dafür.",
               "treffer": "ich"
@@ -1097,7 +1097,7 @@
               "satz": "KT01-18",
               "zeit": "2:35",
               "quelle": 155.62,
-              "audio": "podcast/kano-talk-01-danke-b51769b5.mp3",
+              "audio": "podcast/kano-talk-01-danke-43e784ad.mp3",
               "wort": [
                 5.11,
                 5.63
@@ -1113,7 +1113,7 @@
               "satz": "KT01-20",
               "zeit": "2:49",
               "quelle": 170.7,
-              "audio": "podcast/kano-talk-01-danke-b51769b5.mp3",
+              "audio": "podcast/kano-talk-01-danke-43e784ad.mp3",
               "wort": [
                 20.19,
                 20.79
@@ -1129,7 +1129,7 @@
               "satz": "KT01-27",
               "zeit": "3:29",
               "quelle": 213.9,
-              "audio": "podcast/kano-talk-01-jugend-0e352d1e.mp3",
+              "audio": "podcast/kano-talk-01-jugend-f3dbbd5d.mp3",
               "wort": [
                 9.44,
                 9.96
@@ -1145,7 +1145,7 @@
               "satz": "KT01-86",
               "zeit": "10:18",
               "quelle": 622.94,
-              "audio": "podcast/kano-talk-01-fragen-1763e1ab.mp3",
+              "audio": "podcast/kano-talk-01-fragen-90996e6d.mp3",
               "wort": [
                 23.63,
                 24.15
@@ -1161,7 +1161,7 @@
               "satz": "KT01-294",
               "zeit": "35:33",
               "quelle": 2140.66,
-              "audio": "podcast/kano-talk-01-dank-98f1c422.mp3",
+              "audio": "podcast/kano-talk-01-dank-66cf735c.mp3",
               "wort": [
                 7.63,
                 8.15
@@ -1177,7 +1177,7 @@
               "satz": "KT01-295",
               "zeit": "35:43",
               "quelle": 2145.1,
-              "audio": "podcast/kano-talk-01-dank-98f1c422.mp3",
+              "audio": "podcast/kano-talk-01-dank-66cf735c.mp3",
               "wort": [
                 12.07,
                 12.59
@@ -1193,7 +1193,7 @@
               "satz": "KT01-299",
               "zeit": "36:11",
               "quelle": 2174.14,
-              "audio": "podcast/kano-talk-01-satz-299-901025a5.mp3",
+              "audio": "podcast/kano-talk-01-satz-299-a25a8b21.mp3",
               "wort": [
                 2.77,
                 3.29
@@ -1219,14 +1219,14 @@
               "satz": "KT01-93",
               "zeit": "11:06",
               "quelle": 668.62,
-              "audio": "podcast/kano-talk-01-andere-9d22144c.mp3",
+              "audio": "podcast/kano-talk-01-andere-6620bf7c.mp3",
               "wort": [
-                2.05,
-                2.77
+                1.95,
+                2.67
               ],
               "ganz": [
-                0.1,
-                10.82
+                0,
+                10.72
               ],
               "deutsch": "Zusammen mit Mitgliedern anderer Kirchen zu studieren, ob koptisch oder katholisch, hat meinen Glauben nicht geschwächt.",
               "treffer": "anderer"
@@ -1235,14 +1235,14 @@
               "satz": "KT01-95",
               "zeit": "11:21",
               "quelle": 687.98,
-              "audio": "podcast/kano-talk-01-andere-9d22144c.mp3",
+              "audio": "podcast/kano-talk-01-andere-6620bf7c.mp3",
               "wort": [
-                21.41,
-                22.01
+                21.31,
+                21.91
               ],
               "ganz": [
-                14.7,
-                26.44
+                14.6,
+                26.34
               ],
               "deutsch": "Manchmal sagen die Leute: „Jemand studierte im Ausland oder in einer anderen Kirche, und sein Glaube wurde erschüttert.“ Nein. Als ich mit anderen zusammen studierte, erkannte ich den Wert meiner eigenen Kirche, meiner Vorfahren und meines Erbes.",
               "treffer": "anderen"
@@ -1251,7 +1251,7 @@
               "satz": "KT01-105",
               "zeit": "12:37",
               "quelle": 759.06,
-              "audio": "podcast/kano-talk-01-satz-105-f88d0747.mp3",
+              "audio": "podcast/kano-talk-01-satz-105-9e6c2121.mp3",
               "wort": [
                 1.57,
                 2.17
@@ -1267,14 +1267,14 @@
               "satz": "KT01-242",
               "zeit": "29:08",
               "quelle": 1751.06,
-              "audio": "podcast/kano-talk-01-warten-a2a4131f.mp3",
+              "audio": "podcast/kano-talk-01-warten-13898498.mp3",
               "wort": [
-                21.93,
-                22.53
+                21.85,
+                22.45
               ],
               "ganz": [
-                19.55,
-                24.76
+                19.47,
+                24.68
               ],
               "deutsch": "Auch wenn meine Idee nicht angenommen wird, heißt das nicht, dass ich die Ideen der anderen untergraben muss.",
               "treffer": "anderen"
@@ -1283,14 +1283,14 @@
               "satz": "KT01-310",
               "zeit": "37:32",
               "quelle": 2256.74,
-              "audio": "podcast/kano-talk-01-freiheit-7427aa2c.mp3",
+              "audio": "podcast/kano-talk-01-freiheit-4190cb23.mp3",
               "wort": [
-                14.47,
-                15.19
+                14.37,
+                15.09
               ],
               "ganz": [
-                10.06,
-                21.07
+                9.96,
+                20.97
               ],
               "deutsch": "dazu da oder dafür zu nutzen, andere im geistigen Sinne umzubringen oder andere zu beleidigen.",
               "treffer": "andere"
@@ -1311,7 +1311,7 @@
               "satz": "KT01-3",
               "zeit": "1:05",
               "quelle": 67.62,
-              "audio": "podcast/kano-talk-01-satz-3-c618a5bf.mp3",
+              "audio": "podcast/kano-talk-01-satz-3-d2aefb62.mp3",
               "wort": [
                 3.74,
                 4.42
@@ -1327,7 +1327,7 @@
               "satz": "KT01-50",
               "zeit": "6:08",
               "quelle": 370.62,
-              "audio": "podcast/kano-talk-01-satz-50-69e49ac7.mp3",
+              "audio": "podcast/kano-talk-01-satz-50-7a0b0a7f.mp3",
               "wort": [
                 2.02,
                 2.58
@@ -1343,14 +1343,14 @@
               "satz": "KT01-106",
               "zeit": "12:44",
               "quelle": 770.46,
-              "audio": "podcast/kano-talk-01-satz-106-2ccbd749.mp3",
+              "audio": "podcast/kano-talk-01-satz-106-2a27922f.mp3",
               "wort": [
-                5.78,
-                6.34
+                5.68,
+                6.24
               ],
               "ganz": [
-                0.1,
-                8.13
+                0,
+                8.03
               ],
               "deutsch": "Wir bereichern einander. In der Zeit, in der wir leben, gibt es heute zwei wichtige Dinge für uns.",
               "treffer": "heute"
@@ -1359,14 +1359,14 @@
               "satz": "KT01-107",
               "zeit": "12:52",
               "quelle": 781.98,
-              "audio": "podcast/kano-talk-01-satz-107-135ab215.mp3",
+              "audio": "podcast/kano-talk-01-satz-107-4a178d8e.mp3",
               "wort": [
-                9.35,
-                9.91
+                9.25,
+                9.81
               ],
               "ganz": [
-                0.1,
-                9.78
+                0,
+                9.68
               ],
               "deutsch": "Erstens müssen die östlichen Kirchen heute zusammenstehen – ob katholisch, orthodox oder protestantisch.",
               "treffer": "heute"
@@ -1375,14 +1375,14 @@
               "satz": "KT01-321",
               "zeit": "38:56",
               "quelle": 2341.3,
-              "audio": "podcast/kano-talk-01-satz-321-219b10a0.mp3",
+              "audio": "podcast/kano-talk-01-satz-321-778550fe.mp3",
               "wort": [
-                5.4,
-                5.96
+                5.3,
+                5.86
               ],
               "ganz": [
-                0.1,
-                8.25
+                0,
+                8.15
               ],
               "deutsch": "Du hast die Feindschaft zwischen den himmlischen und irdischen Mächten aufgehoben und sie miteinander versöhnt. Deine Kirche ist heute gespalten.",
               "treffer": "heute"
@@ -1402,7 +1402,7 @@
               "satz": "KT01-103",
               "zeit": "12:23",
               "quelle": 752.1,
-              "audio": "podcast/kano-talk-01-satz-103-4fd57372.mp3",
+              "audio": "podcast/kano-talk-01-satz-103-0719ca1e.mp3",
               "wort": [
                 8.77,
                 9.33
@@ -1418,7 +1418,7 @@
               "satz": "KT01-303",
               "zeit": "36:40",
               "quelle": 2202.1,
-              "audio": "podcast/kano-talk-01-mut-0c8f42e8.mp3",
+              "audio": "podcast/kano-talk-01-mut-02b2b95e.mp3",
               "wort": [
                 9.58,
                 10.14
@@ -1434,7 +1434,7 @@
               "satz": "KT01-319",
               "zeit": "38:45",
               "quelle": 2329.02,
-              "audio": "podcast/kano-talk-01-satz-319-35ac3e2f.mp3",
+              "audio": "podcast/kano-talk-01-satz-319-43955c75.mp3",
               "wort": [
                 4.21,
                 4.69
@@ -1450,7 +1450,7 @@
               "satz": "KT01-320",
               "zeit": "38:50",
               "quelle": 2335.34,
-              "audio": "podcast/kano-talk-01-satz-320-bbc25091.mp3",
+              "audio": "podcast/kano-talk-01-satz-320-d589a5e7.mp3",
               "wort": [
                 4.74,
                 5.3
@@ -1466,7 +1466,7 @@
               "satz": "KT01-326",
               "zeit": "39:27",
               "quelle": 2367.78,
-              "audio": "podcast/kano-talk-01-satz-326-2100f964.mp3",
+              "audio": "podcast/kano-talk-01-satz-326-3660561f.mp3",
               "wort": [
                 0.22,
                 0.78
@@ -1492,7 +1492,7 @@
               "satz": "KT01-64",
               "zeit": "7:52",
               "quelle": 479.02,
-              "audio": "podcast/kano-talk-01-grundniveau-f80f8810.mp3",
+              "audio": "podcast/kano-talk-01-grundniveau-1fe97b81.mp3",
               "wort": [
                 8.14,
                 8.74
@@ -1508,7 +1508,7 @@
               "satz": "KT01-72",
               "zeit": "8:52",
               "quelle": 532.5,
-              "audio": "podcast/kano-talk-01-satz-72-6ebbddbf.mp3",
+              "audio": "podcast/kano-talk-01-satz-72-89b1a9d6.mp3",
               "wort": [
                 0.29,
                 1.01
@@ -1524,7 +1524,7 @@
               "satz": "KT01-274",
               "zeit": "32:53",
               "quelle": 1978.78,
-              "audio": "podcast/kano-talk-01-bleibt-077af5e7.mp3",
+              "audio": "podcast/kano-talk-01-bleibt-f035ccc1.mp3",
               "wort": [
                 17.77,
                 18.37
@@ -1540,7 +1540,7 @@
               "satz": "KT01-277",
               "zeit": "33:19",
               "quelle": 2006.26,
-              "audio": "podcast/kano-talk-01-bleibt-077af5e7.mp3",
+              "audio": "podcast/kano-talk-01-bleibt-f035ccc1.mp3",
               "wort": [
                 45.25,
                 45.85
@@ -1556,14 +1556,14 @@
               "satz": "KT01-308",
               "zeit": "37:15",
               "quelle": 2236.7,
-              "audio": "podcast/kano-talk-01-satz-308-635cef4c.mp3",
+              "audio": "podcast/kano-talk-01-satz-308-935ec6b3.mp3",
               "wort": [
-                1.96,
-                2.68
+                1.95,
+                2.67
               ],
               "ganz": [
-                0.1,
-                7.72
+                0.09,
+                7.71
               ],
               "deutsch": "Und sie reden darüber und stellen die Menschen bloß und ziehen über die Priester, die Gemeinden, die Bischöfe und den Patriarchen her.",
               "treffer": "Menschen"
@@ -1582,7 +1582,7 @@
               "satz": "KT01-97",
               "zeit": "11:39",
               "quelle": 700.86,
-              "audio": "podcast/kano-talk-01-satz-97-1ae2ba70.mp3",
+              "audio": "podcast/kano-talk-01-satz-97-031238cf.mp3",
               "wort": [
                 1.97,
                 2.53
@@ -1598,7 +1598,7 @@
               "satz": "KT01-98",
               "zeit": "11:45",
               "quelle": 712.66,
-              "audio": "podcast/kano-talk-01-satz-98-16c65446.mp3",
+              "audio": "podcast/kano-talk-01-satz-98-e62a6bd4.mp3",
               "wort": [
                 8.55,
                 9.35
@@ -1614,7 +1614,7 @@
               "satz": "KT01-210",
               "zeit": "25:08",
               "quelle": 1516.62,
-              "audio": "podcast/kano-talk-01-satz-210-eae5fde8.mp3",
+              "audio": "podcast/kano-talk-01-satz-210-de5d082c.mp3",
               "wort": [
                 7.62,
                 8.18
@@ -1630,7 +1630,7 @@
               "satz": "KT01-251",
               "zeit": "30:08",
               "quelle": 1815.38,
-              "audio": "podcast/kano-talk-01-platz-37e0c02c.mp3",
+              "audio": "podcast/kano-talk-01-platz-09478c53.mp3",
               "wort": [
                 17.19,
                 17.87
@@ -1657,7 +1657,7 @@
               "satz": "KT01-21",
               "zeit": "2:57",
               "quelle": 180.5,
-              "audio": "podcast/kano-talk-01-danke-b51769b5.mp3",
+              "audio": "podcast/kano-talk-01-danke-43e784ad.mp3",
               "wort": [
                 29.99,
                 30.87
@@ -1673,7 +1673,7 @@
               "satz": "KT01-320",
               "zeit": "38:50",
               "quelle": 2333.9,
-              "audio": "podcast/kano-talk-01-satz-320-bbc25091.mp3",
+              "audio": "podcast/kano-talk-01-satz-320-d589a5e7.mp3",
               "wort": [
                 3.3,
                 4.02
@@ -1689,7 +1689,7 @@
               "satz": "KT01-326",
               "zeit": "39:27",
               "quelle": 2373.82,
-              "audio": "podcast/kano-talk-01-satz-326-2100f964.mp3",
+              "audio": "podcast/kano-talk-01-satz-326-3660561f.mp3",
               "wort": [
                 6.26,
                 6.98
@@ -1705,7 +1705,7 @@
               "satz": "KT01-327",
               "zeit": "39:38",
               "quelle": 2381.34,
-              "audio": "podcast/kano-talk-01-satz-327-1a3537ff.mp3",
+              "audio": "podcast/kano-talk-01-satz-327-46965c62.mp3",
               "wort": [
                 2.63,
                 3.23
@@ -1734,7 +1734,7 @@
               "satz": "KT01-165",
               "zeit": "19:50",
               "quelle": 1194.1,
-              "audio": "podcast/kano-talk-01-satz-165-65b2cd4c.mp3",
+              "audio": "podcast/kano-talk-01-satz-165-7785cf20.mp3",
               "wort": [
                 3.72,
                 4.64
@@ -1762,7 +1762,7 @@
               "satz": "KT01-21",
               "zeit": "2:57",
               "quelle": 182.26,
-              "audio": "podcast/kano-talk-01-danke-b51769b5.mp3",
+              "audio": "podcast/kano-talk-01-danke-43e784ad.mp3",
               "wort": [
                 31.75,
                 32.27
@@ -1778,7 +1778,7 @@
               "satz": "KT01-72",
               "zeit": "8:52",
               "quelle": 532.34,
-              "audio": "podcast/kano-talk-01-satz-72-6ebbddbf.mp3",
+              "audio": "podcast/kano-talk-01-satz-72-89b1a9d6.mp3",
               "wort": [
                 0.13,
                 0.57
@@ -1794,14 +1794,14 @@
               "satz": "KT01-237",
               "zeit": "28:26",
               "quelle": 1712.9,
-              "audio": "podcast/kano-talk-01-satz-237-a9e5cc7d.mp3",
+              "audio": "podcast/kano-talk-01-satz-237-c1e9ed0e.mp3",
               "wort": [
-                6.87,
-                7.31
+                6.77,
+                7.21
               ],
               "ganz": [
-                0.1,
-                12.45
+                0,
+                12.35
               ],
               "deutsch": "Dabei rede ich nicht über die Zahl der Mitglieder, sondern sie soll eine der starken Kirchen sein. Sie soll eine Kirche sein, in der es Entwicklung gibt, die lebendig ist.",
               "treffer": "gibt"
@@ -1820,7 +1820,7 @@
               "satz": "KT01-89",
               "zeit": "10:37",
               "quelle": 640.14,
-              "audio": "podcast/kano-talk-01-satz-89-3b8242b6.mp3",
+              "audio": "podcast/kano-talk-01-satz-89-e543b466.mp3",
               "wort": [
                 2.43,
                 3.07
@@ -1836,7 +1836,7 @@
               "satz": "KT01-256",
               "zeit": "30:49",
               "quelle": 1850.1,
-              "audio": "podcast/kano-talk-01-satz-256-1fa29e98.mp3",
+              "audio": "podcast/kano-talk-01-satz-256-27b4abd8.mp3",
               "wort": [
                 0.75,
                 1.39
@@ -1852,14 +1852,14 @@
               "satz": "KT01-308",
               "zeit": "37:15",
               "quelle": 2241.22,
-              "audio": "podcast/kano-talk-01-satz-308-635cef4c.mp3",
+              "audio": "podcast/kano-talk-01-satz-308-935ec6b3.mp3",
               "wort": [
-                6.48,
-                7.12
+                6.47,
+                7.11
               ],
               "ganz": [
-                0.1,
-                7.72
+                0.09,
+                7.71
               ],
               "deutsch": "Und sie reden darüber und stellen die Menschen bloß und ziehen über die Priester, die Gemeinden, die Bischöfe und den Patriarchen her.",
               "treffer": "Bischöfe"
@@ -1878,14 +1878,14 @@
               "satz": "KT01-314",
               "zeit": "38:02",
               "quelle": 2286.18,
-              "audio": "podcast/kano-talk-01-freiheit-7427aa2c.mp3",
+              "audio": "podcast/kano-talk-01-freiheit-4190cb23.mp3",
               "wort": [
-                43.91,
-                44.83
+                43.81,
+                44.73
               ],
               "ganz": [
-                40.44,
-                51.94
+                40.34,
+                51.84
               ],
               "deutsch": "Aber allgemein gesprochen sollte die eigene Freiheit uns erheben und nicht herunterziehen.",
               "treffer": "Freiheit"
@@ -1904,7 +1904,7 @@
               "satz": "KT01-21",
               "zeit": "2:57",
               "quelle": 183.74,
-              "audio": "podcast/kano-talk-01-danke-b51769b5.mp3",
+              "audio": "podcast/kano-talk-01-danke-43e784ad.mp3",
               "wort": [
                 33.23,
                 34.15
@@ -1920,14 +1920,14 @@
               "satz": "KT01-237",
               "zeit": "28:26",
               "quelle": 1714.1,
-              "audio": "podcast/kano-talk-01-satz-237-a9e5cc7d.mp3",
+              "audio": "podcast/kano-talk-01-satz-237-c1e9ed0e.mp3",
               "wort": [
-                8.07,
-                9.19
+                7.97,
+                9.09
               ],
               "ganz": [
-                0.1,
-                12.45
+                0,
+                12.35
               ],
               "deutsch": "Dabei rede ich nicht über die Zahl der Mitglieder, sondern sie soll eine der starken Kirchen sein. Sie soll eine Kirche sein, in der es Entwicklung gibt, die lebendig ist.",
               "treffer": "Entwicklung"
@@ -1962,7 +1962,7 @@
               "satz": "KT01-26",
               "zeit": "3:24",
               "quelle": 206.18,
-              "audio": "podcast/kano-talk-01-jugend-0e352d1e.mp3",
+              "audio": "podcast/kano-talk-01-jugend-f3dbbd5d.mp3",
               "wort": [
                 1.72,
                 2.44
@@ -1978,7 +1978,7 @@
               "satz": "KT01-33",
               "zeit": "4:10",
               "quelle": 254.74,
-              "audio": "podcast/kano-talk-01-jugend-0e352d1e.mp3",
+              "audio": "podcast/kano-talk-01-jugend-f3dbbd5d.mp3",
               "wort": [
                 50.28,
                 51.32
@@ -1994,7 +1994,7 @@
               "satz": "KT01-232",
               "zeit": "27:52",
               "quelle": 1675.34,
-              "audio": "podcast/kano-talk-01-traum-77b08de6.mp3",
+              "audio": "podcast/kano-talk-01-traum-1509b84b.mp3",
               "wort": [
                 18.41,
                 19.13
@@ -2020,7 +2020,7 @@
               "satz": "KT01-51",
               "zeit": "6:15",
               "quelle": 376.62,
-              "audio": "podcast/kano-talk-01-satz-51-742daae8.mp3",
+              "audio": "podcast/kano-talk-01-satz-51-c81d3dd1.mp3",
               "wort": [
                 0.52,
                 1.08
@@ -2036,14 +2036,14 @@
               "satz": "KT01-111",
               "zeit": "13:35",
               "quelle": 817.62,
-              "audio": "podcast/kano-talk-01-satz-111-3d311e0c.mp3",
+              "audio": "podcast/kano-talk-01-satz-111-6dca4699.mp3",
               "wort": [
-                2.12,
-                2.76
+                2.02,
+                2.66
               ],
               "ganz": [
-                0.1,
-                10.55
+                0,
+                10.45
               ],
               "deutsch": "zusammenzukommen, um zu sehen, wie wir standhafte Christen bleiben können in den Ländern, in denen das Christentum geboren wurde und begann.",
               "treffer": "sehen"
@@ -2052,7 +2052,7 @@
               "satz": "KT01-234",
               "zeit": "28:05",
               "quelle": 1688.42,
-              "audio": "podcast/kano-talk-01-traum-77b08de6.mp3",
+              "audio": "podcast/kano-talk-01-traum-1509b84b.mp3",
               "wort": [
                 31.49,
                 32.13
@@ -2078,7 +2078,7 @@
               "satz": "KT01-4",
               "zeit": "1:12",
               "quelle": 74.98,
-              "audio": "podcast/kano-talk-01-satz-4-2558d7ad.mp3",
+              "audio": "podcast/kano-talk-01-satz-4-0c3dbc07.mp3",
               "wort": [
                 2.75,
                 3.55
@@ -2094,14 +2094,14 @@
               "satz": "KT01-7",
               "zeit": "1:25",
               "quelle": 89.58,
-              "audio": "podcast/kano-talk-01-satz-7-967412c7.mp3",
+              "audio": "podcast/kano-talk-01-satz-7-0c0aba94.mp3",
               "wort": [
-                4.54,
-                5.34
+                4.44,
+                5.24
               ],
               "ganz": [
-                0.1,
-                7.66
+                0,
+                7.56
               ],
               "deutsch": "Beim Predigen wechseln sie problemlos ins Deutsche oder Englische, weil sie finden, dass die Menschen verstehen sollten, was gesagt wird.",
               "treffer": "Deutsche"
@@ -2110,7 +2110,7 @@
               "satz": "KT01-66",
               "zeit": "8:05",
               "quelle": 487.62,
-              "audio": "podcast/kano-talk-01-grundniveau-f80f8810.mp3",
+              "audio": "podcast/kano-talk-01-grundniveau-1fe97b81.mp3",
               "wort": [
                 16.74,
                 17.42
@@ -2136,7 +2136,7 @@
               "satz": "KT01-20",
               "zeit": "2:49",
               "quelle": 176.86,
-              "audio": "podcast/kano-talk-01-danke-b51769b5.mp3",
+              "audio": "podcast/kano-talk-01-danke-43e784ad.mp3",
               "wort": [
                 26.35,
                 27.03
@@ -2152,7 +2152,7 @@
               "satz": "KT01-21",
               "zeit": "2:57",
               "quelle": 179.86,
-              "audio": "podcast/kano-talk-01-danke-b51769b5.mp3",
+              "audio": "podcast/kano-talk-01-danke-43e784ad.mp3",
               "wort": [
                 29.35,
                 30.03
@@ -2168,7 +2168,7 @@
               "satz": "KT01-320",
               "zeit": "38:50",
               "quelle": 2330.9,
-              "audio": "podcast/kano-talk-01-satz-320-bbc25091.mp3",
+              "audio": "podcast/kano-talk-01-satz-320-d589a5e7.mp3",
               "wort": [
                 0.3,
                 0.86
@@ -2194,14 +2194,14 @@
               "satz": "KT01-62",
               "zeit": "7:38",
               "quelle": 464.54,
-              "audio": "podcast/kano-talk-01-kind-c28e9031.mp3",
+              "audio": "podcast/kano-talk-01-kind-a28771b6.mp3",
               "wort": [
-                24.11,
-                24.67
+                24.06,
+                24.62
               ],
               "ganz": [
-                16.68,
-                27.57
+                16.63,
+                27.52
               ],
               "deutsch": "Das hat nichts mit Lesen zu tun. Lesen lernt es erst später. So ist es in jeder Sprache. Wir verlieren unsere Sprache nicht, weil wir sie nicht schreiben können.",
               "treffer": "verlieren"
@@ -2210,14 +2210,14 @@
               "satz": "KT01-63",
               "zeit": "7:48",
               "quelle": 469.62,
-              "audio": "podcast/kano-talk-01-kind-c28e9031.mp3",
+              "audio": "podcast/kano-talk-01-kind-a28771b6.mp3",
               "wort": [
-                29.19,
-                29.67
+                29.14,
+                29.62
               ],
               "ganz": [
-                27.47,
-                29.81
+                27.42,
+                29.76
               ],
               "deutsch": "Wir verlieren sie, wenn wir aufhören, sie zu sprechen. Da stimmen wir Ihnen absolut zu.",
               "treffer": "verlieren"
@@ -2236,7 +2236,7 @@
               "satz": "KT01-326",
               "zeit": "39:27",
               "quelle": 2377.62,
-              "audio": "podcast/kano-talk-01-satz-326-2100f964.mp3",
+              "audio": "podcast/kano-talk-01-satz-326-3660561f.mp3",
               "wort": [
                 10.06,
                 10.86
@@ -2252,7 +2252,7 @@
               "satz": "KT01-327",
               "zeit": "39:38",
               "quelle": 2379.18,
-              "audio": "podcast/kano-talk-01-satz-327-1a3537ff.mp3",
+              "audio": "podcast/kano-talk-01-satz-327-46965c62.mp3",
               "wort": [
                 0.47,
                 1.03
@@ -2279,14 +2279,14 @@
               "satz": "KT01-311",
               "zeit": "37:43",
               "quelle": 2266.3,
-              "audio": "podcast/kano-talk-01-freiheit-7427aa2c.mp3",
+              "audio": "podcast/kano-talk-01-freiheit-4190cb23.mp3",
               "wort": [
-                24.03,
-                24.63
+                23.93,
+                24.53
               ],
               "ganz": [
-                21.29,
-                26.52
+                21.19,
+                26.42
               ],
               "deutsch": "Dafür ist die Freiheit nicht gedacht. Die Freiheit ist dazu da, die Wahrheit ans Licht zu bringen. Die Wahrheit hervorzubringen ist gut.",
               "treffer": "Wahrheit"
@@ -2295,14 +2295,14 @@
               "satz": "KT01-312",
               "zeit": "37:48",
               "quelle": 2275.06,
-              "audio": "podcast/kano-talk-01-freiheit-7427aa2c.mp3",
+              "audio": "podcast/kano-talk-01-freiheit-4190cb23.mp3",
               "wort": [
-                32.79,
-                33.51
+                32.69,
+                33.41
               ],
               "ganz": [
-                26.51,
-                34.32
+                26.41,
+                34.22
               ],
               "deutsch": "Aber man sollte nicht versuchen, einseitig zu berichten und seine eigene Wahrheit zu erfinden.",
               "treffer": "Wahrheit"
@@ -2321,7 +2321,7 @@
               "satz": "KT01-83",
               "zeit": "10:02",
               "quelle": 606.86,
-              "audio": "podcast/kano-talk-01-fragen-1763e1ab.mp3",
+              "audio": "podcast/kano-talk-01-fragen-90996e6d.mp3",
               "wort": [
                 7.55,
                 8.11
@@ -2337,7 +2337,7 @@
               "satz": "KT01-114",
               "zeit": "13:55",
               "quelle": 835.54,
-              "audio": "podcast/kano-talk-01-satz-114-0086187b.mp3",
+              "audio": "podcast/kano-talk-01-satz-114-9f3d5a37.mp3",
               "wort": [
                 0.64,
                 1.28
@@ -2363,7 +2363,7 @@
               "satz": "KT01-200",
               "zeit": "24:08",
               "quelle": 1450.18,
-              "audio": "podcast/kano-talk-01-satz-200-76fb14b1.mp3",
+              "audio": "podcast/kano-talk-01-satz-200-dfeb4e2c.mp3",
               "wort": [
                 2.48,
                 3.44
@@ -2407,7 +2407,7 @@
               "satz": "KT01-31",
               "zeit": "3:55",
               "quelle": 236.5,
-              "audio": "podcast/kano-talk-01-jugend-0e352d1e.mp3",
+              "audio": "podcast/kano-talk-01-jugend-f3dbbd5d.mp3",
               "wort": [
                 32.04,
                 32.92
@@ -2423,14 +2423,14 @@
               "satz": "KT01-258",
               "zeit": "31:06",
               "quelle": 1873.54,
-              "audio": "podcast/kano-talk-01-satz-258-6e315fc4.mp3",
+              "audio": "podcast/kano-talk-01-satz-258-417870d4.mp3",
               "wort": [
-                7.64,
-                8.52
+                7.54,
+                8.42
               ],
               "ganz": [
-                0.1,
-                9.28
+                0,
+                9.18
               ],
               "deutsch": "Wir sollten nicht sagen: „Diese und jene Kirche macht das, und es gehen mehr Leute dorthin.“ Das ist in Ordnung, aber wir haben Dinge, von denen wir nicht ablassen können.",
               "treffer": "Dinge"

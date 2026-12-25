@@ -23,7 +23,7 @@ interface Gefunden {
   spuren: { id: string; stellen: { untertitel: string; von: number; geprueft?: boolean }[] }[];
 }
 const inhalte = import.meta.glob<Plan & Gefunden>('../../inhalte/podcast/*.json', { eager: true, import: 'default' });
-const plaene = Object.keys(inhalte).filter((n) => !n.endsWith('-wortspuren.json'));
+const plaene = Object.keys(inhalte).filter((n) => /-\d+\.json$/.test(n));
 const lies = (n: string) => inhalte[n];
 const quellen = import.meta.glob<string>(['./*.ts', '../screens/Hoeruebung.tsx'], { eager: true, import: 'default', query: '?raw' });
 

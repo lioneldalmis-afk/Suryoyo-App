@@ -271,6 +271,7 @@ function Woerter({ lektion }: { lektion: Lektion }) {
     <>
       <p className="legende">
         {lektion.wortschatz.length} Wörter aus dieser Lektion. Tippe auf den Lautsprecher, um sie zu hören.
+        {lektion.wortschatz.some((w) => spurZu(w.id)) && ' Das Ohr führt dich dorthin, wo das Wort in einem echten Gespräch fällt.'}
       </p>
       <p className="legende legende--punkte" aria-hidden="true">
         <span>
